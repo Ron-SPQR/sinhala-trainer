@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои HTML-файлы — sinhala-trainer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; background: #f6f8fa; color: #24292f; }
+    h1 { font-size: 22px; margin-bottom: 20px; }
+    .file-list { display: flex; flex-direction: column; gap: 10px; }
+    .file-item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 14px 18px; border: 1px solid #d0d7de; border-radius: 8px; }
+    .file-link { text-decoration: none; color: #0969da; font-weight: 600; font-size: 16px; }
+    .file-link:hover { text-decoration: underline; }
+    .copy-btn { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+    .copy-btn:hover { background: #eaeef2; }
+  </style>
+</head>
+<body>
+  <h1>Файлы в репозитории sinhala-trainer</h1>
+  <div id="list" class="file-list">Загрузка списка файлов...</div>
+
+  <script>
+    const user = 'Ron-SPQR';
+    const repo = 'sinhala-trainer';
+    const listEl = document.getElementById('list');
+
+    fetch(`https://github.com{user}/${repo}/contents/`)
+      .then(res => res.json())
+      .then(files => {
+        listEl.innerHTML = '';
+        files.forEach(file => {
+          if (file.name.endsWith('.html') && file.name !== 'index.html') {
+            const fullUrl = `${window.location.origin}/${repo}/${file.name}`;
+            const row = document.createElement('div');
+            row.className = 'file-item';
+            row.innerHTML = `
+              <a class="file-link" href="${file.name}" target="_blank">${file.name}</a>
+              <button class="copy-btn" onclick="navigator.clipboard.writeText('${fullUrl}'); this.textContent='Скопировано!'; setTimeout(()=>this.textContent='Скопировать ссылку', 1500)">Скопировать ссылку</button>
+            `;
+            listEl.appendChild(row);
+          }
+        });
+        if (!listEl.innerHTML) listEl.textContent = 'Других HTML-файлов пока нет.';
+      })
+      .catch(() => { listEl.textContent = 'Не удалось загрузить список файлов.'; });
+  </script>
+</body>
+</html>
