@@ -1,0 +1,2008 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>සිංහල ඉගෙනීම · Изучение сингальского (финальная версия)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-text: #2c3e50;
+            --si-color: #1a237e;
+            --en-color: #2e7d32;
+            --ru-color: #333333;
+            --header-bg: #34495e;
+            --border-color: #e0e6ed;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 15px;
+        }
+        header { text-align: center; margin-bottom: 20px; padding: 15px; }
+        header h1 { font-size: 1.8rem; color: var(--header-bg); margin-bottom: 5px; }
+        header p { color: #7f8c8d; font-size: 0.95rem; }
+
+        .main-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: var(--card-bg);
+            padding: 5px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .main-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: var(--primary-text);
+        }
+        .main-tab.active { background: var(--si-color); color: white; }
+        .main-section { display: none; }
+        .main-section.active { display: block; }
+
+        .controls, .trainer {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .controls h3 { margin-top: 0; color: var(--header-bg); font-size: 1.1rem; }
+        .control-group { margin-bottom: 15px; }
+        .control-group label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+
+        .mode-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+        .mode-btn {
+            padding: 8px 14px;
+            border: 2px solid var(--border-color);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        .mode-btn:hover { border-color: var(--si-color); }
+        .mode-btn.active { background: var(--si-color); color: white; border-color: var(--si-color); }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .filter-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .filter-action-btn {
+            padding: 4px 10px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .filter-action-btn:hover { background: #f8f9fa; border-color: var(--si-color); }
+
+        .table-filter {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px;
+            margin-top: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+        .table-checkbox {
+            display: flex;
+            align-items: center;
+            padding: 6px 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .table-checkbox:hover { background: #f8f9fa; }
+        .table-checkbox input { margin-right: 6px; }
+
+        .error-filter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: #fff3cd;
+            border: 1px solid var(--warning);
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .error-filter input { margin: 0; }
+        .error-filter label { margin: 0; font-size: 0.9rem; color: #856404; cursor: pointer; }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            align-items: center;
+        }
+        .stat-item { flex: 1; text-align: center; }
+        .stat-value { font-size: 1.3rem; font-weight: 600; color: var(--si-color); }
+        .stat-label { font-size: 0.8rem; color: #7f8c8d; }
+        .reset-stats-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--accent);
+            background: white;
+            color: var(--accent);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+        .reset-stats-btn:hover { background: var(--accent); color: white; }
+
+        .question-counter { text-align: center; color: #7f8c8d; margin-bottom: 15px; font-size: 0.9rem; }
+        .question-text { font-size: 1.1rem; margin-bottom: 20px; text-align: center; }
+        .question-text .si { font-family: 'Noto Sans Sinhala', sans-serif; color: var(--si-color); font-size: 1.4rem; display: block; margin-bottom: 8px; }
+
+        .transliteration {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+        }
+        .transliteration.show { display: block; }
+
+        .options { display: grid; gap: 10px; margin-bottom: 15px; }
+        .option-btn {
+            padding: 12px 16px;
+            border: 2px solid var(--border-color);
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+        .option-btn:hover { border-color: var(--si-color); background: #f8f9fa; }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.incorrect { background: #f8d7da; border-color: var(--accent); color: #721c24; }
+        .option-btn.disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .grammar-hint {
+            background: #fff3cd;
+            border-left: 4px solid var(--warning);
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 4px;
+            display: none;
+            font-size: 0.9rem;
+        }
+        .grammar-hint.show { display: block; }
+        .grammar-hint h4 { margin-top: 0; color: #856404; font-size: 1rem; }
+        .word-breakdown div { margin-bottom: 4px; }
+        .word-breakdown .word { font-family: 'Noto Sans Sinhala', sans-serif; color: var(--si-color); font-weight: 500; }
+        .word-breakdown .meaning { color: #7f8c8d; }
+
+        .action-buttons { display: flex; gap: 8px; justify-content: center; margin-top: 15px; flex-wrap: wrap; }
+        .action-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+        .action-btn.primary { background: var(--si-color); color: white; }
+        .action-btn.primary:hover { background: #0d1657; }
+        .action-btn.secondary { background: #ecf0f1; color: var(--primary-text); }
+        .action-btn.secondary:hover { background: #d5dbdb; }
+        .action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .toggle-translit {
+            background: none;
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .completion-screen {
+            text-align: center;
+            padding: 30px;
+        }
+        .completion-screen h3 {
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        /* ====== КУБИКИ ====== */
+        .cubes-area {
+            min-height: 80px;
+            padding: 15px;
+            border: 2px dashed var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background: #fafbfc;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .cubes-area.correct-area { border-color: var(--success); background: #f0fff4; }
+        .cubes-area.incorrect-area { border-color: var(--accent); background: #fff5f5; }
+
+        .cube-word {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            padding: 10px 16px;
+            background: white;
+            border: 2px solid var(--si-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            color: var(--si-color);
+            transition: all 0.2s;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        }
+        .cube-word:hover { background: #e8eaf6; transform: translateY(-2px); }
+        .cube-word.used { opacity: 0.3; cursor: not-allowed; }
+        .cube-word.in-answer { background: var(--si-color); color: white; }
+
+        .cubes-prompt {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .cubes-status {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .cubes-status.success { background: #d4edda; color: #155724; }
+        .cubes-status.error { background: #f8d7da; color: #721c24; }
+
+        /* ====== ТАБЛИЦЫ ====== */
+        .tables-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .tables-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        .toolbar-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .toolbar-btn:hover { background: #f8f9fa; border-color: var(--si-color); }
+        .toolbar-btn.active { background: var(--si-color); color: white; border-color: var(--si-color); }
+
+        .topic-tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            padding: 4px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .topic-tab {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+            color: var(--primary-text);
+        }
+        .topic-tab:hover { background: white; }
+        .topic-tab.active { background: var(--si-color); color: white; }
+
+        .accordion-item {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+            user-select: none;
+        }
+        .accordion-header:hover { background: #ecf0f1; }
+        .accordion-title { font-weight: 500; font-size: 0.95rem; color: var(--header-bg); }
+        .accordion-meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        .accordion-meta a { color: var(--en-color); text-decoration: none; }
+        .accordion-arrow { transition: transform 0.3s; font-size: 0.9rem; }
+        .accordion-item.open .accordion-arrow { transform: rotate(180deg); }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-item.open .accordion-content { max-height: 5000px; }
+
+        .compact-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .compact-table th {
+            background: #ecf0f1;
+            padding: 8px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--header-bg);
+            position: sticky;
+            top: 0;
+        }
+        .compact-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+        .compact-table tr:last-child td { border-bottom: none; }
+        .compact-table tr:hover { background: #f8f9fa; }
+        .compact-table .si {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            color: var(--si-color);
+            font-size: 1.05rem;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        .compact-table .si-translit {
+            display: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.78rem;
+            color: #8e44ad;
+            font-style: italic;
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+        .compact-table.show-translit .si-translit {
+            display: block;
+        }
+        .compact-table .en { color: var(--en-color); font-style: italic; }
+        .compact-table .ru { color: var(--ru-color); }
+
+        .no-results { text-align: center; padding: 30px; color: #7f8c8d; font-style: italic; }
+
+        .article-legend {
+            background: #e8f5e9;
+            border-left: 4px solid var(--success);
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+        }
+        .article-legend strong { color: var(--success); }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            header h1 { font-size: 1.4rem; }
+            .mode-buttons { flex-direction: column; }
+            .stats { flex-direction: column; gap: 8px; }
+            .compact-table td, .compact-table th { padding: 6px 8px; font-size: 0.82rem; }
+            .compact-table .si { font-size: 1rem; }
+            .cube-word { padding: 8px 12px; font-size: 0.95rem; }
+            .table-filter { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>සිංහල ඉගෙනීම · Изучение сингальского</h1>
+    <p>Тренажер + справочник таблиц · Видео 1 и Видео 2 (финальная версия)</p>
+</header>
+
+<div class="main-tabs">
+    <button class="main-tab active" data-section="trainer">🎯 Тренажер</button>
+    <button class="main-tab" data-section="tables">📚 Таблицы</button>
+</div>
+
+<!-- ========== ТРЕНАЖЕР ========== -->
+<div class="main-section active" id="trainer">
+    <div class="controls">
+        <h3>Настройки тренировки</h3>
+        <div class="control-group">
+            <label>Режим:</label>
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="si-ru">📖 Сингальский → Русский (6 вариантов)</button>
+                <button class="mode-btn" data-mode="ru-si">🔤 Русский → Сингальский (6 вариантов)</button>
+                <button class="mode-btn" data-mode="cubes">🎲 Кубики (собери предложение)</button>
+            </div>
+        </div>
+        <div class="control-group">
+            <div class="filter-header">
+                <label>Таблицы для тренировки:</label>
+                <div class="filter-actions">
+                    <button class="filter-action-btn" id="selectAllTables">✓ Выбрать все</button>
+                    <button class="filter-action-btn" id="deselectAllTables">✗ Снять все</button>
+                </div>
+            </div>
+            <div class="table-filter" id="tableFilter"></div>
+        </div>
+        <div class="error-filter">
+            <input type="checkbox" id="errorsOnlyCheckbox">
+            <label for="errorsOnlyCheckbox">⚠️ Повторять только ошибки</label>
+        </div>
+        <div class="stats">
+            <div class="stat-item"><div class="stat-value" id="correctCount">0</div><div class="stat-label">Правильно</div></div>
+            <div class="stat-item"><div class="stat-value" id="incorrectCount">0</div><div class="stat-label">Ошибки</div></div>
+            <div class="stat-item"><div class="stat-value" id="accuracy">0%</div><div class="stat-label">Точность</div></div>
+            <button class="reset-stats-btn" id="resetStats">🗑 Сбросить статистику</button>
+        </div>
+    </div>
+
+    <div class="trainer">
+        <div class="question-counter" id="questionCounter">Вопрос 1 из 10</div>
+        <div class="question-text" id="questionText"></div>
+        <button class="toggle-translit" id="toggleTranslit">Показать транслитерацию</button>
+        <div class="transliteration" id="transliteration"></div>
+        
+        <!-- Обычные варианты -->
+        <div id="optionsContainer">
+            <div class="options" id="options"></div>
+        </div>
+        
+        <!-- Кубики -->
+        <div id="cubesContainer" style="display:none;">
+            <div class="cubes-prompt" id="cubesPrompt"></div>
+            <div class="cubes-status" id="cubesStatus" style="display:none;"></div>
+            <div class="cubes-area" id="answerArea"></div>
+            <div style="text-align:center; margin: 10px 0; color: #7f8c8d; font-size: 0.85rem;">↓ Доступные слова (кликните, чтобы добавить) ↓</div>
+            <div class="cubes-area" id="wordsPool"></div>
+        </div>
+
+        <div class="grammar-hint" id="grammarHint">
+            <h4>📚 Грамматический разбор</h4>
+            <div class="word-breakdown" id="wordBreakdown"></div>
+        </div>
+        <div class="action-buttons">
+            <button class="action-btn secondary" id="showHint">💡 Подсказка</button>
+            <button class="action-btn secondary" id="checkCubes" style="display:none;">✓ Проверить</button>
+            <button class="action-btn secondary" id="resetCubes" style="display:none;">↺ Сбросить</button>
+            <button class="action-btn primary" id="nextQuestion">Далее ➔</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== ТАБЛИЦЫ ========== -->
+<div class="main-section" id="tables">
+    <div class="tables-section">
+        <div class="article-legend">
+            <strong>📘 Правило неопределённого артикля:</strong> Если у существительного стоит суффикс неопределённости (<code>-ක්</code>, <code>-යෙක්</code>, <code>-එක්</code>, <code>-අක්</code>), в русском переводе добавляется пометка <em>(какой-то / некий / один)</em> с согласованием по роду и падежу. Исключения: неисчисляемые (සල්ලි) и идиомы (ඉඩක් නෑ).
+        </div>
+        <div class="tables-toolbar">
+            <input type="text" class="search-input" id="tableSearch" placeholder="🔍 Поиск по сингальскому, английскому, русскому, транслитерации или заметкам...">
+            <button class="toolbar-btn" id="toggleTableTranslit">🔤 Транскрипция</button>
+            <button class="toolbar-btn" id="expandAll">Развернуть все</button>
+            <button class="toolbar-btn" id="collapseAll">Свернуть все</button>
+        </div>
+        <div class="topic-tabs" id="topicTabs">
+            <button class="topic-tab active" data-topic="all">Все</button>
+            <button class="topic-tab" data-topic="book">📖 Книга</button>
+            <button class="topic-tab" data-topic="teacher">👨‍🏫 Учитель</button>
+            <button class="topic-tab" data-topic="car">🚗 Машина</button>
+            <button class="topic-tab" data-topic="patient">🏥 Пациент</button>
+            <button class="topic-tab" data-topic="problem">💭 Проблема</button>
+            <button class="topic-tab" data-topic="police">👮 Полиция</button>
+            <button class="topic-tab" data-topic="room">🛏 Комната</button>
+            <button class="topic-tab" data-topic="principal">🎓 Директор</button>
+            <button class="topic-tab" data-topic="bag">👜 Сумка</button>
+            <button class="topic-tab" data-topic="money">💰 Деньги</button>
+        </div>
+        <div id="tablesAccordion"></div>
+    </div>
+</div>
+
+<footer style="text-align: center; margin-top: 30px; color: #95a5a6; font-size: 0.85rem;">
+    <p>Учебные материалы по сингальскому языку · Шри-Ланка 🇱🇰</p>
+</footer>
+
+<script>
+// ============ ДАННЫЕ ТАБЛИЦ (ВСЕ из Видео 1 + Видео 2) ============
+const tablesData = [
+    // ============ ВИДЕО 1 ============
+    { id: 1, topic: 'police', title: 'Полиция (отрицание)', timestamp: '04:41', video: 1,
+      rows: [
+        { si: 'පොලිස් නිලධාරියා', translit: 'polis niladhāriyā', en: 'The police officer', ru: 'Офицер полиции',
+          grammar: { breakdown: [{word:'පොලිස්',translit:'polis',meaning:'полиция'},{word:'නිලධාරියා',translit:'niladhāriyā',meaning:'офицер (опред.)'}], notes: 'Суффикс -යā — определенная форма' }},
+        { si: 'පොලිස් නිලධාරියෙක්', translit: 'polis niladhāriyek', en: 'A police officer', ru: 'Офицер полиции (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'නිලධාරියෙක්',translit:'niladhāriyek',meaning:'офицер (неопред.)'}], notes: 'Суффикс -එක් — неопределённая форма. В русском — пометка "(какой-то / некий / один)"' }},
+        { si: 'පොලිස් නිලධාරියා පාරේ නෑ.', translit: 'polis niladhāriyā pārē nā.', en: "The police officer isn't on the road", ru: 'Офицера полиции на дороге нет',
+          grammar: { breakdown: [{word:'පාරේ',translit:'pārē',meaning:'на дороге (локатив)'},{word:'නෑ',translit:'nā',meaning:'нет'}], notes: 'නෑ — отрицание бытия в настоящем' }},
+        { si: 'පාරේ පොලිස් නිලධාරියෙක් නෑ.', translit: 'pārē polis niladhāriyek nā.', en: "There isn't a police officer on the road", ru: 'На дороге нет офицера полиции (никакого)',
+          grammar: { breakdown: [{word:'නිලධාරියෙක්',translit:'niladhāriyek',meaning:'офицер (неопред.)'}], notes: 'Здесь -එක් в контексте отрицания: "нет никакого офицера"' }},
+        { si: 'අපිට පොලිස් නිලධාරියෙක් නෑ.', translit: 'apiṭa polis niladhāriyek nā.', en: "We don't have a police officer", ru: 'У нас нет офицера полиции (никакого)',
+          grammar: { breakdown: [{word:'අපිට',translit:'apiṭa',meaning:'нам (дательный)'}], notes: 'Дательный -ට для обладания: "у нас нет"' }},
+        { si: 'අපේ ප්‍රදේශයට පොලිස් නිලධාරියෙක් නෑ.', translit: 'apē pradēshayata polis niladhāriyek nā.', en: "Our area doesn't have a police officer", ru: 'В нашем районе нет офицера полиции (никакого)',
+          grammar: { breakdown: [{word:'ප්‍රදේශයට',translit:'pradēshayata',meaning:'в район (дат.)'}], notes: '' }},
+        { si: 'අපේ ප්‍රදේශයට පොලිස් නිලධාරියෙක් හිටියේ නෑ.', translit: 'apē pradēshayata polis niladhāriyek hiṭiyē nā.', en: "Our area didn't have a police officer", ru: 'В нашем районе не было офицера полиции (никакого)',
+          grammar: { breakdown: [{word:'හිටියේ නෑ',translit:'hiṭiyē nā',meaning:'не было (прош.)'}], notes: 'Прошедшее отрицание: -යේ නෑ' }},
+        { si: 'පොලිස් නිලධාරියෙක් හිටියේ නෑ.', translit: 'polis niladhāriyek hiṭiyē nā.', en: "There wasn't a police officer", ru: 'Не было никакого офицера полиции',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා හිටියේ නෑ.', translit: 'polis niladhāriyā hiṭiyē nā.', en: "The police officer wasn't there", ru: 'Полицейского там не было',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා ඉන්නේ නැතිවෙයි.', translit: 'polis niladhāriyā innē nætiwei.', en: "The police officer won't be there", ru: 'Полицейского там не будет',
+          grammar: { breakdown: [{word:'නැතිවෙයි',translit:'nætiwei',meaning:'не будет'}], notes: 'Будущее отрицание' }},
+        { si: 'පොලිස් නිලධාරියා පාරේ ඉන්නේ නැතිවෙයි.', translit: 'polis niladhāriyā pārē innē nætiwei.', en: "The police officer won't be on the road", ru: 'Полицейского на дороге не будет',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පාරේ පොලිස් නිලධාරියෙක් ඉන්නේ නැතිවෙයි.', translit: 'pārē polis niladhāriyek innē nætiwei.', en: "There won't be a police officer on the road", ru: 'На дороге не будет никакого офицера полиции',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට පොලිස් නිලධාරියෙක් ඉන්නේ නැතිවෙයි.', translit: 'apiṭa polis niladhāriyek innē nætiwei.', en: "We won't have a police officer", ru: 'У нас не будет никакого офицера полиции',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 2, topic: 'police', title: 'Честность и контроль', timestamp: '06:16', video: 1,
+      rows: [
+        { si: 'පොලිස් නිලධාරියා අවංක නෑ.', translit: 'polis niladhāriyā avaṁka nā.', en: "The police officer isn't honest", ru: 'Офицер полиции не честен',
+          grammar: { breakdown: [{word:'අවංක',translit:'avaṁka',meaning:'честный'}], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා අවංක වුණේ නෑ.', translit: 'polis niladhāriyā avaṁka vuṇē nā.', en: "The police officer wasn't honest", ru: 'Офицер полиции не был честен',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා අවංක වෙන්නේ නැතිවෙයි.', translit: 'polis niladhāriyā avaṁka vennē nætiwei.', en: "The police officer won't be honest", ru: 'Офицер полиции не будет честным',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'හසුරවනවා', translit: 'hasuravanavā', en: 'control', ru: 'контролирует',
+          grammar: { breakdown: [{word:'හසුරවනවා',translit:'hasuravanavā',meaning:'контролирует (наст.)'}], notes: 'Настоящее время: корень + -නවා' }},
+        { si: 'හැසිරෙවුවා', translit: 'hæsirevuvā', en: 'controlled', ru: 'проконтролировал',
+          grammar: { breakdown: [{word:'හැසිරෙවුවා',translit:'hæsirevuvā',meaning:'проконтролировал (прош.)'}], notes: 'Прошедшее: корень + -ුවා' }},
+        { si: 'හසුරවලා', translit: 'hasuravalā', en: 'having controlled', ru: 'проконтролировав',
+          grammar: { breakdown: [{word:'හසුරවලා',translit:'hasuravalā',meaning:'проконтролировав (дееприч.)'}], notes: 'Деепричастие: корень + -ලා. НЕ причастие!' }},
+        { si: 'පොලිස් නිලධාරියා පාරේ වාහන හසුරවන්නේ නෑ.', translit: 'polis niladhāriyā pārē vāhana hasuravannē nā.', en: "The police officer doesn't control vehicles on the road", ru: 'Офицер полиции не контролирует транспорт на дороге',
+          grammar: { breakdown: [{word:'වාහන',translit:'vāhana',meaning:'транспорт'},{word:'හසුරවන්නේ නෑ',translit:'hasuravannē nā',meaning:'не контролирует'}], notes: 'Отрицание настоящего: -න්නේ නෑ' }},
+        { si: 'අපි පාරේ වාහන හසුරවන්නේ නෑ.', translit: 'api pārē vāhana hasuravannē nā.', en: "We don't control vehicles on the road", ru: 'Мы не контролируем транспорт на дороге',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වාහන හසුරවන්නේ නෑ.', translit: 'vāhana hasuravannē nā.', en: "The vehicles aren't controlled", ru: 'Транспорт не контролируется',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වාහන හැසිරෙවුවේ නෑ.', translit: 'vāhana hæsirevuvē nā.', en: "The vehicles weren't controlled", ru: 'Транспорт не контролировался',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා විසින් වාහන හැසිරෙවුවේ නෑ.', translit: 'polis niladhāriyā visin vāhana hæsirevuvē nā.', en: "The vehicles weren't controlled by the police officer", ru: 'Транспорт не контролировался офицером полиции',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творительный)'}], notes: 'Творительный -විසින් для пассива' }},
+        { si: 'අපි වාහන හැසිරෙවුවේ නෑ.', translit: 'api vāhana hæsirevuvē nā.', en: "We didn't control vehicles", ru: 'Мы не контролировали транспорт',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියා වාහන හැසිරෙවුවේ නෑ.', translit: 'polis niladhāriyā vāhana hæsirevuvē nā.', en: "The police officer didn't control vehicles", ru: 'Офицер полиции не контролировал транспорт',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 3, topic: 'police', title: 'Модальность (полиция)', timestamp: '07:46', video: 1,
+      rows: [
+        { si: 'පොලිස් නිලධාරියා වාහන හසුරවන්නේ නැතිවෙයි.', translit: 'polis niladhāriyā vāhana hasuravannē nætiwei.', en: "The police officer won't control vehicles", ru: 'Офицер полиции не будет контролировать транспорт',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වාහන හසුරවන්නේ නැතිවෙයි.', translit: 'vāhana hasuravannē nætiwei.', en: "The vehicles won't be controlled", ru: 'Транспорт не будет контролироваться',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොලිස් නිලධාරියාට වාහන හසුරවන්න බෑ.', translit: 'polis niladhāriyāṭa vāhana hasuravanna bā.', en: "The police officer can't control vehicles", ru: 'Офицер полиции не может контролировать транспорт',
+          grammar: { breakdown: [{word:'නිලධාරියාට',translit:'niladhāriyāṭa',meaning:'офицеру (дат.)'},{word:'බෑ',translit:'bā',meaning:'нельзя/не может'}], notes: 'බෑ требует дательного падежа субъекта' }},
+        { si: 'පොලිස් නිලධාරියාට වාහන හසුරවන්න බැරිවුණා.', translit: 'polis niladhāriyāṭa vāhana hasuravanna bæri vuṇā.', en: "The police officer couldn't control vehicles", ru: 'Офицер полиции не мог контролировать транспорт',
+          grammar: { breakdown: [{word:'බැරිවුණා',translit:'bæri vuṇā',meaning:'не мог (прош.)'}], notes: 'Прошедшее от බෑ' }},
+        { si: 'පොලිස් නිලධාරියාට වාහන හසුරවන්න ඉඩක් නෑ.', translit: 'polis niladhāriyāṭa vāhana hasuravanna iḍak nā.', en: "The police officer may not control vehicles", ru: 'У офицера полиции нет возможности контролировать транспорт',
+          grammar: { breakdown: [{word:'ඉඩක් නෑ',translit:'iḍak nā',meaning:'нет возможности'}], notes: 'Исключение: идиома "ඉඩක් නෑ" — НЕ переводим как "какой-то", это устойчивое выражение' }},
+        { si: 'පොලිස් නිලධාරියා වාහන හැසිරවිය යුතු නෑ.', translit: 'polis niladhāriyā vāhana hæsiraviya yutu nā.', en: "The police officer shouldn't control vehicles", ru: 'Офицер полиции не должен контролировать транспорт',
+          grammar: { breakdown: [{word:'යුතු නෑ',translit:'yutu nā',meaning:'не должен'}], notes: 'Долженствование: -යුතු + නෑ' }},
+        { si: 'පොලිස් නිලධාරියා වාහන හසුරවන්න ඕනි නෑ.', translit: 'polis niladhāriyā vāhana hasuravanna oni nā.', en: "The police officer need not control vehicles", ru: 'Офицеру полиции не нужно контролировать транспорт',
+          grammar: { breakdown: [{word:'ඕනි නෑ',translit:'oni nā',meaning:'не нужно'}], notes: '' }}
+    ]},
+    { id: 7, topic: 'room', title: 'Комната', timestamp: '13:31', video: 1,
+      rows: [
+        { si: 'කාමරය', translit: 'kāmaraya', en: 'The room', ru: 'Комната (определённая)',
+          grammar: { breakdown: [{word:'කාමරය',translit:'kāmaraya',meaning:'комната (опред.)'}], notes: 'Суффикс -ය — определенная форма' }},
+        { si: 'කාමරයක්', translit: 'kāmarayak', en: 'A room', ru: 'Комната (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'කාමරයක්',translit:'kāmarayak',meaning:'комната (неопред.)'}], notes: 'Суффикс -යක් — неопределённая. Пометка "(какая-то / некая / одна)"' }},
+        { si: 'කාමර (නිශ්චිත)', translit: 'kāmara (nishchitha)', en: 'The rooms', ru: 'Комнаты (определённые)',
+          grammar: { breakdown: [{word:'කාමර',translit:'kāmara',meaning:'комнаты'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Множественное число, определённая форма' }},
+        { si: 'කාමර (අවිනිශ්චිත)', translit: 'kāmara (avinishchitha)', en: 'Rooms', ru: 'Комнаты (неопределённые)',
+          grammar: { breakdown: [{word:'කාමර',translit:'kāmara',meaning:'комнаты'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: 'Множественное число, неопределённая форма' }},
+        { si: 'කාමරය නෑ.', translit: 'kāmaraya nā.', en: "The room isn't there", ru: 'Комнаты там нет',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරයක් නෑ.', translit: 'kāmarayak nā.', en: "There isn't a room", ru: 'Там нет комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට කාමරයක් නෑ.', translit: 'apiṭa kāmarayak nā.', en: "We don't have a room", ru: 'У нас нет комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල්ට කාමරයක් නෑ.', translit: 'nimalṭa kāmarayak nā.', en: "Nimal doesn't have a room", ru: 'У Нимала нет комнаты (никакой)',
+          grammar: { breakdown: [{word:'නිමල්ට',translit:'nimalṭa',meaning:'Нималу (дат.)'}], notes: 'Дательный -ට для обладания' }},
+        { si: 'නිමල්ට වෙනමම කාමරයක් නෑ.', translit: 'nimalṭa venamam kāmarayak nā.', en: "Nimal doesn't have a separate room", ru: 'У Нимала нет отдельной комнаты (никакой)',
+          grammar: { breakdown: [{word:'වෙනමම',translit:'venamam',meaning:'отдельный'}], notes: '' }},
+        { si: 'නිමල්ට කාමරයක් තිබ්බේ නෑ.', translit: 'nimalṭa kāmarayak tibbē nā.', en: "Nimal didn't have a room", ru: 'У Нимала не было комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරයක් තිබ්බේ නෑ.', translit: 'kāmarayak tibbē nā.', en: "There wasn't a room", ru: 'Там не было комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය තිබ්බේ නෑ.', translit: 'kāmaraya tibbē nā.', en: "The room wasn't there", ru: 'Комнаты там не было',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය නැතිවෙයි.', translit: 'kāmaraya nætiwei.', en: "The room won't be there", ru: 'Комнаты там не будет',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරයක් නැතිවෙයි.', translit: 'kāmarayak nætiwei.', en: "There won't be a room", ru: 'Комнаты (никакой) не будет',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට කාමරයක් නැතිවෙයි.', translit: 'apiṭa kāmarayak nætiwei.', en: "We won't have a room", ru: 'У нас не будет комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 8, topic: 'room', title: 'Уборка комнаты', timestamp: '15:11', video: 1,
+      rows: [
+        { si: 'අපිට වෙනමම කාමරයක් නැතිවෙයි.', translit: 'apiṭa venamam kāmarayak nætiwei.', en: "We won't have a separate room", ru: 'У нас не будет отдельной комнаты (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය සුවපහසු නෑ.', translit: 'kāmaraya suwapahasu nā.', en: "The room isn't comfortable", ru: 'Комната не удобная',
+          grammar: { breakdown: [{word:'සුවපහසු',translit:'suwapahasu',meaning:'удобный/комфортный'}], notes: '' }},
+        { si: 'කාමරය සුවපහසු වුණේ නෑ.', translit: 'kāmaraya suwapahasu vuṇē nā.', en: "The room wasn't comfortable", ru: 'Комната не была удобной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය සුවපහසු වෙන්නේ නැතිවෙයි.', translit: 'kāmaraya suwapahasu vennē nætiwei.', en: "The room won't be comfortable", ru: 'Комната не будет комфортной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පිරිසිදු කරනවා', translit: 'pirisidu karanavā', en: 'clean', ru: 'убирает',
+          grammar: { breakdown: [{word:'පිරිසිදු',translit:'pirisidu',meaning:'чистый'},{word:'කරනවා',translit:'karanavā',meaning:'делает'}], notes: 'Составной глагол' }},
+        { si: 'පිරිසිදු කළා', translit: 'pirisidu kaḷā', en: 'cleaned', ru: 'убрал',
+          grammar: { breakdown: [{word:'කළා',translit:'kaḷā',meaning:'сделал (прош.)'}], notes: '' }},
+        { si: 'පිරිසිදු කරලා', translit: 'pirisidu karalā', en: 'having cleaned', ru: 'убрав',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие: "убрав", НЕ "убранный"!' }},
+        { si: 'මම කාමරය පිරිසිදු කරන් නෑ.', translit: 'mama kāmaraya pirisidu karan nā.', en: "I don't clean the room", ru: 'Я не убираю комнату',
+          grammar: { breakdown: [{word:'කරන් නෑ',translit:'karan nā',meaning:'не убираю'}], notes: 'Разговорная форма -න් නෑ' }},
+        { si: 'මම මගේ කාමරය පිරිසිදු කරන් නෑ.', translit: 'mama mage kāmaraya pirisidu karan nā.', en: "I don't clean my room", ru: 'Я не убираю свою комнату',
+          grammar: { breakdown: [{word:'මගේ',translit:'mage',meaning:'моя (родит.)'}], notes: '' }},
+        { si: 'නිමල් ඔහුගේ කාමරය පිරිසිදු කරන් නෑ.', translit: 'nimal ohuge kāmaraya pirisidu karan nā.', en: "Nimal doesn't clean his room", ru: 'Нимал не убирает свою комнату',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය පිරිසිදු කරන් නෑ.', translit: 'kāmaraya pirisidu karan nā.', en: "The room isn't cleaned", ru: 'Комната не убирается',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය පිරිසිදු කලේ නෑ.', translit: 'kāmaraya pirisidu kalē nā.', en: "The room wasn't cleaned", ru: 'Комната не была убрана',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් විසින් කාමරය පිරිසිදු කලේ නෑ.', translit: 'nimal visin kāmaraya pirisidu kalē nā.', en: "The room wasn't cleaned by Nimal", ru: 'Комната не была убрана Нималом',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив с творительным' }}
+    ]},
+    { id: 9, topic: 'room', title: 'Модальность (комната)', timestamp: '16:46', video: 1,
+      rows: [
+        { si: 'මම මගේ කාමරය පිරිසිදු කලේ නෑ.', translit: 'mama mage kāmaraya pirisidu kalē nā.', en: "I didn't clean my room", ru: 'Я не убирал свою комнату',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් ඔහුගේ කාමරය පිරිසිදු කලේ නෑ.', translit: 'nimal ohuge kāmaraya pirisidu kalē nā.', en: "Nimal didn't clean his room", ru: 'Нимал не убирал свою комнату',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් ඔහුගේ කාමරය පිරිසිදු කරන් නැතිවෙයි.', translit: 'nimal ohuge kāmaraya pirisidu karan nætiwei.', en: "Nimal won't clean his room", ru: 'Нимал не будет убирать свою комнату',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාමරය පිරිසිදු කරන් නැතිවෙයි.', translit: 'kāmaraya pirisidu karan nætiwei.', en: "The room won't be cleaned", ru: 'Комната не будет убрана',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් විසින් කාමරය පිරිසිදු කරන් නැතිවෙයි.', translit: 'nimal visin kāmaraya pirisidu karan nætiwei.', en: "The room won't be cleaned by Nimal", ru: 'Комната не будет убрана Нималом',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල්ට කාමරය පිරිසිදු කරන්න බෑ.', translit: 'nimalṭa kāmaraya pirisidu karanna bā.', en: "Nimal can't clean the room", ru: 'Нимал не может убрать комнату',
+          grammar: { breakdown: [{word:'කරන්න බෑ',translit:'karanna bā',meaning:'не может сделать'}], notes: 'බෑ + дательный субъекта' }},
+        { si: 'නිමල්ට කාමරය පිරිසිදු කරන්න බැරිවුණා.', translit: 'nimalṭa kāmaraya pirisidu karanna bæri vuṇā.', en: "Nimal couldn't clean the room", ru: 'Нимал не мог убрать комнату',
+          grammar: { breakdown: [{word:'බැරිවුණා',translit:'bæri vuṇā',meaning:'не мог (прош.)'}], notes: '' }},
+        { si: 'නිමල්ට කාමරය පිරිසිදු කරන්න ඉඩක් නෑ.', translit: 'nimalṭa kāmaraya pirisidu karanna iḍak nā.', en: "Nimal may not clean the room", ru: 'У Нимала нет возможности убрать комнату',
+          grammar: { breakdown: [{word:'ඉඩක් නෑ',translit:'iḍak nā',meaning:'нет возможности'}], notes: 'Идиома: НЕ "какой-то", это устойчивое выражение' }},
+        { si: 'නිමල් කාමරය පිරිසිදු කලයුතු නෑ.', translit: 'nimal kāmaraya pirisidu kalayutu nā.', en: "Nimal shouldn't clean the room", ru: 'Нимал не должен убирать комнату',
+          grammar: { breakdown: [{word:'කලයුතු නෑ',translit:'kalayutu nā',meaning:'не должен делать'}], notes: '' }},
+        { si: 'නිමල් කාමරය පිරිසිදු කරන්න ඕනි නෑ.', translit: 'nimal kāmaraya pirisidu karanna oni nā.', en: "Nimal need not clean the room", ru: 'Нималу не нужно убирать комнату',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 13, topic: 'principal', title: 'Директор', timestamp: '22:56', video: 1,
+      rows: [
+        { si: 'විදුහල්පතිතුමා', translit: 'viduhalpatitumā', en: 'The principal', ru: 'Директор',
+          grammar: { breakdown: [{word:'විදුහල්පති',translit:'viduhalpati',meaning:'директор'},{word:'තුමා',translit:'tumā',meaning:'уваж.'}], notes: 'Суффикс уважения -තුමා' }},
+        { si: 'විදුහල්පතිවරයෙක්', translit: 'viduhalpativareyek', en: 'A principal', ru: 'Директор (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'වරයෙක්',translit:'vareyek',meaning:'(неопред.)'}], notes: 'Суффикс -යෙක් — неопределённая форма' }},
+        { si: 'විදුහල්පතිතුමා කාර්යාලයේ නෑ.', translit: 'viduhalpatitumā kāryālayē nā.', en: "The principal isn't in the office", ru: 'Директора нет в офисе',
+          grammar: { breakdown: [{word:'කාර්යාලයේ',translit:'kāryālayē',meaning:'в офисе (локат.)'}], notes: '' }},
+        { si: 'කාර්යාලයේ විදුහල්පතිවරයෙක් නෑ.', translit: 'kāryālayē viduhalpativareyek nā.', en: "There isn't a principal in the office", ru: 'В офисе нет директора (никакого)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට විදුහල්පතිවරයෙක් නෑ.', translit: 'apiṭa viduhalpativareyek nā.', en: "We don't have a principal", ru: 'У нас нет директора (никакого)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ පාසලට විදුහල්පතිවරයෙක් නෑ.', translit: 'apē pāsalata viduhalpativareyek nā.', en: "Our school doesn't have a principal", ru: 'В нашей школе нет директора (никакого)',
+          grammar: { breakdown: [{word:'පාසලට',translit:'pāsalata',meaning:'школе (дат.)'}], notes: '' }},
+        { si: 'අපේ පාසලට විදුහල්පතිවරයෙක් හිටියේ නෑ.', translit: 'apē pāsalata viduhalpativareyek hiṭiyē nā.', en: "Our school didn't have a principal", ru: 'В нашей школе не было директора (никакого)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර්යාලයේ විදුහල්පතිවරයෙක් හිටියේ නෑ.', translit: 'kāryālayē viduhalpativareyek hiṭiyē nā.', en: "There wasn't a principal in the office", ru: 'В офисе не было директора (никакого)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා කාර්යාලයේ හිටියේ නෑ.', translit: 'viduhalpatitumā kāryālayē hiṭiyē nā.', en: "The principal wasn't in the office", ru: 'Директора не было в офисе',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා කාර්යාලයේ ඉන්නේ නැතිවෙයි.', translit: 'viduhalpatitumā kāryālayē innē nætiwei.', en: "The principal won't be in the office", ru: 'Директора не будет в офисе',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර්යාලයේ විදුහල්පතිවරයෙක් ඉන්නේ නැතිවෙයි.', translit: 'kāryālayē viduhalpativareyek innē nætiwei.', en: "There won't be a principal in the office", ru: 'В офисе не будет никакого директора',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට විදුහල්පතිවරයෙක් ඉන්නේ නැතිවෙයි.', translit: 'apiṭa viduhalpativareyek innē nætiwei.', en: "We won't have a principal", ru: 'У нас не будет никакого директора',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 14, topic: 'principal', title: 'Советы директора', timestamp: '24:21', video: 1,
+      rows: [
+        { si: 'විදුහල්පතිතුමා නපුරු නෑ.', translit: 'viduhalpatitumā napuru nā.', en: "The principal isn't cruel", ru: 'Директор не жесток',
+          grammar: { breakdown: [{word:'නපුරු',translit:'napuru',meaning:'жестокий'}], notes: '' }},
+        { si: 'විදුහල්පතිතුමා නපුරු වුණේ නෑ.', translit: 'viduhalpatitumā napuru vuṇē nā.', en: "The principal wasn't cruel", ru: 'Директор не был жестоким',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා නපුරු වෙන්නේ නැතිවෙයි.', translit: 'viduhalpatitumā napuru vennē nætiwei.', en: "The principal won't be cruel", ru: 'Директор не будет жестоким',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'උපදෙස් දෙනවා', translit: 'upades denavā', en: 'advise', ru: 'советует',
+          grammar: { breakdown: [{word:'උපදෙස්',translit:'upades',meaning:'советы'},{word:'දෙනවා',translit:'denavā',meaning:'дает'}], notes: '' }},
+        { si: 'උපදෙස් දුන්නා', translit: 'upades dunā', en: 'advised', ru: 'посоветовал',
+          grammar: { breakdown: [{word:'උපදෙස්',translit:'upades',meaning:'советы'},{word:'දුන්නා',translit:'dunā',meaning:'дал (прош.)'}], notes: '' }},
+        { si: 'උපදෙස් දීලා', translit: 'upades dīlā', en: 'having advised', ru: 'посоветовав',
+          grammar: { breakdown: [{word:'උපදෙස්',translit:'upades',meaning:'советы'},{word:'දීලා',translit:'dīlā',meaning:'дав (дееприч.)'}], notes: 'Деепричастие' }},
+        { si: 'විදුහල්පතිතුමා අපිට උපදෙස් දෙන්නේ නෑ.', translit: 'viduhalpatitumā apiṭa upades dennē nā.', en: "The principal doesn't advise us", ru: 'Директор нам не советует',
+          grammar: { breakdown: [{word:'අපිට',translit:'apiṭa',meaning:'нам (дат.)'}], notes: '' }},
+        { si: 'අපිට උපදෙස් දෙන්නේ නෑ.', translit: 'apiṭa upades dennē nā.', en: "We aren't advised", ru: 'Нам не советуют',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා විසින් අපිට උපදෙස් දෙන්නේ නෑ.', translit: 'viduhalpatitumā visin apiṭa upades dennē nā.', en: "We aren't advised by the principal", ru: 'Нам не советует директор',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා විසින් අපිට උපදෙස් දුන්නේ නෑ.', translit: 'viduhalpatitumā visin apiṭa upades dunnē nā.', en: "We weren't advised by the principal", ru: 'Нам не советовал директор',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා අපිට උපදෙස් දුන්නේ නෑ.', translit: 'viduhalpatitumā apiṭa upades dunnē nā.', en: "The principal didn't advise us", ru: 'Директор нам не советовал',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා අපිට උපදෙස් දෙන්නේ නැතිවෙයි.', translit: 'viduhalpatitumā apiṭa upades dennē nætiwei.', en: "The principal won't advise us", ru: 'Директор нам не будет советовать',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට උපදෙස් දෙන්නේ නැතිවෙයි.', translit: 'apiṭa upades dennē nætiwei.', en: "We won't be advised", ru: 'Нам не будут советовать',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විදුහල්පතිතුමා විසින් අපිට උපදෙස් දෙන්නේ නැතිවෙයි.', translit: 'viduhalpatitumā visin apiṭa upades dennē nætiwei.', en: "We won't be advised by the principal", ru: 'Нам не будет советовать директор',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 15, topic: 'principal', title: 'Модальность (директор)', timestamp: '25:51', video: 1,
+      rows: [
+        { si: 'විදුහල්පතිතුමාට අපිට උපදෙස් දෙන්න බෑ.', translit: 'viduhalpatitumāṭa apiṭa upades denna bā.', en: "The principal can't advise us", ru: 'Директор не может нам посоветовать',
+          grammar: { breakdown: [{word:'දෙන්න බෑ',translit:'denna bā',meaning:'не может дать'}], notes: '' }},
+        { si: 'විදුහල්පතිතුමාට අපිට උපදෙස් දෙන්න බැරිවුණා.', translit: 'viduhalpatitumāṭa apiṭa upades denna bæri vuṇā.', en: "The principal couldn't advise us", ru: 'Директор не мог нам посоветовать',
+          grammar: { breakdown: [{word:'බැරිවුණා',translit:'bæri vuṇā',meaning:'не мог'}], notes: '' }},
+        { si: 'විදුහල්පතිතුමාට අපිට උපදෙස් දෙන්න ඉඩක් නෑ.', translit: 'viduhalpatitumāṭa apiṭa upades denna iḍak nā.', en: "The principal may not advise us", ru: 'У директора нет возможности нам посоветовать',
+          grammar: { breakdown: [{word:'ඉඩක් නෑ',translit:'iḍak nā',meaning:'нет возможности'}], notes: 'Идиома: НЕ "какой-то"' }},
+        { si: 'විදුහල්පතිතුමා අපිට උපදෙස් දියයුතු නෑ.', translit: 'viduhalpatitumā apiṭa upades diyayutu nā.', en: "The principal shouldn't advise us", ru: 'Директор не должен консультировать нас',
+          grammar: { breakdown: [{word:'දියයුතු නෑ',translit:'diyayutu nā',meaning:'не должен дать'}], notes: '' }},
+        { si: 'විදුහල්පතිතුමා අපිට උපදෙස් දෙන්න ඕනි නෑ.', translit: 'viduhalpatitumā apiṭa upades denna oni nā.', en: "The principal need not advise us", ru: 'Директору не нужно советовать нам',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 19, topic: 'bag', title: 'Сумка', timestamp: '30:41', video: 1,
+      rows: [
+        { si: 'බෑග් එක', translit: 'bæg eka', en: 'The bag', ru: 'Сумка',
+          grammar: { breakdown: [{word:'බෑග්',translit:'bæg',meaning:'сумка'},{word:'එක',translit:'eka',meaning:'(опред.)'}], notes: 'Заимствование из англ. "bag"' }},
+        { si: 'බෑග් එකක්', translit: 'bæg ekak', en: 'A bag', ru: 'Сумка (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'එකක්',translit:'ekak',meaning:'(неопред.)'}], notes: 'Суффикс -අක් — неопределённая форма' }},
+        { si: 'බෑග් එක මගෙ ලඟ නෑ.', translit: 'bæg eka mage laṅga nā.', en: "The bag isn't with me", ru: 'Сумка не со мной',
+          grammar: { breakdown: [{word:'මගෙ ලඟ',translit:'mage laṅga',meaning:'у меня / возле меня'}], notes: 'ලඟ — "возле, при"' }},
+        { si: 'මගේ ලඟ බෑග් එකක් නෑ.', translit: 'mage laṅga bæg ekak nā.', en: "There isn't a bag with me", ru: 'Со мной нет сумки (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට බෑග් එකක් නෑ.', translit: 'maṭa bæg ekak nā.', en: "I don't have a bag", ru: 'У меня нет сумки (никакой)',
+          grammar: { breakdown: [{word:'මට',translit:'maṭa',meaning:'мне (дат.)'}], notes: '' }},
+        { si: 'මගේ යාලුවට බෑග් එකක් නෑ.', translit: 'mage yāluvata bæg ekak nā.', en: "My friend doesn't have a bag", ru: 'У моего друга нет сумки (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ යාලුවට බෑග් එකක් තිබ්බේ නෑ.', translit: 'mage yāluvata bæg ekak tibbē nā.', en: "My friend didn't have a bag", ru: 'У моего друга не было сумки (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ ලඟ බෑග් එකක් තිබ්බේ නෑ.', translit: 'mage laṅga bæg ekak tibbē nā.', en: "There wasn't a bag with me", ru: 'Со мной не было сумки (никакой)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක මගෙ ලඟ තිබ්බේ නෑ.', translit: 'bæg eka mage laṅga tibbē nā.', en: "The bag wasn't with me", ru: 'Сумка была не со мной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක මගෙ ලඟ තියෙන්නේ නැතිවෙයි.', translit: 'bæg eka mage laṅga tiyennē nætiwei.', en: "The bag won't be with me", ru: 'Сумка не будет со мной',
+          grammar: { breakdown: [{word:'තියෙන්නේ නැතිවෙයි',translit:'tiyennē nætiwei',meaning:'не будет находиться'}], notes: '' }},
+        { si: 'මගේ ලඟ බෑග් එකක් තියෙන්නේ නැතිවෙයි.', translit: 'mage laṅga bæg ekak tiyennē nætiwei.', en: "There won't be a bag with me", ru: 'Со мной не будет никакой сумки',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට බෑග් එකක් තියෙන්නේ නැතිවෙයි.', translit: 'maṭa bæg ekak tiyennē nætiwei.', en: "I won't have a bag", ru: 'У меня не будет никакой сумки',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ යාලුවට බෑග් එකක් තියෙන්නේ නැතිවෙයි.', translit: 'mage yāluvata bæg ekak tiyennē nætiwei.', en: "My friend won't have a bag", ru: 'У моего друга не будет никакой сумки',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇයට බෑග් එකක් තියෙන්නේ නැතිවෙයි.', translit: 'æyaṭa bæg ekak tiyennē nætiwei.', en: "She won't have a bag", ru: 'У неё не будет никакой сумки',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 20, topic: 'bag', title: 'Открытие сумки', timestamp: '32:16', video: 1,
+      rows: [
+        { si: 'බෑග් එක බර නෑ.', translit: 'bæg eka bara nā.', en: "The bag isn't heavy", ru: 'Сумка не тяжёлая',
+          grammar: { breakdown: [{word:'බර',translit:'bara',meaning:'тяжёлый'}], notes: '' }},
+        { si: 'බෑග් එක බර වුණේ නෑ.', translit: 'bæg eka bara vuṇē nā.', en: "The bag wasn't heavy", ru: 'Сумка не была тяжёлой',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක බර වෙන්නේ නැතිවෙයි.', translit: 'bæg eka bara vennē nætiwei.', en: "The bag won't be heavy", ru: 'Сумка не будет тяжёлой',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විවෘත කරනවා', translit: 'vivṛta karanavā', en: 'open', ru: 'открывает',
+          grammar: { breakdown: [{word:'විවෘත',translit:'vivṛta',meaning:'открытый'},{word:'කරනවා',translit:'karanavā',meaning:'делает'}], notes: 'Литературная форма' }},
+        { si: 'අරිනවා', translit: 'arinavā', en: 'open (colloquial)', ru: 'открывает (разговорное)',
+          grammar: { breakdown: [{word:'අරිනවා',translit:'arinavā',meaning:'открывает (разг.)'}], notes: 'Разговорная форма' }},
+        { si: 'විවෘත කළා', translit: 'vivṛta kaḷā', en: 'opened', ru: 'открыл',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'විවෘත කරලා', translit: 'vivṛta karalā', en: 'having opened', ru: 'открыв',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие' }},
+        { si: 'මම බෑග් එක අරින්නේ නෑ.', translit: 'mama bæg eka arinnē nā.', en: "I don't open the bag", ru: 'Я не открываю сумку',
+          grammar: { breakdown: [{word:'අරින්නේ නෑ',translit:'arinnē nā',meaning:'не открываю'}], notes: '' }},
+        { si: 'නිමල් බෑග් එක අරින්නේ නෑ.', translit: 'nimal bæg eka arinnē nā.', en: "Nimal doesn't open the bag", ru: 'Нимал не открывает сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක අරින්නේ නෑ.', translit: 'bæg eka arinnē nā.', en: "The bag isn't opened", ru: 'Сумка не открывается',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් විසින් බෑග් එක අරින්නේ නෑ.', translit: 'nimal visin bæg eka arinnē nā.', en: "The bag isn't opened by Nimal", ru: 'Сумка не открывается Нималом',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක ඇරියේ නෑ.', translit: 'bæg eka æriyē nā.', en: "The bag wasn't opened", ru: 'Сумка не была открыта',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම බෑග් එක ඇරියේ නෑ.', translit: 'mama bæg eka æriyē nā.', en: "I didn't open the bag", ru: 'Я не открывал сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'නිමල් බෑග් එක ඇරියේ නෑ.', translit: 'nimal bæg eka æriyē nā.', en: "Nimal didn't open the bag", ru: 'Нимал не открывал сумку',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 21, topic: 'bag', title: 'Модальность (сумка)', timestamp: '33:36', video: 1,
+      rows: [
+        { si: 'නිමල් බෑග් එක අරින්නේ නැතිවෙයි.', translit: 'nimal bæg eka arinnē nætiwei.', en: "Nimal won't open the bag", ru: 'Нимал не будет открывать сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇය බෑග් එක අරින්නේ නැතිවෙයි.', translit: 'æya bæg eka arinnē nætiwei.', en: "She won't open the bag", ru: 'Она не будет открывать сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'බෑග් එක අරින්නේ නැතිවෙයි.', translit: 'bæg eka arinnē nætiwei.', en: "The bag won't be opened", ru: 'Сумка не будет открыта',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට බෑග් එක අරින්න බෑ.', translit: 'maṭa bæg eka arinna bā.', en: "I can't open the bag", ru: 'Я не могу открыть сумку',
+          grammar: { breakdown: [{word:'අරින්න බෑ',translit:'arinna bā',meaning:'не могу открыть'}], notes: '' }},
+        { si: 'මගේ යාලුවට බෑග් එක අරින්න බෑ.', translit: 'mage yāluvata bæg eka arinna bā.', en: "My friend can't open the bag", ru: 'Мой друг не может открыть сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ යාලුවට බෑග් එක අරින්න බැරිවුණා.', translit: 'mage yāluvata bæg eka arinna bæri vuṇā.', en: "My friend couldn't open the bag", ru: 'Мой друг не мог открыть сумку',
+          grammar: { breakdown: [{word:'යාලුවට',translit:'yāluvata',meaning:'другу (дат.)'}], notes: '' }},
+        { si: 'මගේ යාලුවාට බෑග් එක අරින්න ඉඩක් නෑ.', translit: 'mage yāluvāṭa bæg eka arinna iḍak nā.', en: "My friend may not open the bag", ru: 'У моего друга нет возможности открыть сумку',
+          grammar: { breakdown: [{word:'ඉඩක් නෑ',translit:'iḍak nā',meaning:'нет возможности'}], notes: 'Идиома' }},
+        { si: 'මගේ යාලුවා බෑග් එක ඇරිය යුතු නෑ.', translit: 'mage yāluvā bæg eka æriya yutu nā.', en: "My friend shouldn't open the bag", ru: 'Мой друг не должен открывать сумку',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ යාලුවා බෑග් එක අරින්න ඕනි නෑ.', translit: 'mage yāluvā bæg eka arinna oni nā.', en: "My friend need not open the bag", ru: 'Моему другу не нужно открывать сумку',
+          grammar: { breakdown: [{word:'ඕනි නෑ',translit:'oni nā',meaning:'не нужно'}], notes: '' }}
+    ]},
+    { id: 25, topic: 'money', title: 'Деньги', timestamp: '39:01', video: 1,
+      rows: [
+        { si: 'සල්ලි (නිශ්චිත)', translit: 'salli (nishchitha)', en: 'The money', ru: 'Деньги (определённые)',
+          grammar: { breakdown: [{word:'සල්ලි',translit:'salli',meaning:'деньги (неисчисл.)'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Неисчисляемое — НЕ ставим пометку "(какие-то)"' }},
+        { si: 'සල්ලි (අවිනිශ්චිත)', translit: 'salli (avinishchitha)', en: 'money', ru: 'деньги',
+          grammar: { breakdown: [{word:'සල්ලි',translit:'salli',meaning:'деньги (неисчисл.)'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: '' }},
+        { si: 'සල්ලි ලාච්චුවේ නෑ.', translit: 'salli lāccuvē nā.', en: "The money isn't in the drawer", ru: 'Денег нет в ящике',
+          grammar: { breakdown: [{word:'ලාච්චුවේ',translit:'lāccuvē',meaning:'в ящике (локат.)'}], notes: '' }},
+        { si: 'ලාච්චුවේ සල්ලි නෑ.', translit: 'lāccuvē salli nā.', en: "There is no money in the drawer", ru: 'В ящике нет денег',
+          grammar: { breakdown: [{word:'ලාච්චුවේ',translit:'lāccuvē',meaning:'в ящике (локат.)'}], notes: '' }},
+        { si: 'මට සල්ලි නෑ.', translit: 'maṭa salli nā.', en: "I don't have money", ru: 'У меня нет денег',
+          grammar: { breakdown: [{word:'මට',translit:'maṭa',meaning:'мне (дат.)'}], notes: '' }},
+        { si: 'අපිට සල්ලි නෑ.', translit: 'apiṭa salli nā.', en: "We don't have money", ru: 'У нас нет денег',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇයට සල්ලි නෑ.', translit: 'æyaṭa salli nā.', en: "She doesn't have money", ru: 'У неё нет денег',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇයට සල්ලි තිබ්බේ නෑ.', translit: 'æyaṭa salli tibbē nā.', en: "She didn't have money", ru: 'У неё не было денег',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලාච්චුවේ සල්ලි තිබ්බේ නෑ.', translit: 'lāccuvē salli tibbē nā.', en: "There wasn't any money in the drawer", ru: 'В ящике не было денег',
+          grammar: { breakdown: [{word:'තිබ්බේ නෑ',translit:'tibbē nā',meaning:'не было (прош.)'}], notes: 'Прош. от තියෙනවා' }},
+        { si: 'සල්ලි ලාච්චුවේ තිබ්බේ නෑ.', translit: 'salli lāccuvē tibbē nā.', en: "The money wasn't in the drawer", ru: 'Денег в ящике не было',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'සල්ලි ලාච්චුවේ නැතිවෙයි.', translit: 'salli lāccuvē nætiwei.', en: "The money won't be in the drawer", ru: 'Денег в ящике не будет',
+          grammar: { breakdown: [{word:'නැතිවෙයි',translit:'nætiwei',meaning:'не будет'}], notes: '' }},
+        { si: 'ලාච්චුවේ සල්ලි නැතිවෙයි.', translit: 'lāccuvē salli nætiwei.', en: "There won't be money in the drawer", ru: 'В ящике не будет денег',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට සල්ලි නැතිවෙයි.', translit: 'apiṭa salli nætiwei.', en: "We won't have money", ru: 'У нас не будет денег',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 26, topic: 'money', title: 'Инвестирование', timestamp: '40:21', video: 1,
+      rows: [
+        { si: 'සල්ලි ප්‍රයෝජනවත්.', translit: 'salli prayōjanavath.', en: "The money is useful", ru: 'Деньги полезны',
+          grammar: { breakdown: [{word:'ප්‍රයෝජනවත්',translit:'prayōjanavath',meaning:'полезный'}], notes: '' }},
+        { si: 'සල්ලි ප්‍රයෝජනවත් වුණා.', translit: 'salli prayōjanavath vuṇā.', en: "The money was useful", ru: 'Деньги были полезны',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'සල්ලි ප්‍රයෝජනවත් වෙයි.', translit: 'salli prayōjanavath wei.', en: "The money will be useful", ru: 'Деньги будут полезны',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ආයෝජනය කරනවා', translit: 'āyōjanaya karanavā', en: 'invest', ru: 'инвестирует',
+          grammar: { breakdown: [{word:'ආයෝජනය',translit:'āyōjanaya',meaning:'инвестиция'},{word:'කරනවා',translit:'karanavā',meaning:'делает'}], notes: 'Составной глагол' }},
+        { si: 'ආයෝජනය කළා', translit: 'āyōjanaya kaḷā', en: 'invested', ru: 'инвестировал',
+          grammar: { breakdown: [{word:'කළා',translit:'kaḷā',meaning:'сделал (прош.)'}], notes: '' }},
+        { si: 'ආයෝජනය කරලා', translit: 'āyōjanaya karalā', en: 'having invested', ru: 'инвестировав',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие: "инвестировав", НЕ "инвестированный"!' }},
+        { si: 'අපි සල්ලි ආයෝජනය කරන්නේ නෑ.', translit: 'api salli āyōjanaya karannē nā.', en: "We don't invest money", ru: 'Мы не инвестируем деньги',
+          grammar: { breakdown: [{word:'කරන්නේ නෑ',translit:'karannē nā',meaning:'не инвестируем'}], notes: '' }},
+        { si: 'ඔහු සල්ලි ආයෝජනය කරන්නේ නෑ.', translit: 'ohu salli āyōjanaya karannē nā.', en: "He doesn't invest money", ru: 'Он не вкладывает деньги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'සල්ලි ආයෝජනය කරන්නේ නෑ.', translit: 'salli āyōjanaya karannē nā.', en: "The money isn't invested", ru: 'Деньги не инвестируются',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඔහු විසින් සල්ලි ආයෝජනය කරන්නේ නෑ.', translit: 'ohu visin salli āyōjanaya karannē nā.', en: "The money isn't invested by him", ru: 'Деньги не вкладываются им',
+          grammar: { breakdown: [{word:'ඔහු විසින්',translit:'ohu visin',meaning:'им (творит.)'}], notes: 'Пассив' }},
+        { si: 'සල්ලි ආයෝජනය කලේ නෑ.', translit: 'salli āyōjanaya kalē nā.', en: "The money wasn't invested", ru: 'Деньги не были вложены',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපි සල්ලි ආයෝජනය කලේ නෑ.', translit: 'api salli āyōjanaya kalē nā.', en: "We didn't invest money", ru: 'Мы не вкладывали деньги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඔවුන් සල්ලි ආයෝජනය කරන්නේ නැතිවෙයි.', translit: 'ovun salli āyōjanaya karannē nætiwei.', en: "They won't invest money", ru: 'Они не будут вкладывать деньги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'සල්ලි ආයෝජනය කරන්නේ නැතිවෙයි.', translit: 'salli āyōjanaya karannē nætiwei.', en: "The money won't be invested", ru: 'Деньги не будут инвестированы',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 27, topic: 'money', title: 'Модальность (деньги)', timestamp: '41:41', video: 1,
+      rows: [
+        { si: 'අපිට සල්ලි ආයෝජනය කරන්න බෑ.', translit: 'apiṭa salli āyōjanaya karanna bā.', en: "We can't invest money", ru: 'Мы не можем инвестировать деньги',
+          grammar: { breakdown: [{word:'කරන්න බෑ',translit:'karanna bā',meaning:'не можем'}], notes: '' }},
+        { si: 'අපිට සල්ලි ආයෝජනය කරන්න බැරිවුණා.', translit: 'apiṭa salli āyōjanaya karanna bæri vuṇā.', en: "We couldn't invest money", ru: 'Мы не могли вкладывать деньги',
+          grammar: { breakdown: [{word:'බැරිවුණා',translit:'bæri vuṇā',meaning:'не могли'}], notes: '' }},
+        { si: 'අපිට සල්ලි ආයෝජනය කරන්න ඉඩක් නෑ.', translit: 'apiṭa salli āyōjanaya karanna iḍak nā.', en: "We may not invest money", ru: 'У нас нет возможности вкладывать деньги',
+          grammar: { breakdown: [{word:'ඉඩක් නෑ',translit:'iḍak nā',meaning:'нет возможности'}], notes: 'Идиома' }},
+        { si: 'අපි සල්ලි ආයෝජනය කළ යුතු නෑ.', translit: 'api salli āyōjanaya kaḷa yutu nā.', en: "We shouldn't invest money", ru: 'Мы не должны вкладывать деньги',
+          grammar: { breakdown: [{word:'කළ යුතු නෑ',translit:'kaḷa yutu nā',meaning:'не должны / не следует'}], notes: 'Настоящее время долженствования' }},
+        { si: 'අපි සල්ලි ආයෝජනය කරන්න ඕනි නෑ.', translit: 'api salli āyōjanaya karanna oni nā.', en: "We need not invest money", ru: 'Нам не нужно вкладывать деньги',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+
+    // ============ ВИДЕО 2 ============
+    { id: 101, topic: 'book', title: 'Книга', timestamp: '05:55', video: 2,
+      rows: [
+        { si: 'පොත', translit: 'potha', en: 'the book', ru: 'Книга',
+          grammar: { breakdown: [{word:'පොත',translit:'potha',meaning:'книга (опред.)'}], notes: '' }},
+        { si: 'පොතක්', translit: 'pothak', en: 'a book', ru: 'Книга (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'පොතක්',translit:'pothak',meaning:'книга (неопред.)'}], notes: 'Суффикс -අක් — неопределённая форма' }},
+        { si: 'පොත මේසේ උඩ තියෙනවා', translit: 'potha mesē uḍa thiyenavā', en: 'The book is on the table', ru: 'Книга находится на столе',
+          grammar: { breakdown: [{word:'මේසේ',translit:'mesē',meaning:'на столе'},{word:'උඩ',translit:'uḍa',meaning:'сверху'},{word:'තියෙනවා',translit:'thiyenavā',meaning:'находится'}], notes: '' }},
+        { si: 'මේසේ උඩ පොතක් තියෙනවා', translit: 'mesē uḍa pothak thiyenavā', en: 'There is a book on the table', ru: 'На столе лежит книга (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට පොතක් තියෙනවා', translit: 'maṭa pothak thiyenavā', en: 'I have a book', ru: 'У меня есть книга (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'මට',translit:'maṭa',meaning:'мне (дат.)'}], notes: 'Дательный для обладания' }},
+        { si: 'මගෙ යාලුවට පොතක් තියෙනවා', translit: 'mage yāluvata pothak thiyenavā', en: 'My friend has a book', ru: 'У моего друга есть книга (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට පොතක් තිබ්බා', translit: 'mage yāluvata pothak tibbā', en: 'My friend had a book', ru: 'У моего друга была книга (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'තිබ්බා',translit:'tibbā',meaning:'была (прош.)'}], notes: '' }},
+        { si: 'මේසේ උඩ පොතක් තිබ්බා', translit: 'mesē uḍa pothak tibbā', en: 'There was a book on the table', ru: 'На столе лежала книга (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොත මේසේ උඩ තිබ්බා', translit: 'potha mesē uḍa tibbā', en: 'The book was on the table', ru: 'Книга была на столе',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොත මේසේ උඩ තියෙයි', translit: 'potha mesē uḍa thiyei', en: 'The book will be on the table', ru: 'Книга будет на столе',
+          grammar: { breakdown: [{word:'තියෙයි',translit:'thiyei',meaning:'будет'}], notes: 'Будущее от තියෙනවා' }}
+    ]},
+    { id: 102, topic: 'book', title: 'Чтение книги', timestamp: '06:15', video: 2,
+      rows: [
+        { si: 'මේසේ උඩ පොතක් තියෙයි', translit: 'mesē uḍa pothak thiyei', en: 'There will be a book on the table', ru: 'На столе будет книга (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට පොතක් තියේවි', translit: 'mage yāluvata pothak thiyēvi', en: 'My friend will have a book', ru: 'У моего друга будет книга (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොත රසවත්', translit: 'potha rasavath', en: 'The book is interesting', ru: 'Книга интересная',
+          grammar: { breakdown: [{word:'රසවත්',translit:'rasavath',meaning:'интересный'}], notes: '' }},
+        { si: 'පොත රසවත් වුණා', translit: 'potha rasavath vuṇā', en: 'The book was interesting', ru: 'Книга была интересной',
+          grammar: { breakdown: [{word:'වුණා',translit:'vuṇā',meaning:'стал(а) (прош.)'}], notes: '' }},
+        { si: 'පොත රසවත් වෙයි', translit: 'potha rasavath wei', en: 'The book will be interesting', ru: 'Книга будет интересной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම පොත් කියවනවා', translit: 'mama poth kiyavanavā', en: 'I read books', ru: 'Я читаю книги',
+          grammar: { breakdown: [{word:'පොත්',translit:'poth',meaning:'книги (мн.ч.)'}], notes: '' }},
+        { si: 'මගෙ යාලුවා පොත් කියවනවා', translit: 'mage yāluvā poth kiyavanavā', en: 'My friend reads books', ru: 'Мой друг читает книги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොත් කියවනවා', translit: 'poth kiyavanavā', en: 'Books are read', ru: 'Книги читаются',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 103, topic: 'book', title: 'Модальность (книга)', timestamp: '07:05', video: 2,
+      rows: [
+        { si: 'පොත් කියෙවුවා', translit: 'poth kiyevuvā', en: 'Books were read', ru: 'Книги были прочитаны',
+          grammar: { breakdown: [{word:'කියෙවුවා',translit:'kiyevuvā',meaning:'читал (прош.)'}], notes: '' }},
+        { si: 'මගෙ යාලුවා විසින් පොත් කියෙවුවා', translit: 'mage yāluvā visin poth kiyevuvā', en: 'Books were read by my friend', ru: 'Книги читал мой друг',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив с творительным' }},
+        { si: 'මම පොත් කියෙවුවා', translit: 'mama poth kiyevuvā', en: 'I read books', ru: 'Я читал книги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම පොත් කියවන්නම්', translit: 'mama poth kiyavannam', en: 'I will read books', ru: 'Я буду читать книги',
+          grammar: { breakdown: [{word:'කියවන්නම්',translit:'kiyavannam',meaning:'буду читать'}], notes: 'Будущее с обещанием' }},
+        { si: 'අපි පොත් කියවමු', translit: 'api poth kiyavamu', en: 'We will read books', ru: 'Мы будем читать книги (давайте почитаем)',
+          grammar: { breakdown: [{word:'කියවමු',translit:'kiyavamu',meaning:'будем читать (понуд.)'}], notes: 'Понудительное: "давайте читать"' }},
+        { si: 'මගෙ යාලුවා පොත් කියවයි', translit: 'mage yāluvā poth kiyavai', en: 'My friend will read books', ru: 'Мой друг будет читать книги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පොත් කියවයි', translit: 'poth kiyavai', en: 'Books will be read', ru: 'Книги будут прочитаны',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඔයාට පොත් කියවන්න පුළුවන්', translit: 'oyāṭa poth kiyavanna puḷuvan', en: 'You can read books', ru: 'Ты можешь читать книги (неформально)',
+          grammar: { breakdown: [{word:'ඔයාට',translit:'oyāṭa',meaning:'тебе (дат., неформ.)'},{word:'පුළුවන්',translit:'puḷuvan',meaning:'можно/может'}], notes: 'පුළුවන් + дательный' }},
+        { si: 'මගෙ යාලුවට පොත් කියවන්න පුළුවන්', translit: 'mage yāluvata poth kiyavanna puḷuvan', en: 'My friend can read books', ru: 'Мой друг может читать книги',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට පොත් කියවන්න පුළුවන් වුණා', translit: 'mage yāluvata poth kiyavanna puḷuvan vuṇā', en: 'My friend could read books', ru: 'Мой друг мог читать книги',
+          grammar: { breakdown: [{word:'පුළුවන් වුණා',translit:'puḷuvan vuṇā',meaning:'мог (прош.)'}], notes: '' }}
+    ]},
+    { id: 104, topic: 'book', title: 'Модальность 2 (книга)', timestamp: '08:05', video: 2,
+      rows: [
+        { si: 'මගෙ යාලුවා පොත් කියවන්න ඉඩ තියෙනවා', translit: 'mage yāluvā poth kiyavanna iḍa thiyenavā', en: 'My friend may read books', ru: 'Мой друг может читать книги (возможно)',
+          grammar: { breakdown: [{word:'ඉඩ තියෙනවා',translit:'iḍa thiyenavā',meaning:'есть возможность'}], notes: 'Учебный шаблон для "may"' }},
+        { si: 'මගෙ යාලුවා පොත් කියවිය යුතුයි', translit: 'mage yāluvā poth kiyaviya yutuyi', en: 'My friend should read books', ru: 'Мой друг должен читать книги',
+          grammar: { breakdown: [{word:'යුතුයි',translit:'yutuyi',meaning:'должен'}], notes: '' }},
+        { si: 'මගෙ යාලුවා පොත් කියවන්න ඕනී', translit: 'mage yāluvā poth kiyavanna oni', en: 'My friend needs to read books', ru: 'Другу нужно читать книги',
+          grammar: { breakdown: [{word:'ඕනී',translit:'oni',meaning:'нужно'}], notes: '' }}
+    ]},
+    { id: 110, topic: 'teacher', title: 'Учитель', timestamp: '14:30', video: 2,
+      rows: [
+        { si: 'ගුරුවරයා', translit: 'guruvareyā', en: 'the teacher', ru: 'учитель',
+          grammar: { breakdown: [{word:'ගුරු',translit:'guru',meaning:'учитель'},{word:'වරයා',translit:'vareyā',meaning:'(опред.)'}], notes: '' }},
+        { si: 'ගුරුවරයෙක්', translit: 'guruvareyek', en: 'a teacher', ru: 'Учитель (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'ගුරුවරයෙක්',translit:'guruvareyek',meaning:'учитель (неопред.)'}], notes: 'Суффикс -යෙක්' }},
+        { si: 'ගුරුවරු (නිශ්චිත)', translit: 'guruvuru (nishchitha)', en: 'the teachers', ru: 'учителя (определённые)',
+          grammar: { breakdown: [{word:'ගුරුවරු',translit:'guruvuru',meaning:'учителя'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Множественное число, определённая форма' }},
+        { si: 'ගුරුවරු (අවිනිශ්චිත)', translit: 'guruvuru (avinishchitha)', en: 'teachers', ru: 'учителя (неопределённые)',
+          grammar: { breakdown: [{word:'ගුරුවරු',translit:'guruvuru',meaning:'учителя'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: 'Множественное число, неопределённая форма' }},
+        { si: 'ගුරුවරයා පන්තියේ ඉන්නවා', translit: 'guruvareyā panthiyē innavā', en: 'The teacher is in the class', ru: 'Учитель находится в классе',
+          grammar: { breakdown: [{word:'පන්තියේ',translit:'panthiyē',meaning:'в классе (локат.)'},{word:'ඉන්නවා',translit:'innavā',meaning:'находится'}], notes: '' }},
+        { si: 'පන්තියේ ගුරුවරයෙක් ඉන්නවා', translit: 'panthiyē guruvareyek innavā', en: 'There is a teacher in the class', ru: 'В классе есть учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට ගුරුවරයෙක් ඉන්නවා', translit: 'apiṭa guruvareyek innavā', en: 'We have a teacher', ru: 'У нас есть учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට ගුරුවරයෙක් ඉන්නවා', translit: 'mage yāluvata guruvareyek innavā', en: 'My friend has a teacher', ru: 'У моего друга есть учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට හොඳ ගුරුවරයෙක් හිටියා', translit: 'mage yāluvata hoṁda guruvareyek hiṭiyā', en: 'My friend had a good teacher', ru: 'У моего друга был хороший учитель (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'හොඳ',translit:'hoṁda',meaning:'хороший'},{word:'හිටියා',translit:'hiṭiyā',meaning:'был (прош.)'}], notes: '' }},
+        { si: 'පන්තියේ ගුරුවරයෙක් හිටියා', translit: 'panthiyē guruvareyek hiṭiyā', en: 'There was a teacher in the class', ru: 'В классе был учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 111, topic: 'teacher', title: 'Умный учитель', timestamp: '15:40', video: 2,
+      rows: [
+        { si: 'ගුරුවරයා පන්තියේ ඉඳීවි', translit: 'guruvareyā panthiyē iṁdīvi', en: 'The teacher will be in the class', ru: 'Учитель будет в классе',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පන්තියේ ගුරුවරයෙක් ඉඳීවි', translit: 'panthiyē guruvareyek iṁdīvi', en: 'There will be a teacher in the class', ru: 'В классе будет учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට ගුරුවරයෙක් ඉඳීවි', translit: 'mage yāluvata guruvareyek iṁdīvi', en: 'My friend will have a teacher', ru: 'У моего друга будет учитель (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ යාලුවට දක්ෂ ගුරුවරයෙක් ඉඳීවි', translit: 'mage yāluvata daksha guruvareyek iṁdīvi', en: 'My friend will have a clever teacher', ru: 'У моего друга будет умный учитель (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'දක්ෂ',translit:'daksha',meaning:'умный/способный'}], notes: '' }},
+        { si: 'ගුරුවරයා දක්ෂයි', translit: 'guruvareyā dakshayi', en: 'The teacher is clever', ru: 'Учитель умный',
+          grammar: { breakdown: [{word:'දක්ෂයි',translit:'dakshayi',meaning:'умный/способный'}], notes: '' }},
+        { si: 'ගුරුවරයා දක්ෂ වුණා', translit: 'guruvareyā daksha vuṇā', en: 'The teacher was clever', ru: 'Учитель был умным',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයා දක්ෂ වෙයි', translit: 'guruvareyā daksha wei', en: 'The teacher will be clever', ru: 'Учитель будет умным',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පැහැදිලි කරනවා', translit: 'pæhædili karanavā', en: 'explain (V1)', ru: 'объясняет',
+          grammar: { breakdown: [{word:'පැහැදිලි',translit:'pæhædili',meaning:'ясный'},{word:'කරනවා',translit:'karanavā',meaning:'делает'}], notes: '"делать ясным" = объяснять' }},
+        { si: 'පැහැදිලි කළා', translit: 'pæhædili kaḷā', en: 'explained (V2)', ru: 'объяснил',
+          grammar: { breakdown: [{word:'කළා',translit:'kaḷā',meaning:'сделал (прош.)'}], notes: '' }},
+        { si: 'පැහැදිලි කරලා', translit: 'pæhædili karalā', en: 'explained (V3)', ru: 'объяснив',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие' }}
+    ]},
+    { id: 112, topic: 'teacher', title: 'Объяснение урока', timestamp: '16:50', video: 2,
+      rows: [
+        { si: 'ගුරුවරයා පාඩම පැහැදිලි කරනවා', translit: 'guruvareyā pāḍama pæhædili karanavā', en: 'The teacher explains the lesson', ru: 'Учитель объясняет урок',
+          grammar: { breakdown: [{word:'පාඩම',translit:'pāḍama',meaning:'урок'}], notes: '' }},
+        { si: 'ගුරුවරු පාඩම් පැහැදිලි කරනවා', translit: 'guruvuru pāḍam pæhædili karanavā', en: 'The teachers explain the lessons', ru: 'Учителя объясняют уроки',
+          grammar: { breakdown: [{word:'ගුරුවරු',translit:'guruvuru',meaning:'учителя (мн.ч.)'},{word:'පාඩම්',translit:'pāḍam',meaning:'уроки (мн.ч.)'}], notes: 'Множественное число' }},
+        { si: 'පාඩම පැහැදිලි කරනවා', translit: 'pāḍama pæhædili karanavā', en: 'The lesson is explained', ru: 'Урок объясняется',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'පාඩමක් පැහැදිලි කරනවා', translit: 'pāḍamak pæhædili karanavā', en: 'A lesson is explained', ru: 'Урок объясняется (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'පාඩමක්',translit:'pāḍamak',meaning:'урок (неопред.)'}], notes: 'Суффикс -අක්' }},
+        { si: 'ගුරුවරයා විසින් පාඩමක් පැහැදිලි කරනවා', translit: 'guruvareyā visin pāḍamak pæhædili karanavā', en: 'A lesson is explained by the teacher', ru: 'Урок объясняется учителем (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив' }},
+        { si: 'පාඩම පැහැදිලි කළා', translit: 'pāḍama pæhædili kaḷā', en: 'The lesson was explained', ru: 'Урок был объяснён',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයා පාඩම පැහැදිලි කළා', translit: 'guruvareyā pāḍama pæhædili kaḷā', en: 'The teacher explained the lesson', ru: 'Учитель объяснил урок',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයා පාඩම පැහැදිලි කරයි', translit: 'guruvareyā pāḍama pæhædili karai', en: 'The teacher will explain the lesson', ru: 'Учитель объяснит урок',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම පාඩම පැහැදිලි කරන්නම්', translit: 'mama pāḍama pæhædili karannam', en: 'I will explain the lesson', ru: 'Я объясню урок',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපි පාඩම පැහැදිලි කරමු', translit: 'api pāḍama pæhædili karamu', en: 'We will explain the lesson', ru: 'Мы объясним урок',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 113, topic: 'teacher', title: 'Модальность (урок)', timestamp: '18:50', video: 2,
+      rows: [
+        { si: 'පාඩම පැහැදිලි කරයි', translit: 'pāḍama pæhædili karai', en: 'The lesson will be explained', ru: 'Урок будет объяснён',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයාට පාඩම පැහැදිලි කරන්න පුළුවන්', translit: 'guruvareyāṭa pāḍama pæhædili karanna puḷuvan', en: 'The teacher can explain the lesson', ru: 'Учитель может объяснить урок',
+          grammar: { breakdown: [{word:'ගුරුවරයාට',translit:'guruvareyāṭa',meaning:'учителю (дат.)'}], notes: '' }},
+        { si: 'ගුරුවරයාට පාඩම පැහැදිලි කරන්න පුළුවන් වුණා', translit: 'guruvareyāṭa pāḍama pæhædili karanna puḷuvan vuṇā', en: 'The teacher could explain the lesson', ru: 'Учитель мог объяснить урок',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයාට පාඩම පැහැදිලි කරන්න ඉඩ තියෙනවා', translit: 'guruvareyāṭa pāḍama pæhædili karanna iḍa thiyenavā', en: 'The teacher may explain the lesson', ru: 'Учитель может объяснить урок (возможно)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගුරුවරයා පාඩම පැහැදිලි කළ යුතුයි', translit: 'guruvareyā pāḍama pæhædili kaḷa yutuyi', en: 'The teacher should explain the lesson', ru: 'Учитель должен объяснить урок',
+          grammar: { breakdown: [{word:'කළ යුතුයි',translit:'kaḷa yutuyi',meaning:'должен объяснить'}], notes: '' }},
+        { si: 'ගුරුවරයාට පාඩම පැහැදිලි කරන්න ඕනේ', translit: 'guruvareyāṭa pāḍama pæhædili karanna onē', en: 'The teacher needs to explain the lesson', ru: 'Учителю нужно объяснить урок',
+          grammar: { breakdown: [{word:'ඕනේ',translit:'onē',meaning:'нужно'}], notes: '' }}
+    ]},
+    { id: 119, topic: 'car', title: 'Машина', timestamp: '24:55', video: 2,
+      rows: [
+        { si: 'කාර් එක', translit: 'kār eka', en: 'the car', ru: 'машина',
+          grammar: { breakdown: [{word:'කාර්',translit:'kār',meaning:'машина (из англ. car)'},{word:'එක',translit:'eka',meaning:'(опред.)'}], notes: '' }},
+        { si: 'කාර් එකක්', translit: 'kār ekak', en: 'a car', ru: 'Машина (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'එකක්',translit:'ekak',meaning:'(неопред.)'}], notes: 'Суффикс -අක්' }},
+        { si: 'කාර් (නිශ්චිත)', translit: 'kār (nishchitha)', en: 'the cars', ru: 'машины (определённые)',
+          grammar: { breakdown: [{word:'කාර්',translit:'kār',meaning:'машины'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Множественное число, определённая форма' }},
+        { si: 'කාර් (අවිනිශ්චිත)', translit: 'kār (avinishchitha)', en: 'cars', ru: 'машины (неопределённые)',
+          grammar: { breakdown: [{word:'කාර්',translit:'kār',meaning:'машины'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: 'Множественное число, неопределённая форма' }},
+        { si: 'කාර් එක ගරාජ් එකේ තියෙනවා', translit: 'kār eka garāj ekē thiyenavā', en: 'The car is in the garage', ru: 'Машина в гараже',
+          grammar: { breakdown: [{word:'ගරාජ් එකේ',translit:'garāj ekē',meaning:'в гараже (локат.)'}], notes: '' }},
+        { si: 'ගරාජ් එකේ කාර් එකක් තියෙනවා', translit: 'garāj ekē kār ekak thiyenavā', en: 'There is a car in the garage', ru: 'В гараже есть машина (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තාට කාර් එකක් තියෙනවා', translit: 'mage tāthāṭa kār ekak thiyenavā', en: 'My father has a car', ru: 'У моего отца есть машина (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'තාත්තාට',translit:'tāthāṭa',meaning:'отцу (дат.)'}], notes: '' }},
+        { si: 'අපිට කාර් එකක් තියෙනවා', translit: 'apiṭa kār ekak thiyenavā', en: 'We have a car', ru: 'У нас есть машина (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට කාර් එකක් තිබ්බා', translit: 'apiṭa kār ekak tibbā', en: 'We had a car', ru: 'У нас была машина (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගරාජ් එකේ කාර් එකක් තිබ්බා', translit: 'garāj ekē kār ekak tibbā', en: 'There was a car in the garage', ru: 'В гараже стояла машина (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'තිබ්බා',translit:'tibbā',meaning:'была (прош.)'}], notes: '' }}
+    ]},
+    { id: 120, topic: 'car', title: 'Комфортная машина', timestamp: '26:05', video: 2,
+      rows: [
+        { si: 'කාර් එක ගරාජ් එකේ තිබ්බා', translit: 'kār eka garāj ekē tibbā', en: 'The car was in the garage', ru: 'Машина была в гараже',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර් එක ගරාජ් එකේ තියේවි', translit: 'kār eka garāj ekē thiyēvi', en: 'The car will be in the garage', ru: 'Машина будет в гараже',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ගරාජ් එකේ කාර් එකක් තියේවි', translit: 'garāj ekē kār ekak thiyēvi', en: 'There will be a car in the garage', ru: 'В гараже будет машина (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට කාර් එකක් තියේවි', translit: 'apiṭa kār ekak thiyēvi', en: 'We will have a car', ru: 'У нас будет машина (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට ලබන අවුරුද්ද වෙනකොට කාර් එකක් තියේවි', translit: 'apiṭa labana avurudda venakoṭa kār ekak thiyēvi', en: 'We will have a car by the next year', ru: 'К следующему году у нас будет машина (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'ලබන අවුරුද්ද',translit:'labana avurudda',meaning:'следующий год'},{word:'වෙනකොට',translit:'venakoṭa',meaning:'к моменту'}], notes: '' }},
+        { si: 'කාර් එක සැප පහසුයි', translit: 'kār eka sæpa pahasuyi', en: 'The car is comfortable', ru: 'Машина комфортная',
+          grammar: { breakdown: [{word:'සැප පහසුයි',translit:'sæpa pahasuyi',meaning:'комфортная'}], notes: '' }},
+        { si: 'කාර් එක සැප පහසු වුණා', translit: 'kār eka sæpa pahasu vuṇā', en: 'The car was comfortable', ru: 'Машина была комфортной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර් එක සැප පහසු වෙයි', translit: 'kār eka sæpa pahasu wei', en: 'The car will be comfortable', ru: 'Машина будет комфортной',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 121, topic: 'car', title: 'Ремонт машины', timestamp: '27:15', video: 2,
+      rows: [
+        { si: 'අලුත්වැඩියා කරනවා', translit: 'aluthvæḍiyā karanavā', en: 'repair', ru: 'ремонтирует',
+          grammar: { breakdown: [{word:'අලුත්වැඩියා',translit:'aluthvæḍiyā',meaning:'ремонт'}], notes: '' }},
+        { si: 'අලුත්වැඩියා කළා', translit: 'aluthvæḍiyā kaḷā', en: 'repaired', ru: 'отремонтировал',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අලුත්වැඩියා කරලා', translit: 'aluthvæḍiyā karalā', en: 'having repaired', ru: 'отремонтировав',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие' }},
+        { si: 'මගේ තාත්තා කාර් එක අලුත්වැඩියා කරනවා', translit: 'mage tāthā kār eka aluthvæḍiyā karanavā', en: 'My father repairs the car', ru: 'Мой отец ремонтирует машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා හැමදාම කාර් එක අලුත්වැඩියා කරනවා', translit: 'mage tāthā hæmadāma kār eka aluthvæḍiyā karanavā', en: 'My father repairs the car everyday', ru: 'Мой отец каждый день ремонтирует машину',
+          grammar: { breakdown: [{word:'හැමදාම',translit:'hæmadāma',meaning:'каждый день'}], notes: '' }},
+        { si: 'මම කාර් එක අලුත්වැඩියා කරනවා', translit: 'mama kār eka aluthvæḍiyā karanavā', en: 'I repair the car', ru: 'Я ремонтирую машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර් එක අලුත්වැඩියා කරනවා', translit: 'kār eka aluthvæḍiyā karanavā', en: 'The car is repaired', ru: 'Машина ремонтируется',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා විසින් කාර් එක අලුත්වැඩියා කරනවා', translit: 'mage tāthā visin kār eka aluthvæḍiyā karanavā', en: 'The car is repaired by my father', ru: 'Машину ремонтирует мой отец',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив' }}
+    ]},
+    { id: 122, topic: 'car', title: 'Ремонт (прошлое/будущее)', timestamp: '28:10', video: 2,
+      rows: [
+        { si: 'කාර් එක අලුත්වැඩියා කළා', translit: 'kār eka aluthvæḍiyā kaḷā', en: 'The car was repaired', ru: 'Машина была отремонтирована',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා කාර් එක අලුත්වැඩියා කළා', translit: 'mage tāthā kār eka aluthvæḍiyā kaḷā', en: 'My father repaired the car', ru: 'Мой отец починил машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා ගිය සතියේ කාර් එක අලුත්වැඩියා කළා', translit: 'mage tāthā giya sathiyē kār eka aluthvæḍiyā kaḷā', en: 'My father repaired the car last week', ru: 'Мой отец на прошлой неделе починил машину',
+          grammar: { breakdown: [{word:'ගිය සතියේ',translit:'giya sathiyē',meaning:'на прошлой неделе'}], notes: '' }},
+        { si: 'මගේ තාත්තා කාර් එක අලුත්වැඩියා කරයි', translit: 'mage tāthā kār eka aluthvæḍiyā karai', en: 'My father will repair the car', ru: 'Мой отец починит машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම කාර් එක අලුත්වැඩියා කරන්නම්', translit: 'mama kār eka aluthvæḍiyā karannam', en: 'I will repair the car', ru: 'Я починю машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම හෙට කාර් එක අලුත්වැඩියා කරන්නම්', translit: 'mama hēṭa kār eka aluthvæḍiyā karannam', en: 'I will repair the car tomorrow', ru: 'Завтра я починю машину',
+          grammar: { breakdown: [{word:'හෙට',translit:'hēṭa',meaning:'завтра'}], notes: '' }},
+        { si: 'අපි කාර් එක අලුත්වැඩියා කරමු', translit: 'api kār eka aluthvæḍiyā karamu', en: 'We will repair the car', ru: 'Мы починим машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'කාර් එක අලුත්වැඩියා කරයි', translit: 'kār eka aluthvæḍiyā karai', en: 'The car will be repaired', ru: 'Машина будет отремонтирована',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 123, topic: 'car', title: 'Модальность (машина)', timestamp: '29:25', video: 2,
+      rows: [
+        { si: 'මගේ තාත්තාට කාර් එක අලුත්වැඩියා කරන්න පුළුවන්', translit: 'mage tāthāṭa kār eka aluthvæḍiyā karanna puḷuvan', en: 'My father can repair the car', ru: 'Мой отец может починить машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තාට කාර් එක අලුත්වැඩියා කරන්න පුළුවන් වුණා', translit: 'mage tāthāṭa kār eka aluthvæḍiyā karanna puḷuvan vuṇā', en: 'My father could repair the car', ru: 'Мой отец мог починить машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තාට කාර් එක අලුත්වැඩියා කරන්න ඉඩ තියෙනවා', translit: 'mage tāthāṭa kār eka aluthvæḍiyā karanna iḍa thiyenavā', en: 'My father may repair the car', ru: 'Мой отец может починить машину (возможно)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා කාර් එක අලුත්වැඩියා කළ යුතුයි', translit: 'mage tāthā kār eka aluthvæḍiyā kaḷa yutuyi', en: 'My father should repair the car', ru: 'Мой отец должен починить машину',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තාට කාර් එක අලුත්වැඩියා කරන්න ඕනේ', translit: 'mage tāthāṭa kār eka aluthvæḍiyā karanna onē', en: 'My father needs to repair the car', ru: 'Мой отец должен починить машину',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 128, topic: 'patient', title: 'Пациент', timestamp: '35:40', video: 2,
+      rows: [
+        { si: 'ලෙඩා', translit: 'leḍā', en: 'the patient', ru: 'пациент',
+          grammar: { breakdown: [{word:'ලෙඩා',translit:'leḍā',meaning:'пациент (опред.)'}], notes: '' }},
+        { si: 'ලෙඩෙක්', translit: 'leḍek', en: 'a patient', ru: 'Пациент (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'ලෙඩෙක්',translit:'leḍek',meaning:'пациент (неопред.)'}], notes: 'Суффикс -එක්' }},
+        { si: 'ලෙඩු (නිශ්චිත)', translit: 'leḍu (nishchitha)', en: 'the patients', ru: 'пациенты (определённые)',
+          grammar: { breakdown: [{word:'ලෙඩු',translit:'leḍu',meaning:'пациенты'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Множественное число, определённая форма' }},
+        { si: 'ලෙඩු (අවිනිශ්චිත)', translit: 'leḍu (avinishchitha)', en: 'patients', ru: 'пациенты (неопределённые)',
+          grammar: { breakdown: [{word:'ලෙඩු',translit:'leḍu',meaning:'пациенты'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: 'Множественное число, неопределённая форма' }},
+        { si: 'ලෙඩා ඇඳ උඩ ඉන්නවා', translit: 'leḍā æḍa uḍa innavā', en: 'The patient is on the bed', ru: 'Пациент на кровати',
+          grammar: { breakdown: [{word:'ඇඳ උඩ',translit:'æḍa uḍa',meaning:'на кровати'}], notes: '' }},
+        { si: 'ඇඳ උඩ ලෙඩෙක් ඉන්නවා', translit: 'æḍa uḍa leḍek innavā', en: 'There is a patient on the bed', ru: 'На кровати лежит пациент (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට රෝගියෙක් ඉන්නවා', translit: 'apiṭa rōgiyek innavā', en: 'We have a patient', ru: 'У нас есть пациент (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'රෝගියෙක්',translit:'rōgiyek',meaning:'пациент (синоним, неопред.)'}], notes: 'රෝගියා — синоним ලෙඩා' }},
+        { si: 'මේ වෛද්‍යවරයාට රෝගියෙක් ඉන්නවා', translit: 'mē vaidyavarayāṭa rōgiyek innavā', en: 'This doctor has a patient', ru: 'У этого врача есть пациент (какой-то / некий / один)',
+          grammar: { breakdown: [{word:'වෛද්‍යවරයාට',translit:'vaidyavarayāṭa',meaning:'врачу (дат.)'}], notes: '' }}
+    ]},
+    { id: 129, topic: 'patient', title: 'Беспомощный пациент', timestamp: '36:30', video: 2,
+      rows: [
+        { si: 'මේ වෛද්‍යවරයාට රෝගියෙක් හිටියා', translit: 'mē vaidyavarayāṭa rōgiyek hiṭiyā', en: 'This doctor had a patient', ru: 'У этого врача был пациент (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇඳ උඩ ලෙඩෙක් හිටියා', translit: 'æḍa uḍa leḍek hiṭiyā', en: 'There was a patient on the bed', ru: 'На кровати был пациент (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩා ඇඳ උඩ හිටියා', translit: 'leḍā æḍa uḍa hiṭiyā', en: 'The patient was on the bed', ru: 'Пациент был на кровати',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩා ඇඳ උඩ ඉඳීවි', translit: 'leḍā æḍa uḍa iṁdīvi', en: 'The patient will be on the bed', ru: 'Пациент будет на кровати',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ඇඳ උඩ ලෙඩෙක් ඉඳීවි', translit: 'æḍa uḍa leḍek iṁdīvi', en: 'There will be a patient on the bed', ru: 'На кровати будет пациент (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මේ වෛද්‍යවරයාට ලෙඩෙක් ඉඳීවි', translit: 'mē vaidyavarayāṭa leḍek iṁdīvi', en: 'This doctor will have a patient', ru: 'У этого врача будет пациент (какой-то / некий / один)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩා අසරණයි', translit: 'leḍā asaraṇāyi', en: 'The patient is helpless', ru: 'Пациент беспомощен',
+          grammar: { breakdown: [{word:'අසරණයි',translit:'asaraṇāyi',meaning:'беспомощный'}], notes: '' }},
+        { si: 'ලෙඩා අසරණ වුණා', translit: 'leḍā asaraṇa vuṇā', en: 'The patient was helpless', ru: 'Пациент был беспомощен',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩා අසරණ වෙයි', translit: 'leḍā asaraṇa wei', en: 'The patient will be helpless', ru: 'Пациент будет беспомощен',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 130, topic: 'patient', title: 'Лечение пациента', timestamp: '37:40', video: 2,
+      rows: [
+        { si: 'ප්‍රතිකාර කරනවා', translit: 'pratikāra karanavā', en: 'treat', ru: 'лечит',
+          grammar: { breakdown: [{word:'ප්‍රතිකාර',translit:'pratikāra',meaning:'лечение'}], notes: '' }},
+        { si: 'ප්‍රතිකාර කළා', translit: 'pratikāra kaḷā', en: 'treated', ru: 'лечил',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රතිකාර කරලා', translit: 'pratikāra karalā', en: 'having treated', ru: 'пролечив',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие' }},
+        { si: 'වෛද්‍යවරයා ලෙඩාට ප්‍රතිකාර කරනවා', translit: 'vaidyavarayā leḍāṭa pratikāra karanavā', en: 'The doctor treats the patient', ru: 'Врач лечит пациента',
+          grammar: { breakdown: [{word:'ලෙඩාට',translit:'leḍāṭa',meaning:'пациенту (дат.)'}], notes: '' }},
+        { si: 'අපි ලෙඩාට ප්‍රතිකාර කරනවා', translit: 'api leḍāṭa pratikāra karanavā', en: 'We treat the patient', ru: 'Мы лечим пациента',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩාට ප්‍රතිකාර කරනවා', translit: 'leḍāṭa pratikāra karanavā', en: 'The patient is treated', ru: 'Пациент лечится',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයා විසින් ලෙඩාට ප්‍රතිකාර කරනවා', translit: 'vaidyavarayā visin leḍāṭa pratikāra karanavā', en: 'The patient is treated by the doctor', ru: 'Пациента лечит врач',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив' }},
+        { si: 'ලෙඩාට ප්‍රතිකාර කළා', translit: 'leḍāṭa pratikāra kaḷā', en: 'The patient was treated', ru: 'Пациент был вылечен',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයා ලෙඩාට ප්‍රතිකාර කළා', translit: 'vaidyavarayā leḍāṭa pratikāra kaḷā', en: 'The doctor treated the patient', ru: 'Врач лечил пациента',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 131, topic: 'patient', title: 'Модальность (пациент)', timestamp: '38:40', video: 2,
+      rows: [
+        { si: 'වෛද්‍යවරයා ලෙඩාට ප්‍රතිකාර කරයි', translit: 'vaidyavarayā leḍāṭa pratikāra karai', en: 'The doctor will treat the patient', ru: 'Врач будет лечить пациента',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ලෙඩාට ප්‍රතිකාර කරයි', translit: 'leḍāṭa pratikāra karai', en: 'The patient will be treated', ru: 'Пациент будет лечиться',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයා විසින් ලෙඩාට ප්‍රතිකාර කරයි', translit: 'vaidyavarayā visin leḍāṭa pratikāra karai', en: 'The patient will be treated by the doctor', ru: 'Пациента будет лечить врач',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයාට ලෙඩාට ප්‍රතිකාර කරන්න පුළුවන්', translit: 'vaidyavarayāṭa leḍāṭa pratikāra karanna puḷuvan', en: 'The doctor can treat the patient', ru: 'Врач может лечить пациента',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයාට ලෙඩාට ප්‍රතිකාර කරන්න පුළුවන් වුණා', translit: 'vaidyavarayāṭa leḍāṭa pratikāra karanna puḷuvan vuṇā', en: 'The doctor could treat the patient', ru: 'Врач мог лечить пациента',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයාට ලෙඩාට ප්‍රතිකාර කරන්න ඉඩ තියෙනවා', translit: 'vaidyavarayāṭa leḍāṭa pratikāra karanna iḍa thiyenavā', en: 'The doctor may treat the patient', ru: 'Врач может лечить пациента (возможно)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයා ලෙඩාට ප්‍රතිකාර කළ යුතුයි', translit: 'vaidyavarayā leḍāṭa pratikāra kaḷa yutuyi', en: 'The doctor should treat the patient', ru: 'Врач должен лечить пациента',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'වෛද්‍යවරයාට ලෙඩාට ප්‍රතිකාර කරන්න ඕනේ', translit: 'vaidyavarayāṭa leḍāṭa pratikāra karanna onē', en: 'The doctor needs to treat the patient', ru: 'Врачу нужно лечить пациента',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 138, topic: 'problem', title: 'Проблема', timestamp: '44:00', video: 2,
+      rows: [
+        { si: 'ප්‍රශ්නය', translit: 'praśnaya', en: 'the problem', ru: 'проблема',
+          grammar: { breakdown: [{word:'ප්‍රශ්නය',translit:'praśnaya',meaning:'проблема (опред.)'}], notes: '' }},
+        { si: 'ප්‍රශ්නයක්', translit: 'praśnayak', en: 'a problem', ru: 'Проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'ප්‍රශ්නයක්',translit:'praśnayak',meaning:'проблема (неопред.)'}], notes: 'Суффикс -අක්' }},
+        { si: 'ප්‍රශ්න (නිශ්චිත)', translit: 'praśna (nishchitha)', en: 'the problems', ru: 'проблемы (определённые)',
+          grammar: { breakdown: [{word:'ප්‍රශ්න',translit:'praśna',meaning:'проблемы'},{word:'නිශ්චිත',translit:'nishchitha',meaning:'определённые'}], notes: 'Множественное число, определённая форма' }},
+        { si: 'ප්‍රශ්න (අවිනිශ්චිත)', translit: 'praśna (avinishchitha)', en: 'problems', ru: 'проблемы (неопределённые)',
+          grammar: { breakdown: [{word:'ප්‍රශ්න',translit:'praśna',meaning:'проблемы'},{word:'අවිනිශ්චිත',translit:'avinishchitha',meaning:'неопределённые'}], notes: 'Множественное число, неопределённая форма' }},
+        { si: 'ප්‍රශ්නය මගෙ හිතේ තියෙනවා', translit: 'praśnaya mage hitē thiyenavā', en: 'The problem is in my mind', ru: 'Проблема в моей голове',
+          grammar: { breakdown: [{word:'මගෙ හිතේ',translit:'mage hitē',meaning:'в моей голове (локат.)'}], notes: '' }},
+        { si: 'මගෙ හිතේ ප්‍රශ්නයක් තියෙනවා', translit: 'mage hitē praśnayak thiyenavā', en: 'There is a problem in my mind', ru: 'В моей голове есть проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට ප්‍රශ්නයක් තියෙනවා', translit: 'maṭa praśnayak thiyenavā', en: 'I have a problem', ru: 'У меня проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'මට',translit:'maṭa',meaning:'мне (дат.)'}], notes: '' }},
+        { si: 'අපිට ප්‍රශ්නයක් තියෙනවා', translit: 'apiṭa praśnayak thiyenavā', en: 'We have a problem', ru: 'У нас проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ පවුලට ප්‍රශ්නයක් තියෙනවා', translit: 'apē pavulata praśnayak thiyenavā', en: 'Our family has a problem', ru: 'У нашей семьи есть проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [{word:'පවුලට',translit:'pavulata',meaning:'семье (дат.)'}], notes: '' }}
+    ]},
+    { id: 139, topic: 'problem', title: 'Серьёзная проблема', timestamp: '45:00', video: 2,
+      rows: [
+        { si: 'අපේ පවුලට ප්‍රශ්නයක් තිබ්බා', translit: 'apē pavulata praśnayak tibbā', en: 'Our family had a problem', ru: 'У нашей семьи была проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ හිතේ ප්‍රශ්නයක් තිබ්බා', translit: 'mage hitē praśnayak tibbā', en: 'There was a problem in my mind', ru: 'В моей голове была проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය මගෙ හිතේ තිබ්බා', translit: 'praśnaya mage hitē tibbā', en: 'The problem was in my mind', ru: 'Проблема была в моей голове',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය මගෙ හිතේ තියේවි', translit: 'praśnaya mage hitē thiyēvi', en: 'The problem will be in my mind', ru: 'Проблема будет в моей голове',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගෙ හිතේ ප්‍රශ්නයක් තියෙයි', translit: 'mage hitē praśnayak thiyei', en: 'There will be a problem in my mind', ru: 'В моей голове будет проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මට ප්‍රශ්නයක් තියේවි', translit: 'maṭa praśnayak thiyēvi', en: 'I will have a problem', ru: 'У меня будет проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ පවුලට ප්‍රශ්නයක් තියේවි', translit: 'apē pavulata praśnayak thiyēvi', en: 'Our family will have a problem', ru: 'У нашей семьи будет проблема (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය බැරෑරුම්', translit: 'praśnaya bærrūrum', en: 'The problem is grave', ru: 'Проблема серьёзная',
+          grammar: { breakdown: [{word:'බැරෑරුම්',translit:'bærrūrum',meaning:'серьёзный/тяжёлый'}], notes: '' }},
+        { si: 'ප්‍රශ්නය බැරෑරුම් වුණා', translit: 'praśnaya bærrūrum vuṇā', en: 'The problem was grave', ru: 'Проблема была серьёзной',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය බැරෑරුම් වෙයි', translit: 'praśnaya bærrūrum wei', en: 'The problem will be grave', ru: 'Проблема будет серьёзной',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 140, topic: 'problem', title: 'Обсуждение проблемы', timestamp: '46:20', video: 2,
+      rows: [
+        { si: 'සාකච්ඡා කරනවා', translit: 'sākacchā karanavā', en: 'discuss', ru: 'обсуждает',
+          grammar: { breakdown: [{word:'සාකච්ඡා',translit:'sākacchā',meaning:'обсуждение'}], notes: '' }},
+        { si: 'සාකච්ඡා කළා', translit: 'sākacchā kaḷā', en: 'discussed', ru: 'обсудил',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'සාකච්ඡා කරලා', translit: 'sākacchā karalā', en: 'having discussed', ru: 'обсудив',
+          grammar: { breakdown: [{word:'කරලා',translit:'karalā',meaning:'сделав (дееприч.)'}], notes: 'Деепричастие' }},
+        { si: 'අපි ප්‍රශ්නය සාකච්ඡා කරනවා', translit: 'api praśnaya sākacchā karanavā', en: 'We discuss the problem', ru: 'Мы обсуждаем проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ තාත්තා ප්‍රශ්නය සාකච්ඡා කරනවා', translit: 'apē tāthā praśnaya sākacchā karanavā', en: 'Our father discusses the problem', ru: 'Наш отец обсуждает проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ තාත්තා හැමදාම ප්‍රශ්නය සාකච්ඡා කරනවා', translit: 'apē tāthā hæmadāma praśnaya sākacchā karanavā', en: 'Our father discusses the problem everyday', ru: 'Наш отец каждый день обсуждает проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය සාකච්ඡා කරනවා', translit: 'praśnaya sākacchā karanavā', en: 'The problem is discussed', ru: 'Проблема обсуждается',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නයක් සාකච්ඡා කරනවා', translit: 'praśnayak sākacchā karanavā', en: 'A problem is discussed', ru: 'Проблема обсуждается (какая-то / некая / одна)',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 141, topic: 'problem', title: 'Обсуждение (прошлое)', timestamp: '47:15', video: 2,
+      rows: [
+        { si: 'ප්‍රශ්නය සාකච්ඡා කළා', translit: 'praśnaya sākacchā kaḷā', en: 'The problem was discussed', ru: 'Проблема была обсуждена',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපේ තාත්තා විසින් ප්‍රශ්නය සාකච්ඡා කළා', translit: 'apē tāthā visin praśnaya sākacchā kaḷā', en: 'The problem was discussed by our father', ru: 'Проблему обсудил наш отец',
+          grammar: { breakdown: [{word:'විසින්',translit:'visin',meaning:'им (творит.)'}], notes: 'Пассив' }},
+        { si: 'මම විසින් ප්‍රශ්නය සාකච්ඡා කළා', translit: 'mama visin praśnaya sākacchā kaḷā', en: 'The problem was discussed by me', ru: 'Проблему обсудил я',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මම ප්‍රශ්නය සාකච්ඡා කළා', translit: 'mama praśnaya sākacchā kaḷā', en: 'I discussed the problem', ru: 'Я обсудил проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා ප්‍රශ්නය සාකච්ඡා කළා', translit: 'mage tāthā praśnaya sākacchā kaḷā', en: 'My father discussed the problem', ru: 'Мой отец обсуждал проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා ඊයේ ප්‍රශ්නය සාකච්ඡා කළා', translit: 'mage tāthā īyē praśnaya sākacchā kaḷā', en: 'My father discussed the problem yesterday', ru: 'Мой отец вчера обсудил проблему',
+          grammar: { breakdown: [{word:'ඊයේ',translit:'īyē',meaning:'вчера'}], notes: '' }},
+        { si: 'මම ප්‍රශ්නය සාකච්ඡා කරන්නම්', translit: 'mama praśnaya sākacchā karannam', en: 'I will discuss the problem', ru: 'Я буду обсуждать проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'මගේ තාත්තා ප්‍රශ්නය සාකච්ඡා කරයි', translit: 'mage tāthā praśnaya sākacchā karai', en: 'My father will discuss the problem', ru: 'Мой отец обсудит проблему',
+          grammar: { breakdown: [], notes: '' }}
+    ]},
+    { id: 142, topic: 'problem', title: 'Модальность (проблема)', timestamp: '48:30', video: 2,
+      rows: [
+        { si: 'අපි ප්‍රශ්නය සාකච්ඡා කරමු', translit: 'api praśnaya sākacchā karamu', en: 'We will discuss the problem', ru: 'Мы обсудим проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'ප්‍රශ්නය සාකච්ඡා කරයි', translit: 'praśnaya sākacchā karai', en: 'The problem will be discussed', ru: 'Проблема будет обсуждена',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට පුළුවන් ප්‍රශ්නය සාකච්ඡා කරන්න', translit: 'apiṭa puḷuvan praśnaya sākacchā karanna', en: 'We can discuss the problem', ru: 'Мы можем обсудить проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'අපිට ප්‍රශ්නය සාකච්ඡා කරන්න පුළුවන් වුණා', translit: 'apiṭa praśnaya sākacchā karanna puḷuvan vuṇā', en: 'We could discuss the problem', ru: 'Мы могли обсудить проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'එයාලාට ප්‍රශ්නය සාකච්ඡා කරන්න ඉඩ තියෙනවා', translit: 'eyālāṭa praśnaya sākacchā karanna iḍa thiyenavā', en: 'They may discuss the problem', ru: 'Они могут обсуждать проблему (возможно)',
+          grammar: { breakdown: [{word:'එයාලාට',translit:'eyālāṭa',meaning:'им (дат.)'}], notes: 'එයාලාට — разговорная форма местоимения "им" (от එයින් + ට)' }},
+        { si: 'එයාලා ප්‍රශ්නය සාකච්ඡා කළ යුතුයි', translit: 'eyālā praśnaya sākacchā kaḷa yutuyi', en: 'They should discuss the problem', ru: 'Они должны обсудить проблему',
+          grammar: { breakdown: [], notes: '' }},
+        { si: 'එයාලාට ප්‍රශ්නය සාකච්ඡා කරන්න ඕනී', translit: 'eyālāṭa praśnaya sākacchā karanna oni', en: 'They need to discuss the problem', ru: 'Им нужно обсудить проблему',
+          grammar: { breakdown: [], notes: '' }}
+    ]}
+];
+
+// ============ СОСТОЯНИЕ ============
+let state = {
+    mode: 'si-ru',
+    selectedTables: tablesData.map(t => t.id),
+    currentQuestion: 0,
+    questions: [],
+    correct: 0,
+    incorrect: 0,
+    errors: [],
+    showTranslit: false,
+    showTranslitInTables: false,
+    currentTopic: 'all',
+    searchQuery: '',
+    cubesAnswer: [],
+    errorsOnly: false,
+    answered: false
+};
+
+// ============ LOCALSTORAGE ============
+function loadProgress() {
+    const saved = localStorage.getItem('sinhalaTrainer_v7');
+    if (saved) {
+        const data = JSON.parse(saved);
+        state.correct = data.correct || 0;
+        state.incorrect = data.incorrect || 0;
+        state.errors = data.errors || [];
+        state.showTranslitInTables = data.showTranslitInTables || false;
+    }
+    updateStats();
+    updateTranslitButton();
+}
+
+function saveProgress() {
+    localStorage.setItem('sinhalaTrainer_v7', JSON.stringify({
+        correct: state.correct,
+        incorrect: state.incorrect,
+        errors: state.errors,
+        showTranslitInTables: state.showTranslitInTables
+    }));
+}
+
+function updateStats() {
+    document.getElementById('correctCount').textContent = state.correct;
+    document.getElementById('incorrectCount').textContent = state.incorrect;
+    const total = state.correct + state.incorrect;
+    const accuracy = total > 0 ? Math.round((state.correct / total) * 100) : 0;
+    document.getElementById('accuracy').textContent = accuracy + '%';
+}
+
+function resetStats() {
+    if (confirm('Сбросить всю статистику? Это действие нельзя отменить.')) {
+        state.correct = 0;
+        state.incorrect = 0;
+        state.errors = [];
+        saveProgress();
+        updateStats();
+    }
+}
+
+// ============ ПЕРЕКЛЮЧАТЕЛЬ ТРАНСКРИПЦИИ В ТАБЛИЦАХ ============
+function updateTranslitButton() {
+    const btn = document.getElementById('toggleTableTranslit');
+    if (state.showTranslitInTables) {
+        btn.classList.add('active');
+        btn.textContent = '🔤 Транскрипция ✓';
+    } else {
+        btn.classList.remove('active');
+        btn.textContent = '🔤 Транскрипция';
+    }
+    // Применяем ко всем таблицам
+    document.querySelectorAll('.compact-table').forEach(t => {
+        if (state.showTranslitInTables) t.classList.add('show-translit');
+        else t.classList.remove('show-translit');
+    });
+}
+
+function toggleTableTranslit() {
+    state.showTranslitInTables = !state.showTranslitInTables;
+    updateTranslitButton();
+    saveProgress();
+}
+
+// ============ ФИЛЬТРАЦИЯ ДЛЯ КУБИКОВ ============
+function isSuitableForCubes(row) {
+    const words = row.si.split(/\s+/).filter(w => w.length > 0);
+    if (words.length < 3) return false;
+    if (row.si.includes('(') || row.si.includes(')')) return false;
+    if (row.si.includes('·')) return false;
+    return true;
+}
+
+// ============ ТРЕНАЖЕР ============
+function generateQuestions() {
+    const questions = [];
+    
+    if (state.errorsOnly && state.errors.length > 0) {
+        state.errors.forEach(si => {
+            const found = tablesData.flatMap(t => t.rows.map(r => ({...r, table: t.id, topic: t.topic}))).find(r => r.si === si);
+            if (found) {
+                if (state.mode === 'cubes' && !isSuitableForCubes(found)) return;
+                questions.push({ table: found.table, row: found, topic: found.topic });
+            }
+        });
+    } else {
+        const selectedData = tablesData.filter(t => state.selectedTables.includes(t.id));
+        selectedData.forEach(table => {
+            table.rows.forEach(row => {
+                if (row.si.includes('·')) return;
+                if (state.mode === 'cubes' && !isSuitableForCubes(row)) return;
+                questions.push({ table: table.id, row: row, topic: table.topic });
+            });
+        });
+    }
+    
+    for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [questions[i], questions[j]] = [questions[j], questions[i]];
+    }
+    return questions;
+}
+
+function generateDistractors(correctRow, question, count = 5) {
+    const allRows = state.questions.map(q => ({ table: q.table, row: q.row, topic: q.topic }));
+    const field = state.mode === 'si-ru' ? 'ru' : 'si';
+    const correctValue = correctRow[field];
+    
+    let pool = allRows.filter(r => 
+        r.table === question.table && 
+        r.row[field] !== correctValue
+    );
+    
+    if (pool.length < count) {
+        const sameTopic = allRows.filter(r => 
+            r.topic === question.topic && 
+            r.row[field] !== correctValue &&
+            !pool.some(p => p.row[field] === r.row[field])
+        );
+        pool = [...pool, ...sameTopic];
+    }
+    
+    if (pool.length < count) {
+        const others = allRows.filter(r => 
+            r.row[field] !== correctValue &&
+            !pool.some(p => p.row[field] === r.row[field])
+        );
+        pool = [...pool, ...others];
+    }
+    
+    const uniquePool = [];
+    const seen = new Set();
+    for (const item of pool) {
+        const value = item.row[field];
+        if (!seen.has(value)) {
+            seen.add(value);
+            uniquePool.push(item);
+        }
+    }
+    
+    uniquePool.sort(() => 0.5 - Math.random());
+    return uniquePool.slice(0, count).map(r => r.row[field]);
+}
+
+function displayQuestion() {
+    state.answered = false;
+    
+    if (state.questions.length === 0) {
+        document.getElementById('questionText').innerHTML = '<p style="color:#7f8c8d;">Выберите таблицы для тренировки</p>';
+        document.getElementById('options').innerHTML = '';
+        return;
+    }
+    if (state.currentQuestion >= state.questions.length) {
+        document.getElementById('questionCounter').textContent = 'Готово!';
+        document.getElementById('questionText').innerHTML = `
+            <div class="completion-screen">
+                <h3>🎉 Тренировка завершена!</h3>
+                <p>Правильно: ${state.correct} · Ошибки: ${state.incorrect}</p>
+                <button class="action-btn primary" onclick="restartTraining()">🔄 Начать круг заново</button>
+            </div>
+        `;
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('toggleTranslit').style.display = 'none';
+        return;
+    }
+    
+    const question = state.questions[state.currentQuestion];
+    const row = question.row;
+    
+    document.getElementById('questionCounter').textContent = `Вопрос ${state.currentQuestion + 1} из ${state.questions.length}`;
+    document.getElementById('grammarHint').classList.remove('show');
+    
+    const translitBtn = document.getElementById('toggleTranslit');
+    const transliteration = document.getElementById('transliteration');
+    
+    if (state.mode === 'cubes') {
+        translitBtn.style.display = 'inline-block';
+        transliteration.textContent = row.translit;
+        transliteration.classList.toggle('show', state.showTranslit);
+        translitBtn.textContent = state.showTranslit ? 'Скрыть транслитерацию' : 'Показать транслитерацию';
+        displayCubes(question);
+        return;
+    }
+    
+    document.getElementById('optionsContainer').style.display = 'block';
+    document.getElementById('cubesContainer').style.display = 'none';
+    document.getElementById('checkCubes').style.display = 'none';
+    document.getElementById('resetCubes').style.display = 'none';
+    
+    const questionText = document.getElementById('questionText');
+    
+    if (state.mode === 'si-ru') {
+        questionText.innerHTML = `<span class="si">${row.si}</span><br>Выберите правильный перевод:`;
+        transliteration.textContent = row.translit;
+        translitBtn.style.display = 'inline-block';
+        transliteration.classList.toggle('show', state.showTranslit);
+        translitBtn.textContent = state.showTranslit ? 'Скрыть транслитерацию' : 'Показать транслитерацию';
+    } else {
+        questionText.innerHTML = `<strong>${row.ru}</strong><br>Выберите правильный сингальский перевод:`;
+        transliteration.textContent = '';
+        transliteration.classList.remove('show');
+        translitBtn.style.display = 'none';
+    }
+    
+    const distractors = generateDistractors(row, question, 5);
+    const correctAnswer = state.mode === 'si-ru' ? row.ru : row.si;
+    const options = [correctAnswer, ...distractors].sort(() => 0.5 - Math.random());
+    
+    const optionsContainer = document.getElementById('options');
+    optionsContainer.innerHTML = '';
+    options.forEach(option => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = option;
+        btn.onclick = () => checkAnswer(btn, option, correctAnswer, row);
+        optionsContainer.appendChild(btn);
+    });
+}
+
+function displayCubes(question) {
+    document.getElementById('optionsContainer').style.display = 'none';
+    document.getElementById('cubesContainer').style.display = 'block';
+    document.getElementById('checkCubes').style.display = 'inline-block';
+    document.getElementById('resetCubes').style.display = 'inline-block';
+    
+    state.answered = false;
+    document.getElementById('checkCubes').disabled = false;
+    document.getElementById('answerArea').className = 'cubes-area';
+    
+    const row = question.row;
+    state.cubesAnswer = [];
+    
+    document.getElementById('questionText').innerHTML = `<strong>🎲 Соберите сингальское предложение:</strong>`;
+    document.getElementById('cubesPrompt').innerHTML = `<strong>Перевод:</strong> ${row.ru}`;
+    document.getElementById('cubesStatus').style.display = 'none';
+    
+    const words = row.si.split(/\s+/).filter(w => w.length > 0);
+    
+    const table = tablesData.find(t => t.id === question.table);
+    const distractorWords = [];
+    if (table) {
+        const otherWords = new Set();
+        table.rows.forEach(r => {
+            if (r.si !== row.si && isSuitableForCubes(r)) {
+                r.si.split(/\s+/).forEach(w => {
+                    if (!words.includes(w) && w.length > 1 && !w.includes('(') && !w.includes(')')) {
+                        otherWords.add(w);
+                    }
+                });
+            }
+        });
+        const arr = Array.from(otherWords);
+        arr.sort(() => 0.5 - Math.random());
+        distractorWords.push(...arr.slice(0, Math.min(3, arr.length)));
+    }
+    
+    const allWords = [...words, ...distractorWords].sort(() => 0.5 - Math.random());
+    
+    renderCubes(words, allWords);
+}
+
+function renderCubes(correctWords, allWords) {
+    const answerArea = document.getElementById('answerArea');
+    const wordsPool = document.getElementById('wordsPool');
+    
+    answerArea.innerHTML = '';
+    wordsPool.innerHTML = '';
+    
+    if (state.cubesAnswer.length === 0) {
+        answerArea.innerHTML = '<span style="color:#7f8c8d; font-style:italic;">Кликайте на слова ниже, чтобы собрать предложение...</span>';
+    } else {
+        state.cubesAnswer.forEach((word, idx) => {
+            const cube = document.createElement('span');
+            cube.className = 'cube-word in-answer';
+            cube.textContent = word;
+            cube.onclick = () => {
+                state.cubesAnswer.splice(idx, 1);
+                renderCubes(correctWords, allWords);
+            };
+            answerArea.appendChild(cube);
+        });
+    }
+    
+    const usedCounts = {};
+    state.cubesAnswer.forEach(w => { usedCounts[w] = (usedCounts[w] || 0) + 1; });
+    
+    allWords.forEach((word, idx) => {
+        const usedCount = usedCounts[word] || 0;
+        const totalCount = allWords.filter(w => w === word).length;
+        const isUsed = usedCount >= totalCount;
+        
+        const cube = document.createElement('span');
+        cube.className = 'cube-word' + (isUsed ? ' used' : '');
+        cube.textContent = word;
+        if (!isUsed) {
+            cube.onclick = () => {
+                state.cubesAnswer.push(word);
+                renderCubes(correctWords, allWords);
+            };
+        }
+        wordsPool.appendChild(cube);
+    });
+}
+
+function checkCubesAnswer() {
+    if (state.answered) return;
+    
+    if (state.cubesAnswer.length === 0) return;
+    const question = state.questions[state.currentQuestion];
+    const correctWords = question.row.si.split(/\s+/).filter(w => w.length > 0);
+    const isCorrect = state.cubesAnswer.length === correctWords.length && 
+                      state.cubesAnswer.every((w, i) => w === correctWords[i]);
+    
+    const status = document.getElementById('cubesStatus');
+    const answerArea = document.getElementById('answerArea');
+    const checkBtn = document.getElementById('checkCubes');
+    
+    status.style.display = 'block';
+    if (isCorrect) {
+        status.className = 'cubes-status success';
+        status.innerHTML = '✓ Правильно! ' + question.row.ru;
+        answerArea.className = 'cubes-area correct-area';
+        state.correct++;
+        state.errors = state.errors.filter(e => e !== question.row.si);
+    } else {
+        status.className = 'cubes-status error';
+        status.innerHTML = '✗ Неправильно. Правильный порядок: <strong style="font-family:\'Noto Sans Sinhala\'; color:var(--si-color);">' + correctWords.join(' ') + '</strong><br><em>' + question.row.ru + '</em>';
+        answerArea.className = 'cubes-area incorrect-area';
+        state.incorrect++;
+        if (!state.errors.includes(question.row.si)) state.errors.push(question.row.si);
+    }
+    updateStats();
+    saveProgress();
+    state.answered = true;
+    
+    checkBtn.disabled = true;
+}
+
+function resetCubes() {
+    const question = state.questions[state.currentQuestion];
+    state.answered = false;
+    document.getElementById('checkCubes').disabled = false;
+    document.getElementById('answerArea').className = 'cubes-area';
+    displayCubes(question);
+}
+
+function checkAnswer(btn, selected, correct, row) {
+    if (state.answered) return;
+    state.answered = true;
+    
+    const buttons = document.querySelectorAll('.option-btn');
+    buttons.forEach(b => { b.disabled = true; b.classList.add('disabled'); });
+    if (selected === correct) {
+        btn.classList.remove('disabled');
+        btn.classList.add('correct');
+        state.correct++;
+        state.errors = state.errors.filter(e => e !== row.si);
+    } else {
+        btn.classList.remove('disabled');
+        btn.classList.add('incorrect');
+        state.incorrect++;
+        if (!state.errors.includes(row.si)) state.errors.push(row.si);
+        buttons.forEach(b => { 
+            if (b.textContent === correct) { 
+                b.classList.remove('disabled');
+                b.classList.add('correct'); 
+            } 
+        });
+    }
+    updateStats();
+    saveProgress();
+    
+    if (state.mode === 'ru-si') {
+        const transliteration = document.getElementById('transliteration');
+        transliteration.textContent = row.translit;
+        transliteration.classList.add('show');
+    }
+}
+
+function showGrammarHint() {
+    const question = state.questions[state.currentQuestion];
+    if (!question) return;
+    const row = question.row;
+    const hint = document.getElementById('grammarHint');
+    const breakdown = document.getElementById('wordBreakdown');
+    let html = '';
+    if (row.grammar && row.grammar.breakdown && row.grammar.breakdown.length > 0) {
+        row.grammar.breakdown.forEach(item => {
+            html += `<div><span class="word">${item.word}</span> (${item.translit}) — <span class="meaning">${item.meaning}</span></div>`;
+        });
+    }
+    if (row.grammar && row.grammar.notes) {
+        html += `<div style="margin-top: 10px; font-style: italic; color: #856404;">💡 ${row.grammar.notes}</div>`;
+    }
+    if (!html) html = '<div style="color:#856404;">Подсказка недоступна для этой строки</div>';
+    breakdown.innerHTML = html;
+    hint.classList.add('show');
+}
+
+function toggleTransliteration() {
+    state.showTranslit = !state.showTranslit;
+    const translit = document.getElementById('transliteration');
+    const btn = document.getElementById('toggleTranslit');
+    if (state.showTranslit) {
+        translit.classList.add('show');
+        btn.textContent = 'Скрыть транслитерацию';
+    } else {
+        translit.classList.remove('show');
+        btn.textContent = 'Показать транслитерацию';
+    }
+}
+
+function nextQuestion() {
+    state.currentQuestion++;
+    displayQuestion();
+}
+
+function initTableFilter() {
+    const filter = document.getElementById('tableFilter');
+    filter.innerHTML = '';
+    const topicNames = {
+        'police': 'Полиция', 'room': 'Комната', 'principal': 'Директор',
+        'bag': 'Сумка', 'money': 'Деньги', 'book': 'Книга',
+        'teacher': 'Учитель', 'car': 'Машина', 'patient': 'Пациент',
+        'problem': 'Проблема'
+    };
+    tablesData.forEach(table => {
+        const label = document.createElement('label');
+        label.className = 'table-checkbox';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = table.id;
+        checkbox.checked = state.selectedTables.includes(table.id);
+        checkbox.onchange = () => {
+            if (checkbox.checked) state.selectedTables.push(table.id);
+            else state.selectedTables = state.selectedTables.filter(id => id !== table.id);
+            restartTraining();
+        };
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(`В${table.video}.${table.id} ${topicNames[table.topic] || ''}`));
+        filter.appendChild(label);
+    });
+}
+
+function selectAllTables() {
+    state.selectedTables = tablesData.map(t => t.id);
+    document.querySelectorAll('#tableFilter input[type="checkbox"]').forEach(cb => cb.checked = true);
+    restartTraining();
+}
+
+function deselectAllTables() {
+    state.selectedTables = [];
+    document.querySelectorAll('#tableFilter input[type="checkbox"]').forEach(cb => cb.checked = false);
+    restartTraining();
+}
+
+function restartTraining() {
+    state.currentQuestion = 0;
+    state.questions = generateQuestions();
+    displayQuestion();
+}
+
+// ============ ТАБЛИЦЫ ============
+function renderTables() {
+    const container = document.getElementById('tablesAccordion');
+    container.innerHTML = '';
+    const filteredTables = tablesData.filter(t => {
+        const topicMatch = state.currentTopic === 'all' || t.topic === state.currentTopic;
+        const searchMatch = !state.searchQuery || 
+            t.rows.some(r => 
+                (r.si || '').toLowerCase().includes(state.searchQuery) ||
+                (r.en || '').toLowerCase().includes(state.searchQuery) ||
+                (r.ru || '').toLowerCase().includes(state.searchQuery) ||
+                (r.translit || '').toLowerCase().includes(state.searchQuery) ||
+                (r.grammar && r.grammar.notes && r.grammar.notes.toLowerCase().includes(state.searchQuery))
+            );
+        return topicMatch && searchMatch;
+    });
+    if (filteredTables.length === 0) {
+        container.innerHTML = '<div class="no-results">Ничего не найдено 🔍</div>';
+        return;
+    }
+    filteredTables.forEach(table => {
+        const filteredRows = state.searchQuery ? 
+            table.rows.filter(r => 
+                (r.si || '').toLowerCase().includes(state.searchQuery) ||
+                (r.en || '').toLowerCase().includes(state.searchQuery) ||
+                (r.ru || '').toLowerCase().includes(state.searchQuery) ||
+                (r.translit || '').toLowerCase().includes(state.searchQuery) ||
+                (r.grammar && r.grammar.notes && r.grammar.notes.toLowerCase().includes(state.searchQuery))
+            ) : table.rows;
+        const item = document.createElement('div');
+        item.className = 'accordion-item';
+        item.dataset.tableId = table.id;
+        const videoUrl = table.video === 1 ? 
+            `https://www.youtube.com/watch?v=1I8A62O4g7o&t=${parseTime(table.timestamp)}s` :
+            `https://www.youtube.com/watch?v=PadffO-vV-0&t=${parseTime(table.timestamp)}s`;
+        item.innerHTML = `
+            <div class="accordion-header">
+                <span class="accordion-title">📋 ${table.title}</span>
+                <div class="accordion-meta">
+                    <span>Видео ${table.video}</span>
+                    <a href="${videoUrl}" target="_blank">⏱ ${table.timestamp}</a>
+                    <span class="accordion-arrow">▼</span>
+                </div>
+            </div>
+            <div class="accordion-content">
+                <table class="compact-table${state.showTranslitInTables ? ' show-translit' : ''}">
+                    <thead><tr><th>සිංහල</th><th>English</th><th>Русский</th></tr></thead>
+                    <tbody>
+                        ${filteredRows.map(r => `
+                            <tr>
+                                <td class="si">${r.si || ''}<br><span class="si-translit">${r.translit || ''}</span></td>
+                                <td class="en">${r.en || ''}</td>
+                                <td class="ru">${r.ru || ''}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            </div>
+        `;
+        item.querySelector('.accordion-header').onclick = () => {
+            item.classList.toggle('open');
+        };
+        container.appendChild(item);
+    });
+}
+
+function parseTime(timeStr) {
+    const parts = timeStr.split(':').map(Number);
+    return parts[0] * 60 + parts[1];
+}
+
+// ============ СОБЫТИЯ ============
+document.querySelectorAll('.main-tab').forEach(tab => {
+    tab.onclick = () => {
+        document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.main-section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.section).classList.add('active');
+    };
+});
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.onclick = () => {
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mode = btn.dataset.mode;
+        restartTraining();
+    };
+});
+
+document.getElementById('toggleTranslit').onclick = toggleTransliteration;
+document.getElementById('showHint').onclick = showGrammarHint;
+document.getElementById('nextQuestion').onclick = nextQuestion;
+document.getElementById('checkCubes').onclick = checkCubesAnswer;
+document.getElementById('resetCubes').onclick = resetCubes;
+document.getElementById('resetStats').onclick = resetStats;
+document.getElementById('selectAllTables').onclick = selectAllTables;
+document.getElementById('deselectAllTables').onclick = deselectAllTables;
+document.getElementById('toggleTableTranslit').onclick = toggleTableTranslit;
+
+document.getElementById('errorsOnlyCheckbox').onchange = (e) => {
+    state.errorsOnly = e.target.checked;
+    restartTraining();
+};
+
+document.querySelectorAll('.topic-tab').forEach(tab => {
+    tab.onclick = () => {
+        document.querySelectorAll('.topic-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        state.currentTopic = tab.dataset.topic;
+        renderTables();
+    };
+});
+
+document.getElementById('tableSearch').oninput = (e) => {
+    state.searchQuery = e.target.value.toLowerCase().trim();
+    renderTables();
+};
+
+document.getElementById('expandAll').onclick = () => {
+    document.querySelectorAll('.accordion-item').forEach(i => i.classList.add('open'));
+};
+document.getElementById('collapseAll').onclick = () => {
+    document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+};
+
+// ============ ИНИЦИАЛИЗАЦИЯ ============
+loadProgress();
+initTableFilter();
+state.questions = generateQuestions();
+displayQuestion();
+renderTables();
+</script>
+
+</body>
+</html>
