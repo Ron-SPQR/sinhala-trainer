@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мои HTML-файлы — sinhala-trainer</title>
+  <title>Файлы в репозитории sinhala-trainer</title>
   <style>
     body { font-family: system-ui, sans-serif; max-width: 650px; margin: 40px auto; padding: 0 20px; background: #f6f8fa; color: #24292f; }
     h1 { font-size: 22px; margin-bottom: 20px; }
@@ -17,36 +17,21 @@
 </head>
 <body>
   <h1>Файлы в репозитории sinhala-trainer</h1>
-  <div id="list" class="file-list">Загрузка списка файлов...</div>
+  <div class="file-list">
+    <div class="file-item">
+      <a class="file-link" href="sinhalatab.html" target="_blank">sinhalatab.html</a>
+      <button class="copy-btn" onclick="copyLink(this, 'sinhalatab.html')">Скопировать ссылку</button>
+    </div>
+  </div>
 
   <script>
-    const user = 'Ron-SPQR';
-    const repo = 'sinhala-trainer';
-    const listEl = document.getElementById('list');
-
-        const apiHost = 'api.' + 'github.com';
-    fetch(`https://${apiHost}/repos/${user}/${repo}/contents/`)
-
-      .then(res => res.json())
-      .then(files => {
-        listEl.innerHTML = '';
-        files.forEach(file => {
-          if (file.name.endsWith('.html') && file.name !== 'index.html') {
-            const fullUrl = `${window.location.origin}/${repo}/${file.name}`;
-            const row = document.createElement('div');
-            row.className = 'file-item';
-            row.innerHTML = `
-              <a class="file-link" href="${file.name}" target="_blank">${file.name}</a>
-              <button class="copy-btn" onclick="navigator.clipboard.writeText('${fullUrl}'); this.textContent='Скопировано!'; setTimeout(()=>this.textContent='Скопировать ссылку', 1500)">Скопировать ссылку</button>
-            `;
-            listEl.appendChild(row);
-          }
-        });
-        if (!listEl.innerHTML) listEl.textContent = 'Других HTML-файлов пока нет.';
-      })
-      .catch(() => { listEl.textContent = 'Не удалось загрузить список файлов.'; });
+    function copyLink(btn, fileName) {
+      const fullUrl = window.location.origin + '/sinhala-trainer/' + fileName;
+      navigator.clipboard.writeText(fullUrl);
+      btn.textContent = 'Скопировано!';
+      setTimeout(() => btn.textContent = 'Скопировать ссылку', 1500);
+    }
   </script>
-  <script data-goatcounter="https://ron-spqr.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+  <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
 </body>
 </html>
