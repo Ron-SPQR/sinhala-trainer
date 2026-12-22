@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопросительные слова в сингальском — тренажёр</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --brand-50:#f0fdfa;--brand-100:#ccfbf1;--brand-200:#99f6e4;--brand-300:#5eead4;
+  --brand-400:#2dd4bf;--brand-500:#14b8a6;--brand-600:#0d9488;--brand-700:#0f766e;
+  --brand-800:#115e59;--brand-900:#134e4a;
+  --accent-400:#fb923c;--accent-600:#ea580c;
+  --rose-500:#f43f5e;--rose-600:#e11d48;
+  --emerald-500:#10b981;
+  --slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;
+  --slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;
+  --slate-800:#1e293b;--slate-900:#0f172a;
+  --radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:9999px;
+  --shadow-sm:0 1px 3px rgba(15,23,42,.06);
+  --shadow-md:0 4px 12px rgba(15,23,42,.07);
+  --shadow-lg:0 12px 32px rgba(15,23,42,.10);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  background:linear-gradient(160deg,#f0fdfa 0%,#f8fafc 45%,#fefce8 100%);
+  color:var(--slate-800);line-height:1.6;min-height:100vh;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  padding:0 0 4rem;
+}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+button:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--brand-700);outline-offset:3px;border-radius:6px}
+.sinhala{font-family:'Noto Sans Sinhala',sans-serif}
+.latin{font-style:italic}
+.hidden{display:none!important}
+
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#1e293b 0%,#134e4a 40%,#0f766e 100%);
+  color:#fff;padding:4.5rem 1.5rem 5.5rem;
+}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{
+  width:520px;height:520px;top:-220px;right:-120px;
+  background:radial-gradient(circle,rgba(251,191,36,.18),transparent 65%);
+  animation:float 18s ease-in-out infinite;
+}
+.hero::after{
+  width:420px;height:420px;bottom:-180px;left:-100px;
+  background:radial-gradient(circle,rgba(45,212,191,.15),transparent 65%);
+  animation:float 22s ease-in-out infinite reverse;
+}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-30px) scale(1.08)}}
+.hero-content{position:relative;max-width:900px;margin:0 auto;text-align:center;z-index:1}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);
+  padding:.4rem 1rem;border-radius:var(--radius-full);
+  font-size:.82rem;font-weight:600;letter-spacing:.02em;
+  backdrop-filter:blur(10px);margin-bottom:1.25rem;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:1rem}
+.hero h1 .accent{
+  background:linear-gradient(135deg,#fcd34d,#fb923c);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-subtitle{max-width:680px;margin:0 auto 2rem;font-size:1.05rem;color:rgba(255,255,255,.82);line-height:1.65}
+.hero-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem}
+.hero-stat{
+  display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  padding:.75rem 1.5rem;border-radius:var(--radius-lg);
+  backdrop-filter:blur(10px);min-width:110px;
+}
+.hero-stat-num{font-size:1.5rem;font-weight:800;line-height:1}
+.hero-stat-label{font-size:.75rem;color:rgba(255,255,255,.72);margin-top:.2rem}
+
+.container{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.section{margin-top:3rem}
+.section-header{margin-bottom:1.5rem}
+.section-eyebrow{
+  display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--brand-700);margin-bottom:.4rem;
+}
+.section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.01em;color:var(--slate-900)}
+.section-subtitle{color:var(--slate-500);margin-top:.4rem;max-width:640px}
+
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1.25rem}
+.rule-card{
+  position:relative;background:#fff;border-radius:var(--radius-xl);
+  padding:1.75rem;border:1px solid var(--slate-200);
+  box-shadow:var(--shadow-sm);overflow:hidden;
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.rule-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.rule-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--brand-500),var(--accent-400));
+}
+.rule-icon{
+  width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;margin-bottom:1rem;
+  background:linear-gradient(135deg,var(--brand-100),var(--brand-50));
+  border:1px solid var(--brand-200);
+}
+.rule-card h3{font-size:1.15rem;font-weight:700;margin-bottom:.6rem;color:var(--slate-900)}
+.rule-text{color:var(--slate-600);font-size:.93rem;margin-bottom:1rem}
+.rule-example{
+  background:linear-gradient(135deg,var(--slate-50),#fff);
+  border:1px solid var(--slate-200);border-radius:var(--radius-md);
+  padding:1rem;font-size:.9rem;
+}
+.rule-line + .rule-line{margin-top:.45rem}
+.rule-line strong{color:var(--slate-700);font-weight:600}
+
+.native-note{
+  display:flex;gap:.85rem;align-items:flex-start;
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:1px solid #fde68a;border-radius:var(--radius-lg);
+  padding:1rem 1.25rem;margin-top:1.5rem;color:#78350f;font-size:.9rem;
+}
+.native-note-icon{font-size:1.2rem;flex-shrink:0}
+
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.filter-btn{
+  padding:.5rem 1rem;border-radius:var(--radius-full);
+  background:#fff;border:1px solid var(--slate-200);
+  color:var(--slate-600);font-size:.86rem;font-weight:600;
+  transition:all .18s ease;
+}
+.filter-btn:hover{background:var(--brand-50);border-color:var(--brand-300);color:var(--brand-700)}
+.filter-btn.active{
+  background:linear-gradient(135deg,var(--brand-700),var(--brand-800));
+  border-color:var(--brand-800);color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.22);
+}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:1.1rem}
+.word-card{
+  background:#fff;border-radius:var(--radius-lg);padding:1.35rem;
+  border:1px solid var(--slate-200);box-shadow:var(--shadow-sm);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+  animation:cardIn .4s ease backwards;
+}
+.word-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--brand-200)}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.6rem}
+.sinhala-word{font-size:1.7rem;font-weight:600;line-height:1.3;color:var(--slate-900)}
+.card-latin{color:var(--slate-500);font-size:.88rem;margin-top:.15rem}
+.badge{
+  flex-shrink:0;padding:.25rem .6rem;border-radius:6px;
+  font-size:.68rem;font-weight:700;letter-spacing:.02em;white-space:nowrap;
+}
+.badge-ko{background:#cffafe;color:#0e7490}
+.badge-ka{background:#d1fae5;color:#047857}
+.badge-mo{background:#ffedd5;color:#c2410c}
+.badge-ki{background:#ccfbf1;color:#0f766e}
+.badge-exc{background:#ffe4e6;color:#be123c}
+.meaning{font-weight:700;font-size:1.02rem;color:var(--slate-800);margin-bottom:.35rem}
+.logic{color:var(--slate-500);font-size:.86rem;padding-bottom:.8rem;border-bottom:1px dashed var(--slate-200);margin-bottom:.6rem}
+.tip{color:var(--slate-600);font-size:.84rem;margin-bottom:.6rem;padding:.5rem .7rem;background:var(--slate-50);border-radius:var(--radius-sm);border-left:3px solid var(--accent-400)}
+.example-box{
+  background:linear-gradient(135deg,var(--brand-50),#fff);
+  border:1px solid var(--brand-100);border-radius:var(--radius-md);
+  padding:.9rem;margin-top:.6rem;
+}
+.example-si{font-size:1.05rem;line-height:1.5;color:var(--slate-900)}
+.example-tr{color:var(--slate-500);font-size:.86rem;margin-top:.2rem}
+.example-ru{color:var(--slate-600);font-size:.86rem;font-style:italic;margin-top:.25rem}
+.speak-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:32px;height:32px;border-radius:8px;
+  background:#fff;border:1px solid var(--slate-200);
+  font-size:.85rem;margin-left:.4rem;vertical-align:middle;
+  transition:all .15s ease;
+}
+.speak-btn:hover:not(:disabled){border-color:var(--brand-400);background:var(--brand-50);transform:scale(1.08)}
+.speak-btn:disabled{opacity:.4;cursor:not-allowed}
+.speak-btn.fallback{border-color:var(--accent-400);background:#fffbeb}
+
+.trainer{
+  background:#fff;border-radius:var(--radius-xl);
+  border:1px solid var(--slate-200);box-shadow:var(--shadow-lg);
+  padding:2rem;overflow:hidden;position:relative;
+}
+.trainer::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--brand-500),var(--accent-400),var(--brand-500));
+}
+.trainer-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:1.5rem;margin-bottom:1.75rem}
+.trainer-title h2{font-size:1.5rem;font-weight:800;color:var(--slate-900);margin-bottom:.35rem}
+.trainer-title p{color:var(--slate-500);font-size:.9rem;max-width:620px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.stat-card{
+  background:linear-gradient(135deg,var(--slate-50),#fff);
+  border:1px solid var(--slate-200);border-radius:var(--radius-md);
+  padding:.7rem .9rem;min-width:110px;text-align:center;
+}
+.stat-value{font-size:1.35rem;font-weight:800;line-height:1.1;color:var(--slate-900)}
+.stat-label{font-size:.68rem;font-weight:600;color:var(--slate-500);text-transform:uppercase;letter-spacing:.04em;margin-top:.15rem}
+.stat-card.accent{background:linear-gradient(135deg,var(--brand-50),#fff);border-color:var(--brand-200)}
+.stat-card.accent .stat-value{color:var(--brand-700)}
+.stat-card.fire{background:linear-gradient(135deg,#fff7ed,#fff);border-color:#fed7aa}
+.stat-card.fire .stat-value{color:var(--accent-600)}
+.stats-note{font-size:.78rem;color:var(--slate-500);margin-top:.6rem;text-align:right}
+
+.progress-wrap{margin-bottom:1.75rem}
+.progress-label{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--slate-500);margin-bottom:.4rem}
+.progress-track{height:10px;border-radius:var(--radius-full);background:var(--slate-100);overflow:hidden;position:relative}
+.progress-fill{
+  height:100%;border-radius:var(--radius-full);
+  background:linear-gradient(90deg,var(--brand-500),var(--accent-400));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.progress-fill::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+  animation:shimmer 2s ease-in-out infinite;
+}
+.progress-fill.is-empty::after{display:none}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.mode-tabs{display:flex;gap:.35rem;background:var(--slate-100);padding:.35rem;border-radius:var(--radius-md);margin-bottom:1.5rem;max-width:640px}
+.mode-tab{
+  flex:1;padding:.7rem 1rem;border-radius:9px;font-weight:700;font-size:.9rem;
+  color:var(--slate-500);transition:all .2s ease;text-align:center;
+}
+.mode-tab:hover:not(.active){color:var(--slate-700);background:rgba(255,255,255,.5)}
+.mode-tab.active{background:#fff;color:var(--brand-700);box-shadow:var(--shadow-sm)}
+
+.group-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:1.5rem}
+.group-row-label{font-size:.82rem;font-weight:700;color:var(--slate-500);margin-right:.25rem}
+.group-filters{display:flex;flex-wrap:wrap;gap:.4rem}
+
+.task-area{min-height:300px}
+.question-card{
+  background:linear-gradient(135deg,var(--brand-50),#fff);
+  border:1px solid var(--brand-100);border-radius:var(--radius-lg);
+  padding:1.5rem;margin-bottom:1.25rem;
+  animation:slideIn .35s ease backwards;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.question-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-700);margin-bottom:.5rem}
+.question-prompt{font-size:1.2rem;font-weight:700;color:var(--slate-900);line-height:1.45;margin-bottom:.5rem}
+.question-hint{font-size:.9rem;color:var(--slate-500);font-style:italic}
+.keys-hint{font-size:.78rem;color:var(--slate-500);margin-top:.6rem}
+
+.options-grid{display:grid;gap:.7rem}
+.option-btn{
+  display:block;width:100%;text-align:left;
+  background:#fff;border:2px solid var(--slate-200);border-radius:var(--radius-md);
+  padding:1rem 1.15rem;transition:all .18s ease;
+  animation:slideIn .35s ease backwards;
+}
+.option-btn:nth-child(1){animation-delay:.04s}
+.option-btn:nth-child(2){animation-delay:.08s}
+.option-btn:nth-child(3){animation-delay:.12s}
+.option-btn:nth-child(4){animation-delay:.16s}
+.option-btn:hover:not(:disabled){border-color:var(--brand-400);background:var(--brand-50);transform:translateX(4px)}
+.option-btn:disabled{cursor:default;transform:none}
+.option-btn.correct{border-color:var(--emerald-500);background:#ecfdf5}
+.option-btn.wrong{border-color:var(--rose-500);background:#fff1f2}
+.opt-si{display:block;font-size:1.02rem;font-weight:600;color:var(--slate-900);line-height:1.45}
+.opt-tr{display:block;font-size:.86rem;color:var(--slate-500);margin-top:.15rem}
+.opt-why{
+  display:block;margin-top:.65rem;padding-top:.55rem;
+  border-top:1px dashed var(--slate-300);
+  font-size:.83rem;font-weight:500;color:var(--slate-600);line-height:1.5;
+}
+
+.memo{
+  background:linear-gradient(135deg,var(--brand-50),#fff);
+  border:1px solid var(--brand-200);border-left:4px solid var(--brand-500);
+  border-radius:var(--radius-md);padding:.9rem 1.1rem;
+  font-size:.86rem;color:var(--brand-800);margin-bottom:1.25rem;line-height:1.55;
+}
+.memo strong{color:var(--brand-700)}
+.builder-dropzone{
+  display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;
+  min-height:80px;padding:1rem;
+  background:var(--slate-50);border:2px dashed var(--slate-300);
+  border-radius:var(--radius-md);margin-bottom:1rem;
+  transition:all .22s ease;
+}
+.builder-dropzone:hover{border-color:var(--brand-300);background:var(--brand-50)}
+.builder-dropzone.correct{border-style:solid;border-color:var(--emerald-500);background:#ecfdf5}
+.builder-dropzone.wrong{border-style:solid;border-color:var(--rose-500);background:#fff1f2}
+.builder-dropzone.revealed{border-style:solid;border-color:var(--brand-500);background:var(--brand-50)}
+.builder-placeholder{width:100%;text-align:center;color:var(--slate-500);font-style:italic;font-size:.9rem}
+.builder-pool{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.1rem}
+.word-chip{
+  display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  padding:.55rem .85rem;background:#fff;
+  border:1px solid var(--slate-300);border-radius:10px;
+  transition:all .18s ease;position:relative;
+}
+.word-chip:hover:not(:disabled){border-color:var(--brand-400);background:var(--brand-50);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.word-chip:disabled{opacity:.75;cursor:default}
+.builder-dropzone .word-chip:disabled{opacity:1;border-color:var(--brand-300);background:#fff}
+.chip-si{font-size:1rem;font-weight:600;color:var(--slate-900);line-height:1.3}
+.chip-tr{font-size:.78rem;color:var(--slate-500);font-weight:600}
+.chip-role{font-size:.68rem;color:var(--slate-500);margin-top:.05rem}
+.chip-pos{
+  position:absolute;top:-7px;left:-7px;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--brand-600);color:#fff;
+  font-size:.68rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 6px rgba(13,148,136,.30);
+}
+.builder-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.75rem}
+.action-btn{
+  padding:.7rem 1.25rem;border-radius:10px;font-weight:700;font-size:.9rem;
+  transition:all .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand-700),var(--brand-800));color:#fff;box-shadow:0 4px 12px rgba(13,148,136,.22)}
+.btn-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 18px rgba(13,148,136,.32)}
+.btn-secondary{background:var(--slate-100);color:var(--slate-700)}
+.btn-secondary:hover:not(:disabled){background:var(--slate-200)}
+.btn-ghost{background:#fff;border:1px solid var(--slate-300);color:var(--slate-600)}
+.btn-ghost:hover:not(:disabled){border-color:var(--brand-400);color:var(--brand-700)}
+.action-btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.builder-message{min-height:1.5em;font-size:.88rem;font-weight:600;color:var(--slate-500)}
+.builder-message.error{color:var(--rose-600)}
+
+.feedback{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1.15rem 1.35rem;border-radius:var(--radius-lg);
+  margin-top:1.5rem;border:1px solid;
+  animation:feedbackIn .35s cubic-bezier(.4,0,.2,1) backwards;
+}
+@keyframes feedbackIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.feedback.success{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border-color:#6ee7b7;color:#065f46}
+.feedback.error{background:linear-gradient(135deg,#fff1f2,#ffe4e6);border-color:#fda4af;color:#9f1239}
+.feedback.info{background:linear-gradient(135deg,#ecfeff,#cffafe);border-color:#67e8f9;color:#0e7490}
+.feedback-text{flex:1 1 300px;font-size:.93rem;line-height:1.55}
+.feedback-text strong{font-weight:700}
+.feedback-text .sinhala{font-size:1.05rem}
+.feedback-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.reveal-row{margin-top:.4rem}
+.reveal-note{margin-top:.5rem}
+.reveal-note.muted{font-style:italic}
+
+.empty-notice{
+  text-align:center;padding:2rem 1rem;color:var(--slate-500);
+  background:var(--slate-50);border-radius:var(--radius-md);
+  border:1px dashed var(--slate-300);font-size:.9rem;
+}
+
+@media (max-width:640px){
+  .hero{padding:3rem 1rem 4rem}
+  .hero-stats{gap:.5rem}
+  .hero-stat{padding:.6rem 1rem;min-width:90px}
+  .trainer{padding:1.25rem}
+  .mode-tabs{flex-direction:column}
+  .stats-grid{grid-template-columns:1fr}
+  .section{margin-top:2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🇱🇰 Сингальский язык · разговорная речь</span>
+    <h1>Вопросительные слова <span class="accent">сингальского</span></h1>
+    <p class="hero-subtitle">
+      Четыре группы вопросительных слов и отдельная модель с <span lang="si-Latn"><i>æyi</i></span>:
+      падежные формы, порядок слов и интерактивный тренажёр.
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-num" id="heroCards">18</span><span class="hero-stat-label">слов в справочнике</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="heroQuiz">15</span><span class="hero-stat-label">вопросов в тесте</span></div>
+      <div class="hero-stat"><span class="hero-stat-num" id="heroBuilder">13</span><span class="hero-stat-label">сборок в конструкторе</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="section" aria-labelledby="rulesTitle">
+    <div class="section-header">
+      <span class="section-eyebrow">Основы</span>
+      <h2 class="section-title" id="rulesTitle">Два ключевых правила</h2>
+    </div>
+    <div class="rules-grid">
+      <article class="rule-card">
+        <div class="rule-icon">🧭</div>
+        <h3>Позиция вопросительного слова</h3>
+        <p class="rule-text">
+          Вопросительное слово обычно занимает позицию соответствующего члена предложения,
+          но порядок зависит от конструкции и логического фокуса. В разговорной речи
+          <span lang="si-Latn"><i>mokaṭada</i></span> («зачем?») часто ставится после сказуемого.
+        </p>
+        <div class="rule-example">
+          <div class="rule-line"><strong>Вопрос:</strong> <span lang="si-Latn"><i>Oyā koheda yannē?</i></span> — Ты куда идёшь?</div>
+          <div class="rule-line"><strong>Ответ:</strong> <span lang="si-Latn"><i>Mama gedara yanavā.</i></span> — Я иду домой.</div>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-icon">🔦</div>
+        <h3>Фокусная форма и частица <span lang="si-Latn">-da</span></h3>
+        <p class="rule-text">
+          В ряде конструкций сказуемое получает фокусную (эмфатическую) форму:
+          <span lang="si-Latn"><i>yanavā → yannē</i></span>,
+          <span lang="si-Latn"><i>giyā → giyē</i></span>,
+          <span lang="si-Latn"><i>tiyenavā → tiyennē</i></span>.
+          Частица <strong>-da</strong> обычно присоединяется к вопросительному слову
+          или к определяемому существительному.
+        </p>
+        <div class="rule-example">
+          <div class="rule-line"><strong>Фокусная форма:</strong> <span lang="si-Latn"><i>tiyenavā → tiyennē</i></span></div>
+          <div class="rule-line"><strong>С частицей:</strong> <span lang="si-Latn"><i>kīyak → kīyakda tiyennē</i></span></div>
+          <div class="rule-line"><strong>Пример:</strong> <span lang="si-Latn"><i>Oyāṭa pot kīyakda tiyennē?</i></span> — Сколько книг у тебя есть?</div>
+        </div>
+      </article>
+    </div>
+
+    <div class="native-note">
+      <span class="native-note-icon">⚠️</span>
+      <div>
+        Формы <span lang="si-Latn"><i>kīyakda tiyennē</i></span>,
+        <span lang="si-Latn"><i>koccarada ōnǣ</i></span>,
+        <span lang="si-Latn"><i>koyi potada ōnǣ</i></span>,
+        <span lang="si-Latn"><i>kīyak tiyenavāda?</i></span> и
+        <span lang="si-Latn"><i>mokada?</i></span> даны как учебные модели.
+        Их естественность желательно проверить у носителя.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cardsTitle">
+    <div class="section-header">
+      <span class="section-eyebrow">Справочник</span>
+      <h2 class="section-title" id="cardsTitle">Вопросительные слова</h2>
+      <p class="section-subtitle">Нажмите 🔊, чтобы услышать пример сингальским голосом (если он доступен в браузере).</p>
+    </div>
+    <div class="filters" id="cardFilters" role="group" aria-label="Фильтр справочника"></div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <section class="section" aria-labelledby="trainerTitle">
+    <div class="trainer">
+      <div class="trainer-top">
+        <div class="trainer-title">
+          <h2 id="trainerTitle">🎯 Тренажёр</h2>
+          <p>
+            В тесте выберите подходящую фразу, в конструкторе соберите её из блоков.
+            Статистика общая для всех групп и обоих режимов: в тесте учитывается первый ответ,
+            в конструкторе — первая полная проверка. Прогресс — по текущей группе и режиму:
+            задание отмечается после правильного решения; показ ответа не засчитывается.
+          </p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-value" id="statScore">0</div>
+            <div class="stat-label">Верно</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statTotal">0</div>
+            <div class="stat-label">Всего</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="statAccuracy">—</div>
+            <div class="stat-label">Точность</div>
+          </div>
+          <div class="stat-card fire">
+            <div class="stat-value" id="statStreak">0</div>
+            <div class="stat-label">Серия 🔥</div>
+          </div>
+        </div>
+      </div>
+      <div class="stats-note">
+        Статистика общая для всех групп и обоих режимов; учитывается первый ответ
+        или первая полная проверка каждого задания.
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Прогресс в текущей группе</span>
+          <span id="progressText">0 / 0</span>
+        </div>
+        <div class="progress-track" id="progressBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Прогресс в текущей группе">
+          <div class="progress-fill is-empty" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="mode-tabs" role="group" aria-label="Режим тренажёра">
+        <button class="mode-tab active" type="button" data-mode="quiz" aria-pressed="true">📝 Тест</button>
+        <button class="mode-tab" type="button" data-mode="builder" aria-pressed="false">🧩 Конструктор</button>
+      </div>
+
+      <div class="group-row">
+        <span class="group-row-label">Группа:</span>
+        <div class="group-filters" id="trainerGroupFilters" role="group" aria-label="Группа заданий"></div>
+      </div>
+
+      <div class="task-area" id="taskArea"></div>
+      <div class="feedback hidden" id="feedbackBox" tabindex="-1" role="region" aria-label="Результат"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ================= УТИЛИТЫ =================
+const $ = id => document.getElementById(id);
+const rand = n => Math.floor(Math.random() * n);
+function el(tag, cls = '', text = '') {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== null && text !== undefined) n.textContent = text;
+  return n;
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = rand(i + 1);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+const stripQ = s => (s || '').trim().replace(/[?？]+$/, '').trim();
+const cleanEnd = s => (s || '').trim().replace(/[?？\s]+$/, '').trim();
+const isSinhala = s => /[\u0D80-\u0DFF]/.test(s || '');
+const normP = s => (s || '').replace(/[?？]/g, '').replace(/\s+/g, ' ').trim();
+const shareStem = (a, b) => {
+  const x = stripQ(a), y = stripQ(b);
+  if (!x || !y) return false;
+  if (Math.min(x.length, y.length) < 2) return false;
+  return x.startsWith(y) || y.startsWith(x);
+};
+const shortMeaning = card => card.short || card.meaning;
+
+function setPromptText(container, text) {
+  container.replaceChildren();
+  const parts = (text || '').split(/([\u0D80-\u0DFF\u200D]+)/);
+  parts.forEach(part => {
+    if (!part) return;
+    if (/[\u0D80-\u0DFF]/.test(part)) {
+      const s = el('span', 'sinhala', part);
+      s.lang = 'si';
+      container.appendChild(s);
+    } else {
+      container.appendChild(document.createTextNode(part));
+    }
+  });
+}
+
+// ================= ОЗВУЧИВАНИЕ =================
+const SPEECH_OK = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let siVoice = null;
+let speechTimer = null;
+
+function findSiVoice() {
+  if (!SPEECH_OK) return;
+  const voices = speechSynthesis.getVoices();
+  siVoice = voices.find(v => {
+    const l = (v.lang || '').toLowerCase().replace('_', '-');
+    return l === 'si' || l.startsWith('si-');
+  }) || null;
+  updateSpeakBtns();
+}
+function updateSpeakBtns() {
+  document.querySelectorAll('.speak-btn').forEach(b => {
+    if (!SPEECH_OK) { b.disabled = true; b.classList.remove('fallback'); b.title = 'Синтез речи недоступен'; return; }
+    b.disabled = false;
+    if (siVoice) { b.classList.remove('fallback'); b.title = 'Произнести пример'; }
+    else { b.classList.add('fallback'); b.title = 'Сингальский голос не найден — будет использован системный'; }
+  });
+}
+function speak(text) {
+  if (!SPEECH_OK) return;
+  if (speechTimer !== null) { clearTimeout(speechTimer); speechTimer = null; }
+  speechSynthesis.cancel();
+  speechTimer = setTimeout(() => {
+    speechTimer = null;
+    const u = new SpeechSynthesisUtterance(text);
+    if (siVoice) u.voice = siVoice;
+    u.lang = 'si-LK';
+    u.rate = 0.85;
+    speechSynthesis.speak(u);
+  }, 50);
+}
+
+// ================= ДАННЫЕ =================
+// Поле sem задаёт семантическую группу: дистракторы не берутся из той же группы.
+// Поле short — краткая форма значения для промптов, если meaning содержит пояснения в скобках.
+const cards = [
+  { root:'ko', sem:'place', si:'කොහෙද?', tr:'koheda?', meaning:'Где? / Куда?', logic:'Вопрос о месте; с глаголами движения часто означает «куда?».', ex:{si:'ඔයා කොහෙද යන්නේ?',tr:'Oyā koheda yannē?',ru:'Куда ты идёшь?'} },
+  { root:'ko', sem:'place', si:'කොහෙන්ද?', tr:'kohenda?', meaning:'Откуда?', logic:'Форма исходного (аблативного) падежа с частицей -da.', ex:{si:'ඔයා කොහෙන්ද එන්නේ?',tr:'Oyā kohenda ennē?',ru:'Откуда ты идёшь (сюда)?'} },
+  { root:'ko', sem:'manner', si:'කොහොමද?', tr:'kohomada?', meaning:'Как? / Каким образом?', logic:'Устойчивая вопросительная форма. В вопросе о самочувствии лицо обычно стоит в дательном падеже.', ex:{si:'ඔයාට කොහොමද?',tr:'Oyāṭa kohomada?',ru:'Как у тебя дела?'} },
+  { root:'ko', sem:'amount', si:'කොච්චරද?', tr:'koccarada?', meaning:'Сколько? / Насколько?', logic:'Вопрос о количестве, величине или степени; частица -da присоединяется к вопросительному слову.', ex:{si:'ඔයාට සීනි කොච්චරද ඕනෑ?',tr:'Oyāṭa sīni koccarada ōnǣ?',ru:'Сколько тебе нужно сахара?'} },
+  { root:'ko', sem:'which', si:'කොයි ... ද?', tr:'koyi ... -da?', meaning:'Который? / Какой именно?', logic:'Вопрос о выборе из ограниченного набора; частица -da присоединяется к определяемому существительному.', ex:{si:'ඔයාට කොයි පොතද ඕනෑ?',tr:'Oyāṭa koyi potada ōnǣ?',ru:'Какая именно книга тебе нужна?'} },
+  { root:'ka', sem:'who', si:'කවුද?', tr:'kavuda?', meaning:'Кто?', logic:'Вопросительное слово в именительном падеже. Родительная форма: kāgēda («чей?»); дательная: kāṭada («кому?»).', ex:{si:'එයා කවුද?',tr:'Eyā kavuda?',ru:'Кто это?'} },
+  { root:'ka', sem:'dative', si:'කාටද?', tr:'kāṭada?', meaning:'Кому?', logic:'Дательный падеж (-ṭa) + частица -da.', ex:{si:'ඔයා සල්ලි කාටද දුන්නේ?',tr:'Oyā salli kāṭada dunnē?',ru:'Кому ты отдал деньги?'} },
+  { root:'ka', sem:'possession', si:'කාගේද?', tr:'kāgēda?', meaning:'Чей? / Чья? / Чьё?', logic:'Форма принадлежности (родительный падеж) на -gē с частицей -da.', ex:{si:'මේ පොත කාගේද?',tr:'Mē pota kāgēda?',ru:'Чья это книга?'} },
+  { root:'ka', sem:'time', si:'කවද්ද?', tr:'kavadda?', meaning:'Когда?', logic:'Вопрос о времени, часто о дне или дате; для «во сколько?» используется kīyaṭada.', ex:{si:'ඔයා කවද්ද ආවේ?',tr:'Oyā kavadda āvē?',ru:'Когда ты приехал?'} },
+  { root:'mo', sem:'what', si:'මොකක්ද?', tr:'mokakda?', meaning:'Что? (о конкретном предмете)', short:'Что? (о предмете)', logic:'Часто используется, когда спрашивают о конкретном предмете.', tip:'В разговорной речи mokada? может означать «Что случилось?» или «Почему?» — значение зависит от контекста.', ex:{si:'මේක මොකක්ද?',tr:'Mēka mokakda?',ru:'Что это?'} },
+  { root:'mo', sem:'what', si:'මොනවද?', tr:'monavada?', meaning:'Что? (в вопросах о действиях и объектах)', short:'Что? (о действии)', logic:'Форма monavada встречается в вопросах о том, что кто-то делает или ел. Её употребление может пересекаться с mokakda.', ex:{si:'ඔයා මොනවද කෑවේ?',tr:'Oyā monavada kǣvē?',ru:'Что ты ел?'} },
+  { root:'mo', sem:'which', si:'මොන ... ද?', tr:'mona ... -da?', meaning:'Какой? / Какая? / Какие?', logic:'Ставится перед существительным; частица -da присоединяется к самому существительному.', ex:{si:'ඔයාට මොන පාටද ඕනෑ?',tr:'Oyāṭa mona pāṭada ōnǣ?',ru:'Какой цвет тебе нужен?'} },
+  { root:'mo', sem:'reason', si:'මොකටද?', tr:'mokaṭada?', meaning:'Зачем? / Для чего?', logic:'Вопрос о цели; в разговорной речи mokaṭada часто ставится после сказуемого.', ex:{si:'ඔයා මෙහෙ ආවේ මොකටද?',tr:'Oyā mehe āvē mokaṭada?',ru:'Зачем ты сюда пришёл?'} },
+  { root:'ki', sem:'amount', si:'කීයද?', tr:'kīyada?', meaning:'Сколько стоит? / Который сейчас час?', logic:'Употребляется в вопросах о цене и текущем времени. Для «во сколько?» используется kīyaṭada.', tip:'Например, Velāva kīyada? — «Который час?».', ex:{si:'මේක කීයද?',tr:'Mēka kīyada?',ru:'Сколько это стоит?'} },
+  { root:'ki', sem:'amount', si:'කීයක්ද?', tr:'kīyakda?', meaning:'Сколько штук? (о предметах)', short:'Сколько штук?', logic:'Форма kīyak используется при подсчёте предметов; в приведённой модели сказуемое стоит в фокусной форме tiyennē.', tip:'В разговорной речи можно услышать и вариант kīyak tiyenavāda? — требует проверки носителем.', ex:{si:'ඔයාට පොත් කීයක්ද තියෙන්නේ?',tr:'Oyāṭa pot kīyakda tiyennē?',ru:'Сколько книг у тебя есть?'} },
+  { root:'ki', sem:'amount', si:'කීදෙනෙක්ද?', tr:'kīdenekda?', meaning:'Сколько человек? (о людях)', short:'Сколько человек?', logic:'Основа kī- сочетается со счётным словом denek для людей.', ex:{si:'ගෙදරට කීදෙනෙක්ද ආවේ?',tr:'Gedaraṭa kīdenekda āvē?',ru:'Сколько человек пришло домой?'} },
+  { root:'ki', sem:'time', si:'කීයටද?', tr:'kīyaṭada?', meaning:'Во сколько? (в котором часу)', short:'Во сколько?', logic:'Форма с дательным показателем -ṭa для вопроса о конкретном моменте времени.', ex:{si:'කෝච්චිය කීයටද එන්නේ?',tr:'Kōcciya kīyaṭada ennē?',ru:'Во сколько приходит поезд?'} },
+  { root:'exc', sem:'reason', si:'ඇයි?', tr:'æyi?', meaning:'Почему?', logic:'В этой модели æyi употребляется без -da, а сказуемое стоит в фокусной форме.', ex:{si:'ඔයා ඇයි ගියේ?',tr:'Oyā æyi giyē?',ru:'Почему ты ушёл?'} }
+];
+
+const BADGE = { ko:'KO-', ka:'KA-', mo:'MO-', ki:'KĪ-', exc:'æyi' };
+const GROUPS = [
+  { id:'all', label:'Все' }, { id:'ko', label:'KO-' }, { id:'ka', label:'KA-' },
+  { id:'mo', label:'MO-' }, { id:'ki', label:'KĪ-' }, { id:'exc', label:'æyi' }
+];
+
+const quizData = [
+  { root:'ki', prompt:'Как спросить: «Сколько книг у тебя есть?»', hint:'Подумайте, как обозначить количество предметов и в какую форму переходит сказуемое tiyenavā.',
+    options:[
+      { si:'ඔයාට පොත් කීයක්ද තියෙන්නේ?', tr:'Oyāṭa pot kīyakda tiyennē?', ok:true, why:'В этой модели используется форма счёта предметов с частицей -da, а сказуемое стоит в фокусной форме.' },
+      { si:'ඔයාට පොත් කීයද තියෙනවා?', tr:'Oyāṭa pot kīyada tiyenavā?', ok:false, why:'kīyada обычно спрашивает о цене или времени, а не о количестве предметов.' },
+      { si:'ඔයාට පොත් කීදෙනෙක්ද තියෙන්නේ?', tr:'Oyāṭa pot kīdenekda tiyennē?', ok:false, why:'kīdenekda — счётное слово для людей.' },
+      { si:'ඔයාට පොත් කවද්ද තියෙන්නේ?', tr:'Oyāṭa pot kavadda tiyennē?', ok:false, why:'kavadda означает «когда?», а не «сколько предметов?».' }
+    ], explanation:'Для подсчёта предметов в этой модели используется kīyakda, а сказуемое tiyenavā переходит в фокусную форму tiyennē.' },
+  { root:'ko', prompt:'Как спросить: «Куда ты идёшь?»', hint:'Сопоставьте значение места или направления с формой настоящего времени.',
+    options:[
+      { si:'ඔයා කවුද යන්නේ?', tr:'Oyā kavuda yannē?', ok:false, why:'kavuda означает «кто?», а не «куда?».' },
+      { si:'ඔයා කොහෙන්ද යන්නේ?', tr:'Oyā kohenda yannē?', ok:false, why:'kohenda означает «откуда?».' },
+      { si:'ඔයා කොහෙද යන්නේ?', tr:'Oyā koheda yannē?', ok:true, why:'koheda спрашивает о месте или направлении; yannē — фокусная форма сказуемого.' },
+      { si:'ඔයා කොහෙද ගියේ?', tr:'Oyā koheda giyē?', ok:false, why:'giyē относится к прошедшему времени, а вопрос задан о том, куда ты идёшь сейчас.' }
+    ], explanation:'Для вопроса «Куда ты идёшь?» используется koheda и фокусная форма yannē.' },
+  { root:'ko', prompt:'Как спросить: «Как у тебя дела?»', hint:'В вопросе о самочувствии лицо обычно ставится в дательном падеже.',
+    options:[
+      { si:'ඔයාට කොහොමද?', tr:'Oyāṭa kohomada?', ok:true, why:'В этой модели лицо стоит в дательном падеже: буквально «Тебе как?».' },
+      { si:'ඔයාට කවුද?', tr:'Oyāṭa kavuda?', ok:false, why:'kavuda означает «кто?».' },
+      { si:'ඔයාට කොහෙද?', tr:'Oyāṭa koheda?', ok:false, why:'koheda означает «где? / куда?».' },
+      { si:'ඔයාට කොච්චරද?', tr:'Oyāṭa koccarada?', ok:false, why:'koccarada спрашивает о количестве или степени, а не о самочувствии.' }
+    ], explanation:'Oyāṭa kohomada? — распространённая модель вопроса о самочувствии с дательным падежом лица.' },
+  { root:'ko', prompt:'Как спросить: «Сколько сахара тебе нужно?»', hint:'Нужны выражение количества и предикативное слово «нужно».',
+    options:[
+      { si:'ඔයාට සීනි කොච්චරද ඕනෑ?', tr:'Oyāṭa sīni koccarada ōnǣ?', ok:true, why:'Здесь вопрос относится к количеству сахара, который нужен.' },
+      { si:'ඔයාට සීනි කීයද ඕනෑ?', tr:'Oyāṭa sīni kīyada ōnǣ?', ok:false, why:'kīyada обычно спрашивает о цене или текущем времени.' },
+      { si:'ඔයාට සීනි කීයක්ද තියෙන්නේ?', tr:'Oyāṭa sīni kīyakda tiyennē?', ok:false, why:'Эта фраза спрашивает о количестве имеющегося сахара, а не о том, сколько сахара нужно.' },
+      { si:'ඔයා සීනි කොච්චරද ඕනෑ?', tr:'Oyā sīni koccarada ōnǣ?', ok:false, why:'В учебной модели с ōnǣ лицо, которому что-то нужно, ставится в дательный падеж.' }
+    ], explanation:'В примере используется вопрос о мере или количестве и форма ōnǣ («нужно»). Естественность этой модели желательно проверить у носителя.' },
+  { root:'ko', prompt:'Как спросить: «Какая именно книга тебе нужна?»', hint:'Речь о выборе одной книги из нескольких; подумайте о падеже того, кому книга нужна.',
+    options:[
+      { si:'ඔයාට කොයි පොතද ඕනෑ?', tr:'Oyāṭa koyi potada ōnǣ?', ok:true, why:'Вопросительное слово относится к выбору книги; частица -da присоединена к существительному.' },
+      { si:'ඔයාට මොන පාටද ඕනෑ?', tr:'Oyāṭa mona pāṭada ōnǣ?', ok:false, why:'Эта фраза спрашивает о цвете, а не о книге.' },
+      { si:'ඔයාට පොත් කීයක්ද තියෙන්නේ?', tr:'Oyāṭa pot kīyakda tiyennē?', ok:false, why:'Эта фраза спрашивает, сколько книг у тебя есть.' },
+      { si:'ඔයාට මොනවද ඕනෑ?', tr:'Oyāṭa monavada ōnǣ?', ok:false, why:'Здесь спрашивается, что нужно в целом, а не какая именно книга.' }
+    ], explanation:'В этой учебной модели koyi относится к выбору, а -da присоединяется к существительному pota. Форму желательно проверить у носителя.' },
+  { root:'ka', prompt:'Как спросить: «Кому ты отдал деньги?»', hint:'Нужна форма вопросительного слова в дательном падеже.',
+    options:[
+      { si:'ඔයා සල්ලි කවුද දුන්නේ?', tr:'Oyā salli kavuda dunnē?', ok:false, why:'kavuda — форма со значением «кто?», а вопрос здесь о получателе.' },
+      { si:'ඔයා සල්ලි කාගේද දුන්නේ?', tr:'Oyā salli kāgēda dunnē?', ok:false, why:'kāgēda означает «чей?».' },
+      { si:'ඔයා සල්ලි කාටද දුන්නේ?', tr:'Oyā salli kāṭada dunnē?', ok:true, why:'kāṭada — форма со значением «кому?».' },
+      { si:'ඔයා සල්ලි මොකටද දුන්නේ?', tr:'Oyā salli mokaṭada dunnē?', ok:false, why:'mokaṭada спрашивает о цели: «зачем?».' }
+    ], explanation:'Получатель выражен формой дательного падежа kāṭada.' },
+  { root:'ka', prompt:'Как спросить: «Чья это книга?»', hint:'Принадлежность выражается родительной формой.',
+    options:[
+      { si:'මේ පොත කාටද?', tr:'Mē pota kāṭada?', ok:false, why:'kāṭada означает «кому?».' },
+      { si:'මේ පොත කවුද?', tr:'Mē pota kavuda?', ok:false, why:'kavuda означает «кто?».' },
+      { si:'මේ පොත කාගේද?', tr:'Mē pota kāgēda?', ok:true, why:'kāgēda — форма со значением «чей?».' },
+      { si:'මේ පොත කීයද?', tr:'Mē pota kīyada?', ok:false, why:'kīyada спрашивает о цене или времени, а не о принадлежности.' }
+    ], explanation:'Принадлежность выражается формой kāgēda.' },
+  { root:'ki', prompt:'Как спросить: «Сколько человек пришло домой?»', hint:'Для счёта людей используется специальное счётное слово.',
+    options:[
+      { si:'ගෙදරට කීයක්ද ආවේ?', tr:'Gedaraṭa kīyakda āvē?', ok:false, why:'kīyak используется для подсчёта предметов в этой модели.' },
+      { si:'ගෙදරට කීදෙනෙක්ද ආවේ?', tr:'Gedaraṭa kīdenekda āvē?', ok:true, why:'kīdenekda содержит счётное слово denek для людей.' },
+      { si:'ගෙදරට කවද්ද ආවේ?', tr:'Gedaraṭa kavadda āvē?', ok:false, why:'kavadda означает «когда?».' },
+      { si:'ගෙදරට කීයද ආවේ?', tr:'Gedaraṭa kīyada āvē?', ok:false, why:'kīyada используется в вопросах о цене или текущем времени.' }
+    ], explanation:'Для вопроса о количестве людей используется счётное слово denek.' },
+  { root:'ki', prompt:'Как спросить: «Во сколько приходит поезд?»', hint:'Вопрос относится к конкретному моменту времени.',
+    options:[
+      { si:'කෝච්චිය කවද්ද එන්නේ?', tr:'Kōcciya kavadda ennē?', ok:false, why:'kavadda обычно спрашивает, когда (например, в какой день) происходит событие.' },
+      { si:'කෝච්චිය කීයද එන්නේ?', tr:'Kōcciya kīyada ennē?', ok:false, why:'Менее естественно, чем kīyaṭada: kīyada обычно спрашивает о цене или текущем времени, а не о времени прибытия.' },
+      { si:'කෝච්චිය කීයටද එන්නේ?', tr:'Kōcciya kīyaṭada ennē?', ok:true, why:'kīyaṭada используется для вопроса о конкретном времени.' },
+      { si:'කෝච්චිය කොච්චර වෙලාව එන්නේද?', tr:'Kōcciya koccara velā ennēda?', ok:false, why:'Эта конструкция относится скорее к длительности, а не ко времени.' }
+    ], explanation:'Kīyaṭada спрашивает о конкретном времени: «во сколько?».' },
+  { root:'exc', prompt:'Как спросить: «Почему ты ушёл?» с помощью æyi?', hint:'В этой модели вопросительное слово употребляется без частицы -da.',
+    options:[
+      { si:'ඔයා කොහෙද ගියේ?', tr:'Oyā koheda giyē?', ok:false, why:'koheda спрашивает о месте или направлении.' },
+      { si:'ඔයා ඇයි ගියේ?', tr:'Oyā æyi giyē?', ok:true, why:'В этой модели æyi стоит без -da, а сказуемое имеет фокусную форму giyē.' },
+      { si:'ඔයා කීයටද ගියේ?', tr:'Oyā kīyaṭada giyē?', ok:false, why:'kīyaṭada спрашивает «во сколько?».' },
+      { si:'ඔයා කවද්ද ගියේ?', tr:'Oyā kavadda giyē?', ok:false, why:'kavadda означает «когда?», а не «почему?».' }
+    ], explanation:'В этой модели æyi употребляется без -da, а сказуемое стоит в фокусной форме.' },
+  { root:'exc', prompt:'Как спросить: «Почему ты пришёл?» с помощью æyi?', hint:'Вспомните модель с æyi и фокусной формой прошедшего времени āvē.',
+    options:[
+      { si:'ඔයා ඇයි ආවේ?', tr:'Oyā æyi āvē?', ok:true, why:'В этой модели æyi употребляется без -da, а āvē — фокусная форма прошедшего времени.' },
+      { si:'ඔයා කොහෙද ආවේ?', tr:'Oyā koheda āvē?', ok:false, why:'koheda спрашивает о месте или направлении.' },
+      { si:'ඔයා කවද්ද ආවේ?', tr:'Oyā kavadda āvē?', ok:false, why:'kavadda означает «когда?».' },
+      { si:'ඔයා කීයටද ආවේ?', tr:'Oyā kīyaṭada āvē?', ok:false, why:'kīyaṭada означает «во сколько?».' }
+    ], explanation:'В этой модели æyi употребляется без -da, а сказуемое стоит в фокусной форме āvē.' },
+  { root:'mo', prompt:'Как спросить: «Что ты ел?»', hint:'Выберите форму, которая может употребляться в вопросе о действии или съеденной еде.',
+    options:[
+      { si:'ඔයා කීයක්ද කෑවේ?', tr:'Oyā kīyakda kǣvē?', ok:false, why:'kīyakda задаёт вопрос о количестве предметов.' },
+      { si:'ඔයා මොනවද කෑවේ?', tr:'Oyā monavada kǣvē?', ok:true, why:'monavada встречается в вопросах о том, что кто-то ел; сказуемое здесь стоит в фокусной форме.' },
+      { si:'ඔයා මොන කෑවේද?', tr:'Oyā mona kǣvēda?', ok:false, why:'mona обычно ставится перед существительным («какой …?»), а здесь существительного после него нет.' },
+      { si:'ඔයා කවද්ද කෑවේ?', tr:'Oyā kavadda kǣvē?', ok:false, why:'kavadda означает «когда?».' }
+    ], explanation:'Monavada встречается в вопросах о действии и съеденной еде; употребление этой формы может пересекаться с mokakda.' },
+  { root:'mo', prompt:'Как спросить: «Что это?»', hint:'Вопрос относится к конкретному предмету.',
+    options:[
+      { si:'මේක මොකක්ද?', tr:'Mēka mokakda?', ok:true, why:'mokakda используется в вопросе о конкретном предмете.' },
+      { si:'මේක කාගේද?', tr:'Mēka kāgēda?', ok:false, why:'kāgēda означает «чей?».' },
+      { si:'මේක කීයද?', tr:'Mēka kīyada?', ok:false, why:'kīyada спрашивает о цене или текущем времени.' },
+      { si:'මේක කොච්චරද?', tr:'Mēka koccarada?', ok:false, why:'koccarada спрашивает о количестве или степени.' }
+    ], explanation:'Mokakda — вопрос о том, что представляет собой предмет.' },
+  { root:'mo', prompt:'Как спросить: «Какой цвет тебе нужен?»', hint:'Вопросительное слово стоит перед существительным, а частица присоединяется к существительному.',
+    options:[
+      { si:'ඔයාට මොන පාටද ඕනෑ?', tr:'Oyāṭa mona pāṭada ōnǣ?', ok:true, why:'mona стоит перед существительным pāṭa («цвет»), к которому присоединена частица -da.' },
+      { si:'ඔයාට කොයි පොතද ඕනෑ?', tr:'Oyāṭa koyi potada ōnǣ?', ok:false, why:'Эта фраза спрашивает, какая именно книга нужна.' },
+      { si:'ඔයාට කොච්චරද ඕනෑ?', tr:'Oyāṭa koccarada ōnǣ?', ok:false, why:'Эта форма спрашивает о количестве или степени, но не называет цвет.' },
+      { si:'ඔයාට පොත් කීයක්ද තියෙන්නේ?', tr:'Oyāṭa pot kīyakda tiyennē?', ok:false, why:'Эта фраза спрашивает, сколько книг у тебя есть.' }
+    ], explanation:'Mona ставится перед существительным, а -da в этом примере присоединяется к pāṭa («цвет»).' },
+  { root:'mo', prompt:'Как спросить: «Зачем ты сюда пришёл?»', hint:'Нужно вопросительное слово о цели действия; в разговорной речи оно может стоять после сказуемого.',
+    options:[
+      { si:'ඔයා මෙහෙ ආවේ කොහෙද?', tr:'Oyā mehe āvē koheda?', ok:false, why:'koheda спрашивает о месте или направлении.' },
+      { si:'ඔයා මෙහෙ ආවේ කීයටද?', tr:'Oyā mehe āvē kīyaṭada?', ok:false, why:'kīyaṭada спрашивает «во сколько?».' },
+      { si:'ඔයා මෙහෙ ආවේ මොකටද?', tr:'Oyā mehe āvē mokaṭada?', ok:true, why:'mokaṭada задаёт вопрос о цели: «зачем? / для чего?».' },
+      { si:'ඔයා මෙහෙ ආවේ කවුද?', tr:'Oyā mehe āvē kavuda?', ok:false, why:'kavuda означает «кто?».' }
+    ], explanation:'Mokaṭada спрашивает о цели действия и часто ставится после сказуемого.' }
+];
+
+const MULTI_NOTE = 'Типичный порядок слов — SOV; принимаются только перечисленные варианты.';
+const AUTO_NOTE = 'В автосборках засчитывается только порядок из примера и варианты, явно заданные в поле alt банка предложений.';
+
+const builderData = [
+  { root:'ki', prompt:'Соберите: «Сколько книг у тебя есть?»', hint:'Нужны дательный падеж обладателя, выражение количества предметов и подходящая форма сказуемого «иметься».',
+    tokens:[
+      { id:'dat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' },
+      { id:'pot', si:'පොත්', tr:'pot', role:'книги' },
+      { id:'count', si:'කීයක්ද', tr:'kīyakda', role:'сколько штук' },
+      { id:'verb', si:'තියෙන්නේ?', tr:'tiyennē?', role:'имеется' }
+    ],
+    distractors:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты (им. п.)' },
+      { id:'people', si:'කීදෙනෙක්ද', tr:'kīdenekda', role:'сколько людей' }
+    ],
+    orders:[['dat','pot','count','verb']],
+    explanation:'Обладатель стоит в дательном падеже, затем идут предмет, выражение количества и сказуемое в фокусной форме.' },
+  { root:'ki', prompt:'Соберите: «Во сколько приходит поезд?»', hint:'Нужно спросить о конкретном времени; сказуемое стоит в фокусной форме настоящего времени.',
+    tokens:[
+      { id:'train', si:'කෝච්චිය', tr:'Kōcciya', role:'поезд' },
+      { id:'time', si:'කීයටද', tr:'kīyaṭada', role:'во сколько' },
+      { id:'verb', si:'එන්නේ?', tr:'ennē?', role:'приходит' }
+    ],
+    distractors:[
+      { id:'date', si:'කවද්ද', tr:'kavadda', role:'когда (день/дата)' },
+      { id:'price', si:'කීයද', tr:'kīyada', role:'сколько стоит / который час' }
+    ],
+    orders:[['train','time','verb']],
+    explanation:'Kīyaṭada спрашивает о конкретном времени, а enavā в фокусной форме становится ennē.' },
+  { root:'ka', prompt:'Соберите: «Кому ты отдал деньги?»', hint:'Действующее лицо стоит в именительном падеже, получатель — в дательном.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'money', si:'සල්ලි', tr:'salli', role:'деньги' },
+      { id:'recipient', si:'කාටද', tr:'kāṭada', role:'кому' },
+      { id:'verb', si:'දුන්නේ?', tr:'dunnē?', role:'отдал' }
+    ],
+    distractors:[
+      { id:'whose', si:'කාගේද', tr:'kāgēda', role:'чей' },
+      { id:'youDat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' }
+    ],
+    orders:[['subject','money','recipient','verb']],
+    explanation:'Получатель обозначен формой kāṭada («кому?»), а сказуемое стоит в фокусной форме dunnē.' },
+  { root:'ka', prompt:'Соберите: «Когда ты приехал?»', hint:'Выберите вопрос о дне или дате и фокусную форму сказуемого прошедшего времени.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'when', si:'කවද්ද', tr:'kavadda', role:'когда' },
+      { id:'verb', si:'ආවේ?', tr:'āvē?', role:'приехал' }
+    ],
+    distractors:[
+      { id:'where', si:'කොහෙද', tr:'koheda', role:'где / куда' },
+      { id:'plain', si:'ආවා', tr:'āvā', role:'приехал (обычная форма)' }
+    ],
+    orders:[['subject','when','verb']],
+    explanation:'Вопросительное слово стоит перед сказуемым; сказуемое дано в фокусной форме āvē.' },
+  { root:'ko', prompt:'Соберите: «Откуда ты идёшь (сюда)?»', hint:'Для направления «откуда» используется исходная форма; сказуемое движения стоит в фокусной форме.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'from', si:'කොහෙන්ද', tr:'kohenda', role:'откуда' },
+      { id:'verb', si:'එන්නේ?', tr:'ennē?', role:'идёшь сюда' }
+    ],
+    distractors:[
+      { id:'where', si:'කොහෙද', tr:'koheda', role:'где / куда' },
+      { id:'plain', si:'එනවා?', tr:'enavā?', role:'идёшь (обычная форма)' }
+    ],
+    orders:[['subject','from','verb']],
+    explanation:'Kohenda означает «откуда», а enavā в фокусной форме становится ennē.' },
+  { root:'ko', prompt:'Соберите: «Как у тебя дела?»', hint:'В этой модели лицо, о котором спрашивают, обычно стоит в дательном падеже.',
+    tokens:[
+      { id:'dat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' },
+      { id:'how', si:'කොහොමද?', tr:'kohomada?', role:'как' }
+    ],
+    distractors:[
+      { id:'who', si:'කවුද', tr:'kavuda', role:'кто' },
+      { id:'where', si:'කොහෙද', tr:'koheda', role:'где / куда' }
+    ],
+    orders:[['dat','how']],
+    explanation:'Oyāṭa kohomada? — «Тебе как?»; это распространённая модель вопроса о самочувствии.' },
+  { root:'ko', prompt:'Соберите: «Сколько сахара тебе нужно?»', hint:'Слово «нужно» обычно употребляется с дательным падежом. Выберите выражение количества.',
+    tokens:[
+      { id:'dat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' },
+      { id:'sugar', si:'සීනි', tr:'sīni', role:'сахар' },
+      { id:'amount', si:'කොච්චරද', tr:'koccarada', role:'сколько' },
+      { id:'need', si:'ඕනෑ?', tr:'ōnǣ?', role:'нужно' }
+    ],
+    distractors:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты (им. п.)' },
+      { id:'price', si:'කීයද', tr:'kīyada', role:'сколько стоит / который час' }
+    ],
+    orders:[['dat','sugar','amount','need']],
+    explanation:'В этой модели получатель стоит в дательном падеже, а вопрос о количестве предшествует слову ōnǣ («нужно»). Форму желательно проверить у носителя.' },
+  { root:'ko', prompt:'Соберите: «Какая именно книга тебе нужна?»', hint:'Речь о выборе книги из нескольких; тот, кому она нужна, обычно стоит в дательном падеже.',
+    tokens:[
+      { id:'dat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' },
+      { id:'which', si:'කොයි', tr:'koyi', role:'какая именно' },
+      { id:'book', si:'පොතද', tr:'potada', role:'книга + -da' },
+      { id:'need', si:'ඕනෑ?', tr:'ōnǣ?', role:'нужна' }
+    ],
+    distractors:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты (им. п.)' },
+      { id:'what', si:'මොනවද', tr:'monavada', role:'что (в общем вопросе)' }
+    ],
+    orders:[['dat','which','book','need']],
+    explanation:'В этой учебной модели koyi относится к выбору книги, а частица -da присоединяется к существительному pota. Форму желательно проверить у носителя.' },
+  { root:'mo', prompt:'Соберите: «Зачем ты сюда пришёл?»', hint:'Выберите вопросительное слово о цели действия; в разговорной речи оно может стоять после сказуемого.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'place', si:'මෙහෙ', tr:'mehe', role:'сюда' },
+      { id:'verb', si:'ආවේ', tr:'āvē', role:'пришёл' },
+      { id:'purpose', si:'මොකටද?', tr:'mokaṭada?', role:'зачем' }
+    ],
+    distractors:[
+      { id:'what', si:'මොකක්ද', tr:'mokakda', role:'что' },
+      { id:'plain', si:'ආවා', tr:'āvā', role:'пришёл (обычная форма)' }
+    ],
+    orders:[['subject','place','verb','purpose'],['subject','place','purpose','verb']],
+    explanation:'Mokaṭada может стоять после сказуемого (Oyā mehe āvē mokaṭada?) или перед ним (Oyā mehe mokaṭada āvē?).' },
+  { root:'mo', prompt:'Соберите: «Какой цвет тебе нужен?»', hint:'Вопросительное слово стоит перед существительным; лицо, которому цвет нужен, обычно ставится в дательном падеже.',
+    tokens:[
+      { id:'dat', si:'ඔයාට', tr:'Oyāṭa', role:'тебе (дат. п.)' },
+      { id:'which', si:'මොන', tr:'mona', role:'какой' },
+      { id:'noun', si:'පාටද', tr:'pāṭada', role:'цвет + -da' },
+      { id:'need', si:'ඕනෑ?', tr:'ōnǣ?', role:'нужен' }
+    ],
+    distractors:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты (им. п.)' },
+      { id:'what', si:'මොනවද', tr:'monavada', role:'что (в общем вопросе)' }
+    ],
+    orders:[['dat','which','noun','need']],
+    explanation:'Mona ставится перед pāṭa («цвет»), а -da присоединяется к существительному. Слово ōnǣ обычно употребляется с дательным падежом.' },
+  { root:'mo', prompt:'Соберите: «Что ты ел?»', hint:'Выберите форму вопроса о том, что было съедено, и фокусную форму сказуемого прошедшего времени.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'object', si:'මොනවද', tr:'monavada', role:'что (вопрос о действии / еде)' },
+      { id:'verb', si:'කෑවේ?', tr:'kǣvē?', role:'ел' }
+    ],
+    distractors:[
+      { id:'when', si:'කවද්ද', tr:'kavadda', role:'когда' },
+      { id:'plain', si:'කෑවා', tr:'kǣvā', role:'ел (обычная форма)' }
+    ],
+    orders:[['subject','object','verb']],
+    explanation:'Monavada встречается в вопросах о том, что кто-то ел; сказуемое в фокусной форме kǣvē (от kǣvā).' },
+  { root:'exc', prompt:'Соберите: «Почему ты ушёл?»', hint:'В этой модели вопросительное слово употребляется без -da, а сказуемое стоит в фокусной форме.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'why', si:'ඇයි', tr:'æyi', role:'почему' },
+      { id:'verb', si:'ගියේ?', tr:'giyē?', role:'ушёл' }
+    ],
+    distractors:[
+      { id:'where', si:'කොහෙද', tr:'koheda', role:'где / куда' },
+      { id:'plain', si:'ගියා', tr:'giyā', role:'ушёл (обычная форма)' }
+    ],
+    orders:[['subject','why','verb']],
+    explanation:'Oyā æyi giyē? — æyi употребляется без -da, а сказуемое имеет фокусную форму giyē.' },
+  { root:'exc', prompt:'Соберите: «Почему ты пришёл?»', hint:'В этой модели вопросительное слово употребляется без -da, а сказуемое стоит в фокусной форме.',
+    tokens:[
+      { id:'subject', si:'ඔයා', tr:'Oyā', role:'ты' },
+      { id:'why', si:'ඇයි', tr:'æyi', role:'почему' },
+      { id:'verb', si:'ආවේ?', tr:'āvē?', role:'пришёл' }
+    ],
+    distractors:[
+      { id:'when', si:'කවද්ද', tr:'kavadda', role:'когда' },
+      { id:'plain', si:'ආවා', tr:'āvā', role:'пришёл (обычная форма)' }
+    ],
+    orders:[['subject','why','verb']],
+    explanation:'Oyā æyi āvē? — æyi употребляется без -da, а сказуемое имеет фокусную форму āvē.' }
+];
+
+// ================= АВТОГЕНЕРАЦИЯ ЗАДАНИЙ =================
+// Пользовательский банк предложений (правится в исходном коде, а не в интерфейсе).
+// Формат: { root, si, tr, ru, hint, alt }
+// alt — необязательные допустимые порядки слов; индексы слов исходной фразы нумеруются С НУЛЯ:
+//   alt: [[0, 2, 1]]  // третье слово перед вторым
+// Запись попадает:
+//   • в тест — если заданы ru и tr;
+//   • в конструктор — если фраза состоит из 2–9 слов и у неё есть ru или tr для подписи.
+// Автосборка получает orders = [исходный порядок, ...производные от alt].
+// Другие порядки не принимаются. Добавляйте alt только после проверки у носителя.
+// alt из sentenceBank не дополняет вручную заданные задания из builderData:
+// для ручных заданий новые порядки добавляйте прямо в builderData.orders.
+const sentenceBank = [];
+
+(function autoGenerate() {
+  const origQuizCount = quizData.length;
+  const origBuilderCount = builderData.length;
+
+  const extractRu = t => { const m = (t || '').match(/«(.+?)»/); return m ? m[1] : ''; };
+
+  const bank = [];
+  const bySi = new Map();
+
+  function normalizeAlt(alt, si) {
+    if (alt == null) return [];
+    if (!Array.isArray(alt)) {
+      console.warn(`alt должен быть массивом: ${si}`);
+      return [];
+    }
+    return alt;
+  }
+
+  function addSentence(root, si, tr, ru, hint, alt) {
+    const key = stripQ(si || '');
+    if (!key) return;
+    const altArr = normalizeAlt(alt, si);
+    const existing = bySi.get(key);
+    if (existing) {
+      const seenAlt = new Set(existing.alt.map(a => JSON.stringify(a)));
+      altArr.forEach(a => {
+        const k = JSON.stringify(a);
+        if (!seenAlt.has(k)) {
+          existing.alt.push(a);
+          seenAlt.add(k);
+        }
+      });
+      if (!existing.tr && tr) existing.tr = tr;
+      if (!existing.ru && ru) existing.ru = ru;
+      if (!existing.hint && hint) existing.hint = hint;
+      return;
+    }
+    const item = {
+      root, si, tr: tr || '', ru: ru || '', hint: hint || '',
+      alt: [...altArr]
+    };
+    bySi.set(key, item);
+    bank.push(item);
+  }
+
+  cards.forEach(c => addSentence(c.root, c.ex.si, c.ex.tr, c.ex.ru, ''));
+  quizData.slice(0, origQuizCount).forEach(q => {
+    const ok = q.options.find(o => o.ok);
+    if (ok && ok.tr) addSentence(q.root, ok.si, ok.tr, extractRu(q.prompt), '');
+  });
+  builderData.slice(0, origBuilderCount).forEach(b => {
+    const tokens = [...b.tokens, ...b.distractors];
+    const order = b.orders[0];
+    const siParts = order.map(id => { const t = tokens.find(x => x.id === id); return t ? stripQ(t.si) : ''; }).filter(Boolean);
+    const trParts = order.map(id => { const t = tokens.find(x => x.id === id); return t ? stripQ(t.tr) : ''; }).filter(Boolean);
+    if (siParts.length >= 2) {
+      addSentence(b.root, siParts.join(' ') + '?', trParts.join(' ') + '?', extractRu(b.prompt), '');
+    }
+  });
+  sentenceBank.forEach(s => addSentence(s.root, s.si, s.tr, s.ru, s.hint || '', s.alt || []));
+
+  const usedCorrectSi = new Set(
+    quizData.flatMap(q => q.options.filter(o => o.ok).map(o => stripQ(o.si)))
+  );
+  const usedCorrectMeaning = new Set(
+    quizData.flatMap(q =>
+      q.options
+        .filter(o => o.ok && !isSinhala(o.si))
+        .map(o => normP(o.si).toLowerCase())
+    )
+  );
+  const usedPromptNorm = new Set(
+    quizData.map(q => normP(q.prompt).toLowerCase())
+  );
+
+  const tryPushQuiz = (prompt, build) => {
+    const pk = normP(prompt).toLowerCase();
+    if (usedPromptNorm.has(pk)) return false;
+    const q = build();
+    if (!q) return false;
+    usedPromptNorm.add(pk);
+    quizData.push(q);
+    return true;
+  };
+
+  cards.forEach(card => {
+    const keySi = stripQ(card.si);
+    if (!usedCorrectSi.has(keySi)) {
+      const wrong = shuffle(cards.filter(x => x.sem !== card.sem && x.si !== card.si)).slice(0, 3);
+      if (wrong.length === 3) {
+        const prompt = `Как спросить: «${shortMeaning(card)}»`;
+        if (tryPushQuiz(prompt, () => ({
+          root: card.root,
+          prompt,
+          hint: 'Вспомните вопросительное слово для этого значения.',
+          options: shuffle([
+            { si: card.si, tr: card.tr, ok: true, why: card.logic },
+            ...wrong.map(c => ({ si: c.si, tr: c.tr, ok: false, why: `${c.si} — это «${c.meaning}».` }))
+          ]),
+          explanation: `${card.si} (${card.tr}) — «${card.meaning}».`
+        }))) {
+          usedCorrectSi.add(keySi);
+        }
+      }
+    }
+
+    const keyMeaning = normP(card.meaning).toLowerCase();
+    if (!usedCorrectMeaning.has(keyMeaning)) {
+      const wrong = shuffle(cards.filter(x => x.sem !== card.sem)).slice(0, 3);
+      if (wrong.length === 3) {
+        const prompt = `Что означает ${cleanEnd(card.si)} (${cleanEnd(card.tr)})?`;
+        if (tryPushQuiz(prompt, () => ({
+          root: card.root,
+          prompt,
+          hint: 'Выберите значение вопросительного слова.',
+          options: shuffle([
+            { si: shortMeaning(card), tr: '', ok: true, why: card.logic },
+            ...wrong.map(c => ({ si: shortMeaning(c), tr: '', ok: false, why: `${c.si} — это «${c.meaning}».` }))
+          ]),
+          explanation: `${card.si} (${card.tr}) — «${card.meaning}».`
+        }))) {
+          usedCorrectMeaning.add(keyMeaning);
+        }
+      }
+    }
+  });
+
+  const usedBuilderNorm = new Set(builderData.map(b => normP(b.prompt)));
+  const bankWithTr = bank.filter(s => s.tr);
+  // Пары «слово — транслитерация» для дистракторов
+  const wordPairs = bank.flatMap(x => {
+    const sw = x.si.trim().split(/\s+/).map(stripQ);
+    const tw = x.tr ? x.tr.trim().split(/\s+/).map(stripQ) : [];
+    return sw.map((w, i) => ({ si: w, tr: tw.length === sw.length ? tw[i] : '' }));
+  });
+  // Дополнительные порядки задаются явно через alt (индексы с нуля)
+  const altOrders = (s, tokens) => {
+    const raw = Array.isArray(s.alt) ? s.alt : [];
+    const result = [];
+    raw.forEach((p, idx) => {
+      const valid = Array.isArray(p) && p.length === tokens.length
+        && new Set(p).size === p.length
+        && p.every(i => Number.isInteger(i) && i >= 0 && i < tokens.length);
+      if (!valid) {
+        console.warn(`alt #${idx + 1} для «${s.si}» некорректен и пропущен`);
+        return;
+      }
+      result.push(p.map(i => tokens[i].id));
+    });
+    return result;
+  };
+
+  bank.forEach((s, idx) => {
+    if (s.ru && s.tr) {
+      const keySi = stripQ(s.si);
+      if (!usedCorrectSi.has(keySi)) {
+        const wrong = shuffle(bankWithTr.filter(x => x.si !== s.si && x.ru && x.ru !== s.ru)).slice(0, 3);
+        if (wrong.length === 3) {
+          const prompt = `Как сказать по-сингальски: «${stripQ(s.ru)}?»`;
+          if (tryPushQuiz(prompt, () => ({
+            root: s.root,
+            prompt,
+            hint: s.hint || 'Вспомните вопросительное слово и форму сказуемого.',
+            options: shuffle([
+              { si: s.si, tr: s.tr, ok: true, why: `Фраза «${s.ru}» на сингальском.` },
+              ...wrong.map(w => ({ si: w.si, tr: w.tr, ok: false, why: `«${w.si}» — это «${w.ru}».` }))
+            ]),
+            explanation: `${s.si} — ${s.tr}${s.ru ? ' — ' + s.ru : ''}`
+          }))) {
+            usedCorrectSi.add(keySi);
+          }
+        }
+      }
+    }
+
+    const words = s.si.trim().split(/\s+/);
+    if (words.length < 2 || words.length > 9) return;
+    const label = cleanEnd(s.ru || s.tr);
+    if (!label) return;
+    const p = `Соберите: «${label}»`;
+    if (usedBuilderNorm.has(normP(p))) return;
+    usedBuilderNorm.add(normP(p));
+
+    const trWords = s.tr ? s.tr.trim().split(/\s+/) : [];
+    const alignedTr = trWords.length === words.length;
+    const tokens = words.map((w, j) => ({
+      id: `s${idx}_${j}`, si: w, tr: alignedTr ? trWords[j] : '', role: ''
+    }));
+    const targetStems = words.map(stripQ);
+    const seenWord = new Set();
+    const candidates = wordPairs.filter(pr => {
+      if (!pr.si || seenWord.has(pr.si)) return false;
+      if (targetStems.some(t => shareStem(pr.si, t))) return false;
+      seenWord.add(pr.si);
+      return true;
+    });
+    const distractors = shuffle(candidates).slice(0, 2).map((pr, k) => ({
+      id: `sd${idx}_${k}`, si: pr.si, tr: pr.tr, role: ''
+    }));
+
+    const baseOrder = tokens.map(t => t.id);
+    const extraOrders = altOrders(s, tokens);
+    const seenOrders = new Set([baseOrder.join(',')]);
+    const orders = [baseOrder];
+    extraOrders.forEach(o => {
+      const k = o.join(',');
+      if (!seenOrders.has(k)) {
+        seenOrders.add(k);
+        orders.push(o);
+      }
+    });
+
+    builderData.push({
+      root: s.root,
+      prompt: p,
+      hint: s.hint || 'Выберите нужные блоки и расположите их в правильном порядке.',
+      tokens,
+      distractors,
+      orders,
+      auto: true,
+      explanation: `${s.si}${s.tr ? ' — ' + s.tr : ''}${s.ru ? ' — ' + s.ru : ''}`
+    });
+  });
+
+  console.info(`Автогенерация: +${quizData.length - origQuizCount} вопросов теста и +${builderData.length - origBuilderCount} сборок. Итого: ${quizData.length} вопросов, ${builderData.length} сборок.`);
+})();
+
+// ================= СОСТОЯНИЕ =================
+let currentMode = 'quiz';
+let currentGroup = 'all';
+let currentCardFilter = 'all';
+
+let score = 0, total = 0, streak = 0;
+
+const countedQuiz = new Set();
+const countedBuilder = new Set();
+const completedQuiz = new Set();
+const completedBuilder = new Set();
+
+const quiz = { index: -1, answered: false, buttons: [] };
+const builder = {
+  index: -1, done: false, wrongAttempts: 0,
+  checkedWrongSets: new Set(), selected: [], available: []
+};
+
+// ================= СПРАВОЧНИК =================
+function renderCardFilters() {
+  const c = $('cardFilters');
+  c.replaceChildren();
+  GROUPS.forEach(g => {
+    const count = g.id === 'all' ? cards.length : cards.filter(x => x.root === g.id).length;
+    const b = el('button', 'filter-btn', `${g.label} (${count})`);
+    b.type = 'button';
+    b.dataset.filter = g.id;
+    b.setAttribute('aria-pressed', String(currentCardFilter === g.id));
+    if (currentCardFilter === g.id) b.classList.add('active');
+    c.appendChild(b);
+  });
+}
+function renderCards() {
+  const grid = $('cardsGrid');
+  grid.replaceChildren();
+  const list = currentCardFilter === 'all' ? cards : cards.filter(c => c.root === currentCardFilter);
+  list.forEach((card, i) => {
+    const art = el('article', 'word-card');
+    art.style.animationDelay = `${i * 30}ms`;
+
+    const header = el('div', 'card-header');
+    const block = el('div');
+    const w = el('h3', 'sinhala sinhala-word', card.si);
+    w.lang = 'si';
+    const lw = el('div', 'latin card-latin', card.tr);
+    lw.lang = 'si-Latn';
+    block.append(w, lw);
+    header.append(block, el('span', `badge badge-${card.root}`, BADGE[card.root]));
+
+    const mean = el('div', 'meaning', card.meaning);
+    const logic = el('p', 'logic', card.logic);
+
+    art.append(header, mean, logic);
+    if (card.tip) art.appendChild(el('p', 'tip', card.tip));
+
+    const exBox = el('div', 'example-box');
+    const exSi = el('div', 'example-si sinhala');
+    exSi.lang = 'si';
+    exSi.appendChild(document.createTextNode(card.ex.si + ' '));
+    const sp = el('button', 'speak-btn', '🔊');
+    sp.type = 'button';
+    sp.lang = 'ru';
+    sp.dataset.say = card.ex.si;
+    sp.setAttribute('aria-label', 'Произнести пример на сингальском');
+    sp.title = 'Произнести пример';
+    if (!SPEECH_OK) sp.disabled = true;
+    exSi.appendChild(sp);
+
+    const exTr = el('div', 'example-tr latin', card.ex.tr);
+    exTr.lang = 'si-Latn';
+    const exRu = el('div', 'example-ru', card.ex.ru);
+    exBox.append(exSi, exTr, exRu);
+
+    art.appendChild(exBox);
+    grid.appendChild(art);
+  });
+  updateSpeakBtns();
+}
+
+// ================= ФИЛЬТРЫ ТРЕНАЖЁРА =================
+function renderGroupFilters() {
+  const c = $('trainerGroupFilters');
+  c.replaceChildren();
+  GROUPS.forEach(g => {
+    const qc = g.id === 'all' ? quizData.length : quizData.filter(x => x.root === g.id).length;
+    const bc = g.id === 'all' ? builderData.length : builderData.filter(x => x.root === g.id).length;
+    const b = el('button', 'filter-btn', `${g.label} (${qc}/${bc})`);
+    b.type = 'button';
+    b.dataset.group = g.id;
+    b.title = `Тест: ${qc}, конструктор: ${bc}`;
+    b.setAttribute('aria-pressed', String(currentGroup === g.id));
+    if (currentGroup === g.id) b.classList.add('active');
+    c.appendChild(b);
+  });
+}
+function setGroup(group) {
+  if (group === currentGroup) return;
+  currentGroup = group;
+  document.querySelectorAll('#trainerGroupFilters button').forEach(b => {
+    const a = b.dataset.group === group;
+    b.classList.toggle('active', a);
+    b.setAttribute('aria-pressed', String(a));
+  });
+  quiz.index = -1;
+  builder.index = -1;
+  hideFeedback();
+  renderProgress();
+  loadTask();
+}
+
+// ================= СТАТИСТИКА =================
+function renderStats() {
+  $('statScore').textContent = score;
+  $('statTotal').textContent = total;
+  $('statAccuracy').textContent = total > 0 ? Math.round((score / total) * 100) + '%' : '—';
+  $('statStreak').textContent = streak;
+  renderProgress();
+}
+function renderProgress() {
+  const items = currentMode === 'quiz' ? quizData : builderData;
+  const done = currentMode === 'quiz' ? completedQuiz : completedBuilder;
+  const inGroup = items.map((x, i) => i).filter(i => currentGroup === 'all' || items[i].root === currentGroup);
+  const doneInGroup = inGroup.filter(i => done.has(i)).length;
+  const pct = inGroup.length > 0 ? Math.round((doneInGroup / inGroup.length) * 100) : 0;
+  const fill = $('progressFill');
+  fill.style.width = pct + '%';
+  fill.classList.toggle('is-empty', pct === 0);
+  $('progressText').textContent = `${doneInGroup} / ${inGroup.length}`;
+  const bar = $('progressBar');
+  if (bar) bar.setAttribute('aria-valuenow', String(pct));
+}
+function updateStats(ok) {
+  total += 1;
+  if (ok) { score += 1; streak += 1; }
+  else { streak = 0; }
+  renderStats();
+}
+
+// ================= ФИДБЕК =================
+function showFeedback(type, render) {
+  const box = $('feedbackBox');
+  const text = el('div', 'feedback-text');
+  render(text);
+  box.className = `feedback ${type}`;
+  box.replaceChildren(text);
+  const actions = el('div', 'feedback-actions');
+  const next = el('button', 'action-btn btn-primary', 'Следующий →');
+  next.type = 'button';
+  next.addEventListener('click', () => loadTask());
+  actions.appendChild(next);
+  box.appendChild(actions);
+  box.focus();
+}
+function hideFeedback() {
+  $('feedbackBox').className = 'feedback hidden';
+  $('feedbackBox').replaceChildren();
+}
+
+// ================= ВЫБОР ЗАДАЧИ =================
+// Сначала предлагаем ещё не решённые задания, чтобы прогресс доходил до 100%.
+function pickIndex(items, prev) {
+  const inGroup = items
+    .map((_, i) => i)
+    .filter(i => currentGroup === 'all' || items[i].root === currentGroup);
+
+  if (!inGroup.length) return -1;
+
+  const completed = currentMode === 'quiz' ? completedQuiz : completedBuilder;
+  const pending = inGroup.filter(i => !completed.has(i));
+  const eligible = pending.length ? pending : inGroup;
+  const others = eligible.filter(i => i !== prev);
+  const pool = others.length ? others : eligible;
+
+  return pool[rand(pool.length)];
+}
+
+function loadTask() {
+  hideFeedback();
+  if (currentMode === 'quiz') loadQuiz();
+  else loadBuilder();
+  renderProgress();
+}
+
+// ================= ТЕСТ =================
+function loadQuiz() {
+  const idx = pickIndex(quizData, quiz.index);
+  const area = $('taskArea');
+  area.replaceChildren();
+  quiz.buttons = [];
+
+  if (idx === -1) {
+    quiz.index = -1;
+    area.appendChild(el('div', 'empty-notice', 'В этой группе нет заданий. Выберите другую группу.'));
+    return;
+  }
+  quiz.index = idx;
+  quiz.answered = false;
+  const q = quizData[idx];
+
+  const card = el('div', 'question-card');
+  card.appendChild(el('div', 'question-label', 'Вопрос'));
+  const p = el('h3', 'question-prompt');
+  p.tabIndex = -1;
+  setPromptText(p, q.prompt);
+  card.appendChild(p);
+  card.appendChild(el('p', 'question-hint', q.hint));
+  area.appendChild(card);
+
+  const opts = el('div', 'options-grid');
+  shuffle(q.options).forEach(opt => {
+    const b = el('button', 'option-btn');
+    b.type = 'button';
+    const hasSi = isSinhala(opt.si);
+    const si = el('span', hasSi ? 'sinhala opt-si' : 'opt-si', opt.si);
+    if (hasSi) si.lang = 'si';
+    b.appendChild(si);
+    if (opt.tr) {
+      const tr = el('span', 'latin opt-tr', opt.tr);
+      tr.lang = 'si-Latn';
+      b.appendChild(tr);
+    }
+    b.addEventListener('click', () => answerQuiz(opt, b));
+    opts.appendChild(b);
+    quiz.buttons.push({ opt, b });
+  });
+  area.appendChild(opts);
+  area.appendChild(el('p', 'keys-hint', 'Клавиши 1–4 выбирают вариант, когда фокус внутри задания.'));
+  p.focus();
+}
+
+function answerQuiz(selected, btn) {
+  if (quiz.answered) return;
+  quiz.answered = true;
+  const q = quizData[quiz.index];
+  const ok = selected.ok;
+  const correct = q.options.find(o => o.ok);
+
+  quiz.buttons.forEach(({ opt, b }) => {
+    b.disabled = true;
+    if (opt.ok) b.classList.add('correct');
+    else if (b === btn) b.classList.add('wrong');
+    const why = el('span', 'opt-why');
+    setPromptText(why, `${opt.ok ? '✓ Верно.' : '✗ Неверно.'} ${opt.why}`);
+    b.appendChild(why);
+  });
+
+  if (ok) completedQuiz.add(quiz.index);
+  if (!countedQuiz.has(quiz.index)) {
+    countedQuiz.add(quiz.index);
+    updateStats(ok);
+  } else {
+    renderProgress();
+  }
+
+  showFeedback(ok ? 'success' : 'error', c => {
+    const lead = el('strong', '', ok ? '✅ Верно! ' : '❌ Неверно. ');
+    c.appendChild(lead);
+    if (!ok && correct) {
+      c.appendChild(document.createTextNode('Правильный ответ: '));
+      const hasSi = isSinhala(correct.si);
+      const ans = el('span', hasSi ? 'sinhala' : '', correct.si);
+      if (hasSi) ans.lang = 'si';
+      c.appendChild(ans);
+      if (correct.tr) c.appendChild(el('span', '', ` (${correct.tr})`));
+      c.appendChild(document.createElement('br'));
+    }
+    c.appendChild(document.createTextNode(q.explanation));
+  });
+}
+
+// ================= КОНСТРУКТОР =================
+const findTok = (task, id) => [...task.tokens, ...task.distractors].find(t => t.id === id);
+
+function loadBuilder() {
+  const idx = pickIndex(builderData, builder.index);
+  const area = $('taskArea');
+  area.replaceChildren();
+
+  if (idx === -1) {
+    builder.index = -1;
+    area.appendChild(el('div', 'empty-notice', 'В этой группе нет заданий. Выберите другую группу.'));
+    return;
+  }
+  builder.index = idx;
+  resetBuilder(true);
+}
+
+function resetBuilder(focusPrompt = true) {
+  const task = builderData[builder.index];
+  if (!task) return;
+  hideFeedback();
+  builder.done = false;
+  builder.wrongAttempts = 0;
+  builder.selected = [];
+  builder.available = shuffle([...task.tokens, ...task.distractors]);
+  builder.checkedWrongSets = new Set();
+  clearBuilderStatus();
+  renderBuilder(focusPrompt);
+}
+
+function clearBuilderStatus() {
+  const dz = $('builderDropzone');
+  if (dz) dz.classList.remove('correct', 'wrong', 'revealed');
+  const m = $('builderMessage');
+  if (m) { m.textContent = ''; m.classList.remove('error'); }
+}
+
+function renderBuilder(focusPrompt = true) {
+  const task = builderData[builder.index];
+  const area = $('taskArea');
+  area.replaceChildren();
+
+  const hasOnna = task.tokens.some(t => /ඕන/.test(t.si));
+  const hasTiyena = task.tokens.some(t => /තියෙන/.test(t.si));
+  if (hasOnna || hasTiyena) {
+    const parts = [];
+    if (hasTiyena) parts.push('<i>tiyenavā</i> («иметься»)');
+    if (hasOnna) parts.push('<i>ōnǣ</i> («нужно»)');
+    const verbText = parts.join(' и ');
+    const verb = parts.length > 1 ? 'употребляются' : 'употребляется';
+    const memo = el('div', 'memo');
+    memo.innerHTML = `<strong>Памятка.</strong> ${verbText} обычно ${verb} с дательным падежом: <span class="sinhala" lang="si">ඔයාට</span> (<i>Oyāṭa</i>), а не <span class="sinhala" lang="si">ඔයා</span> (<i>Oyā</i>).`;
+    area.appendChild(memo);
+  }
+
+  const card = el('div', 'question-card');
+  card.appendChild(el('div', 'question-label', 'Сборка'));
+  const p = el('h3', 'question-prompt');
+  p.tabIndex = -1;
+  setPromptText(p, task.prompt);
+  card.appendChild(p);
+  card.appendChild(el('p', 'question-hint', task.hint));
+  area.appendChild(card);
+
+  const dz = el('div', 'builder-dropzone');
+  dz.id = 'builderDropzone';
+  dz.setAttribute('role', 'group');
+  dz.setAttribute('aria-label', 'Собранная фраза');
+  if (builder.selected.length === 0) {
+    dz.appendChild(el('span', 'builder-placeholder', 'Нажимайте на блоки ниже, чтобы собрать фразу…'));
+  } else {
+    builder.selected.forEach((t, i) => dz.appendChild(makeChip(t, 'selected', i + 1)));
+  }
+  area.appendChild(dz);
+
+  if (!builder.done) {
+    const pool = el('div', 'builder-pool');
+    pool.id = 'builderPool';
+    pool.setAttribute('role', 'group');
+    pool.setAttribute('aria-label', 'Доступные блоки');
+    builder.available.forEach(t => pool.appendChild(makeChip(t, 'pool')));
+    area.appendChild(pool);
+  }
+
+  const actions = el('div', 'builder-actions');
+  const checkBtn = el('button', 'action-btn btn-primary', 'Проверить фразу');
+  checkBtn.type = 'button';
+  checkBtn.disabled = builder.done;
+  checkBtn.addEventListener('click', checkBuilder);
+  const resetBtn = el('button', 'action-btn btn-secondary', 'Сбросить');
+  resetBtn.type = 'button';
+  resetBtn.disabled = builder.done;
+  resetBtn.addEventListener('click', () => { resetBuilder(true); });
+  actions.append(checkBtn, resetBtn);
+  if (builder.wrongAttempts >= 2 && !builder.done) {
+    const rev = el('button', 'action-btn btn-ghost', 'Показать ответ');
+    rev.type = 'button';
+    rev.addEventListener('click', revealBuilder);
+    actions.appendChild(rev);
+  }
+  area.appendChild(actions);
+
+  const msg = el('p', 'builder-message');
+  msg.id = 'builderMessage';
+  msg.setAttribute('aria-live', 'polite');
+  area.appendChild(msg);
+  if (focusPrompt) p.focus();
+}
+
+function makeChip(token, location, pos) {
+  const b = el('button', 'word-chip');
+  b.type = 'button';
+  b.dataset.id = token.id;
+  b.disabled = builder.done;
+  const posText = pos ? `Позиция ${pos}. ` : '';
+  const roleText = token.role ? `${token.role}. ` : '';
+  b.setAttribute('aria-label', `${posText}${token.tr || token.si}. ${roleText}${location === 'pool' ? 'Добавить' : 'Убрать'}.`);
+  if (pos) b.appendChild(el('span', 'chip-pos', String(pos)));
+  const hasSi = isSinhala(token.si);
+  const si = el('span', hasSi ? 'sinhala chip-si' : 'chip-si', stripQ(token.si));
+  if (hasSi) si.lang = 'si';
+  const parts = [si];
+  if (token.tr) {
+    const tr = el('span', 'latin chip-tr', stripQ(token.tr));
+    tr.lang = 'si-Latn';
+    parts.push(tr);
+  }
+  if (token.role) {
+    parts.push(el('span', 'chip-role', token.role));
+  }
+  b.append(...parts);
+  b.addEventListener('click', () => location === 'pool' ? moveToDrop(token) : moveToPool(token));
+  return b;
+}
+
+function moveToDrop(token) {
+  if (builder.done) return;
+  if (!builder.available.some(t => t.id === token.id)) return;
+  builder.available = builder.available.filter(t => t.id !== token.id);
+  builder.selected.push(token);
+  clearBuilderStatus();
+  renderBuilder(false);
+  const chips = document.querySelectorAll('#builderDropzone .word-chip');
+  const last = chips[chips.length - 1];
+  if (last) last.focus();
+}
+function moveToPool(token) {
+  if (builder.done) return;
+  const i = builder.selected.findIndex(t => t.id === token.id);
+  if (i === -1) return;
+  builder.selected.splice(i, 1);
+  builder.available.push(token);
+  clearBuilderStatus();
+  renderBuilder(false);
+  const chip = document.querySelector(`#builderPool .word-chip[data-id="${token.id}"]`);
+  if (chip) chip.focus();
+}
+
+function makePhrase(task, order, key) {
+  const parts = order
+    .map(id => { const t = findTok(task, id); return t ? stripQ(t[key] || '') : ''; })
+    .filter(Boolean);
+  return parts.join(' ') + '?';
+}
+
+function checkBuilder() {
+  if (builder.done) return;
+  const task = builderData[builder.index];
+  if (!task) return;
+  const msg = $('builderMessage');
+  const fail = text => { msg.textContent = text; msg.classList.add('error'); };
+  if (builder.selected.length === 0) return fail('Сначала выберите хотя бы один блок.');
+
+  const targetIds = task.tokens.map(t => t.id);
+  const selIds = builder.selected.map(t => t.id);
+  const distractorIds = new Set(task.distractors.map(d => d.id));
+  const hasDistr = selIds.some(id => distractorIds.has(id));
+
+  if (selIds.length < targetIds.length) {
+    return fail(hasDistr
+      ? 'В сборке есть лишний блок. Замените его и добавьте недостающие.'
+      : 'Соберите фразу полностью, затем проверьте.');
+  }
+  if (selIds.length > targetIds.length) {
+    return fail('В сборке есть лишние блоки. Уберите лишние и проверьте снова.');
+  }
+
+  const sig = selIds.join(',');
+  const sameSet = [...selIds].sort().join(',') === [...targetIds].sort().join(',');
+  const ok = task.orders.some(o => o.join(',') === sig);
+
+  if (!ok && builder.checkedWrongSets.has(sig)) {
+    return fail('Этот порядок уже проверялся. Измените сборку.');
+  }
+
+  const isFirstEver = !countedBuilder.has(builder.index);
+  if (isFirstEver) {
+    countedBuilder.add(builder.index);
+    updateStats(ok);
+  }
+  if (ok) completedBuilder.add(builder.index);
+
+  const dz = $('builderDropzone');
+  dz.classList.remove('correct', 'wrong', 'revealed');
+  msg.textContent = '';
+  msg.classList.remove('error');
+
+  if (ok) {
+    builder.done = true;
+    renderBuilder(false);
+    $('builderDropzone')?.classList.add('correct');
+    renderProgress();
+    const lead = isFirstEver
+      ? '✅ Верно с первой проверки! '
+      : '✅ Сборка верна! (статистика не изменилась) ';
+    showFeedback('success', c => {
+      c.appendChild(el('strong', '', lead));
+      c.appendChild(document.createTextNode(task.explanation));
+      const note = task.auto ? AUTO_NOTE : (task.orders.length > 1 ? MULTI_NOTE : '');
+      if (note) {
+        c.appendChild(document.createElement('br'));
+        c.appendChild(document.createTextNode(note));
+      }
+    });
+    return;
+  }
+
+  builder.wrongAttempts += 1;
+  builder.checkedWrongSets.add(sig);
+  const text = sameSet
+    ? 'Слова подобраны верно, но порядок не подходит. Переставьте блоки.'
+    : 'В сборке есть лишний блок. Замените его и проверьте снова.';
+  dz.classList.add('wrong');
+  fail(text);
+  if (builder.wrongAttempts >= 2) {
+    renderBuilder(false);
+    $('builderDropzone')?.classList.add('wrong');
+    const m2 = $('builderMessage');
+    if (m2) { m2.textContent = text; m2.classList.add('error'); }
+    $('taskArea')?.querySelector('.builder-actions .btn-primary')?.focus();
+  }
+  renderProgress();
+}
+
+function revealBuilder() {
+  const task = builderData[builder.index];
+  if (!task || builder.done) return;
+  builder.done = true;
+  builder.selected = task.orders[0].map(id => findTok(task, id));
+  builder.available = [];
+  renderBuilder(false);
+  const dz = $('builderDropzone');
+  if (dz) dz.classList.add('revealed');
+  renderProgress();
+  showFeedback('info', c => {
+    c.appendChild(el('strong', '', task.orders.length > 1 ? 'Принимаемые варианты:' : 'Правильный вариант:'));
+    task.orders.forEach(o => {
+      const row = el('div', 'reveal-row');
+      const si = el('span', 'sinhala', makePhrase(task, o, 'si'));
+      si.lang = 'si';
+      const trPhrase = makePhrase(task, o, 'tr');
+      row.append(si, el('span', '', trPhrase.length > 1 ? ` (${trPhrase})` : ''));
+      c.appendChild(row);
+    });
+    c.appendChild(el('div', 'reveal-note', task.explanation));
+    c.appendChild(el('div', 'reveal-note muted',
+      'Показанный ответ не засчитывается ни в статистику, ни в прогресс.'));
+  });
+}
+
+// ================= РЕЖИМ =================
+function switchMode(mode) {
+  if (mode === currentMode) return;
+  currentMode = mode;
+  document.querySelectorAll('.mode-tab').forEach(b => {
+    const a = b.dataset.mode === mode;
+    b.classList.toggle('active', a);
+    b.setAttribute('aria-pressed', String(a));
+  });
+  quiz.index = -1;
+  builder.index = -1;
+  renderProgress();
+  loadTask();
+}
+
+// ================= ВАЛИДАЦИЯ =================
+function validate() {
+  const rootIds = new Set(GROUPS.map(g => g.id).filter(id => id !== 'all'));
+  quizData.forEach((q, i) => {
+    const c = q.options.filter(o => o.ok).length;
+    if (c !== 1) console.warn(`Тест #${i + 1}: правильных ${c}`);
+    if (q.options.length < 2) console.warn(`Тест #${i + 1}: мало вариантов (${q.options.length})`);
+    const seen = new Set();
+    q.options.forEach(o => {
+      const k = o.si + '|' + (o.tr || '');
+      if (seen.has(k)) console.warn(`Тест #${i + 1}: дубликат варианта ${o.si}`);
+      seen.add(k);
+    });
+    if (!rootIds.has(q.root)) console.warn(`Тест #${i + 1}: неизвестный root ${q.root}`);
+  });
+  builderData.forEach((t, i) => {
+    const ids = [...t.tokens, ...t.distractors].map(x => x.id);
+    if (new Set(ids).size !== ids.length) console.warn(`Конструктор #${i + 1}: дубли id`);
+    if (!rootIds.has(t.root)) console.warn(`Конструктор #${i + 1}: неизвестный root ${t.root}`);
+    if (!t.orders.length) console.warn(`Конструктор #${i + 1}: пустой orders`);
+    t.orders.forEach(o => {
+      const valid = o.length === t.tokens.length && new Set(o).size === o.length
+        && o.every(id => t.tokens.some(tok => tok.id === id));
+      if (!valid) console.warn(`Конструктор #${i + 1}: некорректный порядок`);
+    });
+  });
+}
+
+// ================= ИНИЦИАЛИЗАЦИЯ =================
+$('cardFilters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-filter]');
+  if (!b) return;
+  currentCardFilter = b.dataset.filter;
+  document.querySelectorAll('#cardFilters button').forEach(x => {
+    const a = x.dataset.filter === currentCardFilter;
+    x.classList.toggle('active', a);
+    x.setAttribute('aria-pressed', String(a));
+  });
+  renderCards();
+});
+$('trainerGroupFilters').addEventListener('click', e => {
+  const b = e.target.closest('button[data-group]');
+  if (b) setGroup(b.dataset.group);
+});
+$('cardsGrid').addEventListener('click', e => {
+  const b = e.target.closest('.speak-btn');
+  if (b && !b.disabled) speak(b.dataset.say);
+});
+document.querySelectorAll('.mode-tab').forEach(b => {
+  b.addEventListener('click', () => switchMode(b.dataset.mode));
+});
+
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+  if (currentMode !== 'quiz' || quiz.answered) return;
+  const area = $('taskArea');
+  if (!area || !area.contains(document.activeElement)) return;
+  const i = Number(e.key) - 1;
+  if (Number.isInteger(i) && i >= 0 && i < 4 && quiz.buttons[i]) quiz.buttons[i].b.click();
+});
+
+renderCardFilters();
+renderCards();
+renderGroupFilters();
+validate();
+
+$('heroCards').textContent = cards.length;
+$('heroQuiz').textContent = quizData.length;
+$('heroBuilder').textContent = builderData.length;
+
+if (SPEECH_OK) {
+  findSiVoice();
+  speechSynthesis.addEventListener('voiceschanged', findSiVoice);
+} else {
+  updateSpeakBtns();
+}
+
+renderStats();
+loadTask();
+</script>
+</body>
+</html>
