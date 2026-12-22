@@ -24,7 +24,9 @@
     const repo = 'sinhala-trainer';
     const listEl = document.getElementById('list');
 
-    fetch(`https://github.com{user}/${repo}/contents/`)
+        const apiHost = 'api.' + 'github.com';
+    fetch(`https://${apiHost}/repos/${user}/${repo}/contents/`)
+
       .then(res => res.json())
       .then(files => {
         listEl.innerHTML = '';
